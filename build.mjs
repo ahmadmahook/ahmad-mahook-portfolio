@@ -31,7 +31,7 @@ ${id==='404'?`<base href="${base}">`:''}
 <link rel="preload" href="body.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="mark.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a>
+<body id="top"><div class="weather" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a>
 <header>${logo}<nav>${nav}</nav>${download}<button id="theme" ${label('Switch theme')}>${icon('moon')}${icon('sun')}</button></header>
 <main id="main">${body}</main>
 <footer>${logo}<p>Zero to one, by me. Still getting better.</p><div class="social">${links}<button id="copy" data-email="${email}" ${label('Copy email')}>${icon('copy')}</button><output></output></div>
@@ -43,10 +43,18 @@ await sharp('public/portrait.jpg').resize(630).extend({left:570,background:'#cee
 page('404','Page missing','<section class="hero"><h1>This page has moved or doesn’t exist.</h1><a class="pill" href="./">Back home</a></section>')
 
 import {home} from './content.mjs'
+function drawing(id){
+ const paths={
+  path:'M7 45H23V34H39V23H55V12H73 M9 32Q12 11 41 10L50 10 M44 4L50 10 44 16',
+  'magnifying-glass':'M14 15L31 5 48 15V35L31 45 14 35Z M60 26A15 15 0 1 1 30 26A15 15 0 1 1 60 26 M56 37L70 51',
+  flask:'M10 28L30 18 50 28 30 39Z M10 28V40L30 51 50 40V28 M30 39V51 M39 12L55 4 71 12 55 20Z M55 20V26'
+ }
+ return `<svg aria-hidden="true" viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
+}
 const artwork={
- assembly:`<div class="sheet">${icon('clipboard-text')}<i></i><i></i><i></i></div><div class="connector">${icon('arrow-right')}</div><div class="panel"><b>Assembly line</b>${['Assembly','Inspection','Packing'].map((s,i)=>`<div>${icon(i===2?'circle':'check-circle')} ${s}</div>`).join('')}</div>`,
- clarix:`<div class="chip">${icon('chat-circle')} 8 messages</div><div class="chip">${icon('calendar')} Standup</div><div class="panel timer">${icon('moon-stars')}<b>25:00</b>Focus time</div>`,
- relooq:`<div class="panel queue"><b>Call queue</b>${['In call','Waiting','Waiting'].map((s,i)=>`<div>${icon('phone')}<i></i><span>${s}</span></div>`).join('')}</div>`
+ assembly:`<div class="sheet">${icon('clipboard-text')}<i></i><i></i><i></i></div><div class="connector">${icon('arrow-right')}</div><div class="panel"><b>Assembly line</b><div class="progress"><i></i><i></i><i></i></div>${['Assembly','Inspection','Packing'].map((s,i)=>`<div>${icon(i===2?'circle':'check-circle')} ${s}</div>`).join('')}</div>`,
+ clarix:`<div class="chip">${icon('chat-circle')} 8 messages</div><div class="chip">${icon('calendar')} Standup</div><div class="panel timer">${icon('moon-stars')}<b>25:00</b><span class="dial"></span>Focus time</div>`,
+ relooq:`<div class="panel queue"><b>Call queue</b><div class="bars">${[6,12,8,18,10,22,12,6,10,16,8,4].map(h=>`<span style="height:${h}px"></span>`).join('')}</div>${['In call','Waiting','Waiting'].map((s,i)=>`<div>${icon('phone')}<i></i><time>00:${12+i*7}</time><span>${s}</span></div>`).join('')}</div>`
 }
 const visual=p=>`<div aria-hidden="true" class="art ${p.id}">${artwork[p.id]||icon('squares-four')}</div>`
 const tags=p=>`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`
@@ -61,7 +69,7 @@ const contact=`<section class="contact"><h2>${home.prompt}</h2>
 <button class="pill">${key?'Send message':'Open email app'} ${icon('paper-plane-tilt')}</button>
 <div role="status"></div><a id="direct" href="mailto:${email}" ${key?'hidden':''}>${email}</a></form></section>`
 page('index','B2B product designer',`<section class="hero intro"><img src="portrait.webp" alt="Ahmad Mahook" width="128" height="128" fetchpriority="high"><h1>${home.title}</h1><p>${home.bio}</p>${download}<div>${home.line}</div></section>
-<section class="traits">${qualities.map(([i,title,text])=>`<article class="card">${icon(i)}<h2>${title}</h2><p>${text}</p></article>`).join('')}</section>
+<section class="traits">${qualities.map(([i,title,text])=>`<article class="card">${drawing(i)}<h2>${title}</h2><p>${text}</p></article>`).join('')}</section>
 <section class="work"><h2>Selected projects</h2>${cards}</section>
 ${quotes.length?'<section><h2>Testimonials</h2>'+quotes.map(([q,a])=>`<blockquote>${q}<cite>${a}</cite></blockquote>`).join('')+'</section>':''}${contact}`)
 page('projects','Projects',`<div class="hero"><h1>Projects</h1></div><section aria-label="Selected projects">${cards.replaceAll('h3>','h2>')}</section>`,'Explore my design work in manufacturing, productivity and customer service.')

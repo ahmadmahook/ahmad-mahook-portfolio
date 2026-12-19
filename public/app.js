@@ -6,8 +6,7 @@ const system=matchMedia('(prefers-color-scheme:dark)')
 function sync(){
  const night=html.dataset.mode?html.dataset.mode==='dark':system.matches
  const button=one('#theme')
- button.firstElementChild.style.display=night?'none':'block'
- button.lastElementChild.style.display=night?'block':'none'
+
  button.dataset.tip=night?'Light mode':'Dark mode'
  button.setAttribute('aria-label',button.dataset.tip)
  button.onclick=()=>{
@@ -110,3 +109,13 @@ if(chess)addEventListener('load',async()=>{
   }
  }catch{}
 })
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting)continue
+   target.classList.add('entered')
+   observer.unobserve(target)
+  }
+ },{rootMargin:'0px 0px -4%'})
+ document.querySelectorAll('.traits article,.project,.art,.split,.profile-grid article,.story,.contact,.closing').forEach(el=>observer.observe(el))
+}

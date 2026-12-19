@@ -15,6 +15,12 @@ try{
  for(const width of [375,820,1440])for(const colorScheme of ['dark','light']){
   const p=await browser.newPage({viewport:{width,height:900},colorScheme,hasTouch:width<1000})
   const errors=[]
+  await p.addInitScript(()=>{
+   window.shifts=0
+   new PerformanceObserver(list=>{
+    for(const e of list.getEntries())if(!e.hadRecentInput)window.shifts+=e.value
+   }).observe({type:'layout-shift',buffered:true})
+  })
   p.on('pageerror',e=>errors.push(e.message))
   await p.route('https://**',r=>r.abort())
   for(const file of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){
@@ -23,8 +29,24 @@ try{
    await p.evaluate(()=>document.fonts.ready)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' '+file)
    assert.equal(await p.evaluate(()=>getComputedStyle(document.body).colorScheme),colorScheme)
-   if(['projects.html','about.html'].includes(file)&&width!==820)
+   if(process.env.REVIEW){
+    const metrics=await p.evaluate(async()=>{
+     const frames=[]
+     let prev
+     await new Promise(resolve=>{
+      function tick(t){
+       if(prev)frames.push(t-prev)
+       prev=t
+       if(frames.length<30)requestAnimationFrame(tick)
+       else resolve()
+      }
+      requestAnimationFrame(tick)
+     })
+     return [window.shifts,frames.filter(t=>t>25).length]
+    })
+    console.log(file,...metrics)
     await p.screenshot({path:file+width+colorScheme+'.test.png',fullPage:true})
+   }
    if(file==='index.html'){
     if(await p.locator('form').count()){
      await p.locator('form button').click()
