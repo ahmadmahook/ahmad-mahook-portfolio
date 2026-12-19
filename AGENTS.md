@@ -1,17 +1,14 @@
 # Portfolio maintenance
 
-Node 22 builds static HTML in dist from build.mjs and content.mjs. Use semantic HTML, CSS and deferred vanilla JS. GitHub Actions publishes dist to Pages. Never edit generated files.
+Read DESIGN.md and MOTION.md before changing UI. They replace DESIGN_1.md. Follow the shared tokens in public/style.css. Present Ahmad as a product designer. Keep the site in English.
 
-## Constraints
+Use Node 22, semantic static HTML, CSS and deferred vanilla JS. Generate dist from build.mjs and content.mjs. Never edit generated files. Keep copy, links and projects in content.mjs. Use projects[].sections for case studies and extraSections keyed by page id. Reuse assembly, clarix or relooq artwork via visual. Derive lists from data.
 
-- Follow DESIGN_1.md before any skill. Use Open Runde, JetBrains Mono for metadata, sky and night palettes, one blue accent, minimal boundaries and accessible contrast. Preserve the brand colors.
-- Follow MOTION.md. Use only transform and opacity. Keep all content available without motion or JS.
-- Keep projects, copy and links in content.mjs. Use projects[].sections for case studies and extraSections keyed by page id for additional sections. Reuse artwork by setting visual to assembly, clarix or relooq. Never hardcode project lists in templates.
-- Initial first-party resource budget per page is 350 KiB uncompressed including fonts, excluding optional third-party content and downloads. Browser JavaScript must stay under 10 KiB uncompressed. Reserve image dimensions and defer below-fold media.
+Keep initial first-party resources within 350 KiB uncompressed per page including fonts and browser JS under 10 KiB. Exclude optional third parties and downloads. Reserve media dimensions and defer below-fold assets. Preserve content without JS and respect reduced motion.
 
-## Definition of done
+## Verification
 
-- [ ] npm ci and node scripts/check succeed. Review git diff for unrelated edits.
-- [ ] Run node test.mjs with REVIEW=1 and inspect phone, tablet and desktop in both themes. Verify keyboard, reduced motion, CV and form states.
-- [ ] Report Lighthouse scores, page weight, JS size, layout shifts and any frame gaps.
-- [ ] For authorized deployments, verify GitHub Actions success and HTTP 200 for the public URL, CSS, JS and fonts with node scripts/check --live-only.
+- Run npm ci and node scripts/check. Review git diff for unrelated edits.
+- Run node test.mjs with REVIEW=1. Inspect phone, tablet and desktop in both themes. Verify keyboard navigation, theme persistence, reduced motion, CV and any existing form states.
+- Report Lighthouse scores, weight, JS size, layout shifts and frame gaps.
+- GitHub Actions publishes dist to Pages. For authorized deployments verify the run and HTTP 200 for HTML, CSS, JS and fonts with node scripts/check --live-only.

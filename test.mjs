@@ -68,14 +68,15 @@ try{
     await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:width+colorScheme+'.test.png'})
    }
   }
-  await p.click('#theme')
+  await p.focus('#theme')
+  await p.keyboard.press('Space')
   await p.waitForFunction(mode=>document.documentElement.dataset.mode && document.documentElement.dataset.mode!==mode,colorScheme)
   await p.reload()
   assert.notEqual(await p.evaluate(()=>getComputedStyle(document.body).colorScheme),colorScheme)
   assert.deepEqual(errors,[])
   await p.emulateMedia({reducedMotion:'reduce'})
   await p.goto(url)
-  assert.equal(await p.locator('.hero h1').evaluate(el=>getComputedStyle(el).animationName),'fade')
+  assert.equal(await p.locator('.hero h1').evaluate(el=>getComputedStyle(el).animationName),'none')
   await p.keyboard.press('Tab')
   assert(await p.locator('.skip').evaluate(el=>el===document.activeElement))
   console.log(width,colorScheme,'passed')

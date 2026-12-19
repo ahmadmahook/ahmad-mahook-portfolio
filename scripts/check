@@ -17,7 +17,7 @@ if(!process.argv.includes('--live-only')){
  console.log('Internal links passed')
 }
 if(!process.argv.includes('--local-only')){
- for(const file of ['','style.css','app.js','body.woff2','display.woff2','mono.woff2']){
+ for(const file of ['','style.css','app.js','inter-tight.woff2','mono.woff2']){
   const code=run('curl',['-sSI','--max-time','20','--retry','2','-o',process.platform==='win32'?'NUL':'/dev/null','-w','%{http_code}',base+file],{encoding:'utf8'})
   console.log(code,base+file)
   if(code!=='200')throw Error('Live check failed')

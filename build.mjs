@@ -2,9 +2,10 @@ import fs from 'node:fs'
 import sharp from 'sharp'
 import {socials,email,projects,interests,qualities,quotes} from './content.mjs'
 const base=(process.env.SITE_URL||'https://ahmadmahook.github.io/ahmad-mahook-portfolio').replace(/\/$/,'')+'/'
-fs.cpSync('public','dist',{recursive:true})
+fs.cpSync('public','dist',{recursive:true,filter:file=>!/(body\.woff2|display\.woff2|runde\.txt)$/.test(file)})
+fs.copyFileSync('node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2','dist/inter-tight.woff2')
 fs.copyFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2','dist/mono.woff2')
-for(const dir of ['@fontsource/jetbrains-mono','@phosphor-icons/core'])fs.copyFileSync('node_modules/'+dir+'/LICENSE','dist/'+dir.split('/')[1]+'.txt')
+for(const dir of ['@fontsource-variable/inter-tight','@fontsource/jetbrains-mono','@phosphor-icons/core'])fs.copyFileSync('node_modules/'+dir+'/LICENSE','dist/'+dir.split('/')[1]+'.txt')
 await sharp('public/portrait.jpg').resize(288).webp({quality:88}).toFile('dist/portrait.webp')
 await sharp('public/logo.svg').resize(96).png().toFile('dist/mark.png')
 const read=f=>fs.readFileSync(f,'utf8')
@@ -16,7 +17,7 @@ const links=socials.map(([name,,href])=>`<a href="${href}" class="${name}" ${lab
 const logo='<a class="logo" aria-label="Ahmad Mahook home" href="./"><img src="mark.png" width="34" height="34" alt=""><span>Ahmad Mahook</span></a>'
 import {extraSections} from './content.mjs'
 const stories=sections=>sections.map(s=>`<section class="story"><h2>${s.title}</h2><p>${s.text}</p>${s.image?`<img width="${s.image.width}" height="${s.image.height}" loading="lazy" src="${s.image.src}" alt="${s.image.alt}">`:''}</section>`).join('')
-function page(id,title,body,description='Ahmad Mahook, product designer specializing in B2B products and services.'){
+function page(id,title,body,description='Ahmad Mahook, product designer.'){
  const nav=['Home','Projects','About'].map((name,i)=>{
  const path=i?name.toLowerCase():'index'
  return `<a href="${path}.html" ${id===path||i===1&&projects.some(p=>p.id===id)?'aria-current="page"':''}>${name}</a>`
@@ -28,20 +29,17 @@ ${id==='404'?`<base href="${base}">`:''}
 <title>${title} | Ahmad Mahook</title><meta name="description" content="${description}">
 <meta property="og:title" content="${title} | Ahmad Mahook"><meta property="og:image" content="${base}share.jpg"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${base}${id}.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{document.documentElement.dataset.mode=localStorage.mode||''}catch{}</script>
-<link rel="preload" href="body.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="body.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="mark.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body id="top"><div class="weather" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a>
-<header>${logo}<nav>${nav}</nav>${download}<button id="theme" ${label('Switch theme')}>${icon('moon')}${icon('sun')}</button></header>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header>${logo}<nav>${nav}</nav>${download}<button id="theme" ${label('Switch theme')}><svg aria-hidden="true" viewBox="0 0 24 24"><defs><clipPath id="disc"><circle cx="12" cy="12" r="9"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="currentColor"/><g clip-path="url(#disc)"><circle class="phase" cx="12" cy="12" r="9"/></g></svg></button></header>
 <main id="main">${body}${stories(extraSections[id]||[])}</main>
 <footer>${logo}<p>Zero to one, by me. Still getting better.</p><div class="social">${links}<button id="copy" data-email="${email}" ${label('Copy email')}>${icon('copy')}</button><output></output></div>
 <button id="privacy" hidden>Cookies</button></footer>
 <a hidden id="up" href="#top" ${label('Back to top')}>${icon('arrow-up')}</a>
 <aside hidden id="notice" class="card">Allow Microsoft Clarity cookies and session recordings to help me improve this site?<div><button>Decline</button><button class="pill">Allow</button></div></aside></body></html>`)
 }
-await sharp('public/portrait.jpg').resize(630).extend({left:570,background:'#cee3f6'}).composite([{input:await sharp('dist/mark.png').resize(64).png().toBuffer(),left:48,top:165},{input:Buffer.from('<svg width="570" height="630"><g font-family="sans-serif" fill="#070709"><text x="48" y="320" font-size="59">Ahmad Mahook</text><text x="50" y="378" font-size="34">Product designer</text></g></svg>'),left:0,top:0}]).jpeg().toFile('dist/share.jpg')
+await sharp('public/portrait.jpg').resize(630).extend({left:570,background:'#dfe4ef'}).composite([{input:await sharp('dist/mark.png').resize(64).png().toBuffer(),left:48,top:165},{input:Buffer.from('<svg width="570" height="630"><g font-family="sans-serif" fill="#1c2333"><text x="48" y="320" font-size="59">Ahmad Mahook</text><text x="50" y="378" font-size="34">Product designer</text></g></svg>'),left:0,top:0}]).jpeg().toFile('dist/share.jpg')
 page('404','Page missing','<section class="hero"><h1>This page has moved or doesn’t exist.</h1><a class="pill" href="./">Back home</a></section>')
 
 import {home} from './content.mjs'
@@ -70,7 +68,7 @@ const contact=`<section class="contact"><h2>${home.prompt}</h2>
 <input hidden name="botcheck" type="checkbox">
 <button class="pill">${key?'Send message':'Open email app'} ${icon('paper-plane-tilt')}</button>
 <div role="status"></div><a id="direct" href="mailto:${email}" ${key?'hidden':''}>${email}</a></form></section>`
-page('index','B2B product designer',`<section class="hero intro"><img src="portrait.webp" alt="Ahmad Mahook" width="128" height="128" fetchpriority="high"><h1>${home.title}</h1><p>${home.bio}</p>${download}<div>${home.line}</div></section>
+page('index','Product designer',`<section class="hero intro"><img src="portrait.webp" alt="Ahmad Mahook" width="128" height="128" fetchpriority="high"><h1>${home.title}</h1><p>${home.bio}</p>${download}<div>${home.line}</div></section>
 <section class="traits">${qualities.map(([i,title,text])=>`<article class="card">${drawing(i)}<h2>${title}</h2><p>${text}</p></article>`).join('')}</section>
 <section class="work"><h2>Selected projects</h2>${cards}</section>
 ${quotes.length?'<section><h2>Testimonials</h2>'+quotes.map(([q,a])=>`<blockquote>${q}<cite>${a}</cite></blockquote>`).join('')+'</section>':''}${contact}`)

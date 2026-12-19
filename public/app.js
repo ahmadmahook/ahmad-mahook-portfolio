@@ -5,19 +5,15 @@ const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
 const system=matchMedia('(prefers-color-scheme:dark)')
 function sync(){
  const night=html.dataset.mode?html.dataset.mode==='dark':system.matches
- const button=one('#theme')
-
- button.dataset.tip=night?'Light mode':'Dark mode'
- button.setAttribute('aria-label',button.dataset.tip)
- button.onclick=()=>{
-  const apply=()=>{
-   html.dataset.mode=night?'light':'dark'
-   set('mode',html.dataset.mode)
-   sync()
-  }
-  if(document.startViewTransition)document.startViewTransition(apply)
-  else apply()
- }
+ theme.dataset.tip=night?'Light mode':'Dark mode'
+ theme.setAttribute('aria-label','Dark mode')
+ theme.setAttribute('aria-pressed',String(night))
+}
+const theme=one('#theme')
+theme.onclick=()=>{
+ html.dataset.mode=theme.getAttribute('aria-pressed')==='true'?'light':'dark'
+ set('mode',html.dataset.mode)
+ sync()
 }
 system.onchange=sync
 sync()
@@ -113,13 +109,3 @@ if(chess)addEventListener('load',async()=>{
   }
  }catch{}
 })
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(!isIntersecting)continue
-   target.classList.add('entered')
-   observer.unobserve(target)
-  }
- },{rootMargin:'0px 0px -4%'})
- document.querySelectorAll('.traits article,.project,.art,.split,.profile-grid article,.story,.contact,.closing').forEach(el=>observer.observe(el))
-}
