@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node build.mjs
+      - run: node scripts/check --local-only
         env:
           SITE_URL: http://127.0.0.1:4174
       - run: node test.mjs
@@ -37,15 +37,10 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            try {
-              const {data} = await github.rest.repos.getPages(context.repo)
-              core.setOutput('base_url', data.html_url)
-              return data.build_type === 'workflow'
-            } catch (e) {
-              if (![403,404,422].includes(e.status)) throw e
-              core.notice('Pages unavailable. Download the portfolio artifact to preview.')
-              return false
-            }
+            const {data} = await github.rest.repos.getPages(context.repo)
+            if(data.build_type !== 'workflow') core.setFailed('Select GitHub Actions under Settings > Pages')
+            core.setOutput('base_url', data.html_url)
+            return data.build_type === 'workflow'
       - run: node build.mjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -67,5 +62,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Verify public homepage and assets
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: node scripts/check --live-only

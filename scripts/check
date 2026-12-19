@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+const {execFileSync:run}=require('node:child_process')
+const fs=require('node:fs')
+const base=(process.env.SITE_URL||'https://ahmadmahook.github.io/ahmad-mahook-portfolio').replace(/\/$/,'')+'/'
+if(!process.argv.includes('--live-only')){
+ run(process.execPath,['build.mjs'],{stdio:'inherit'})
+ fs.accessSync('dist/index.html')
+ for(const file of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){
+  const html=fs.readFileSync('dist/'+file,'utf8')
+  for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+   const url=new URL(ref,base)
+   if(url.origin!==new URL(base).origin)continue
+   if(!url.href.startsWith(base))throw Error(file+' escapes base: '+ref)
+   fs.accessSync('dist/'+(url.href.slice(base.length).split(/[?#]/)[0]||'index.html'))
+  }
+ }
+ console.log('Internal links passed')
+}
+if(!process.argv.includes('--local-only')){
+ for(const file of ['','style.css','app.js','body.woff2','display.woff2','mono.woff2']){
+  const code=run('curl',['-sSI','--max-time','20','--retry','2','-o',process.platform==='win32'?'NUL':'/dev/null','-w','%{http_code}',base+file],{encoding:'utf8'})
+  console.log(code,base+file)
+  if(code!=='200')throw Error('Live check failed')
+ }
+}
