@@ -10,9 +10,13 @@ function sync(){
  button.dataset.tip=night?'Light mode':'Dark mode'
  button.setAttribute('aria-label',button.dataset.tip)
  button.onclick=()=>{
-  html.dataset.mode=night?'light':'dark'
-  set('mode',html.dataset.mode)
-  sync()
+  const apply=()=>{
+   html.dataset.mode=night?'light':'dark'
+   set('mode',html.dataset.mode)
+   sync()
+  }
+  if(document.startViewTransition)document.startViewTransition(apply)
+  else apply()
  }
 }
 system.onchange=sync

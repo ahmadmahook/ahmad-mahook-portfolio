@@ -14,6 +14,8 @@ const label=t=>`aria-label="${t}" data-tip="${t}"`
 const download=`<a class="pill" download href="Ahmad-Mahook-CV.pdf" ${label('Download CV')}>${icon('download-simple')}<span>Download CV</span></a>`
 const links=socials.map(([name,,href])=>`<a href="${href}" class="${name}" ${label(name)}>${name==='Email'?icon('envelope-simple'):brand(name.toLowerCase())}</a>`).join('')
 const logo='<a class="logo" aria-label="Ahmad Mahook home" href="./"><img src="mark.png" width="34" height="34" alt=""><span>Ahmad Mahook</span></a>'
+import {extraSections} from './content.mjs'
+const stories=sections=>sections.map(s=>`<section class="story"><h2>${s.title}</h2><p>${s.text}</p>${s.image?`<img width="${s.image.width}" height="${s.image.height}" loading="lazy" src="${s.image.src}" alt="${s.image.alt}">`:''}</section>`).join('')
 function page(id,title,body,description='Ahmad Mahook, product designer specializing in B2B products and services.'){
  const nav=['Home','Projects','About'].map((name,i)=>{
  const path=i?name.toLowerCase():'index'
@@ -33,7 +35,7 @@ ${id==='404'?`<base href="${base}">`:''}
 <link rel="icon" href="mark.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body id="top"><div class="weather" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a>
 <header>${logo}<nav>${nav}</nav>${download}<button id="theme" ${label('Switch theme')}>${icon('moon')}${icon('sun')}</button></header>
-<main id="main">${body}</main>
+<main id="main">${body}${stories(extraSections[id]||[])}</main>
 <footer>${logo}<p>Zero to one, by me. Still getting better.</p><div class="social">${links}<button id="copy" data-email="${email}" ${label('Copy email')}>${icon('copy')}</button><output></output></div>
 <button id="privacy" hidden>Cookies</button></footer>
 <a hidden id="up" href="#top" ${label('Back to top')}>${icon('arrow-up')}</a>
@@ -56,7 +58,7 @@ const artwork={
  clarix:`<div class="chip">${icon('chat-circle')} 8 messages</div><div class="chip">${icon('calendar')} Standup</div><div class="panel timer">${icon('moon-stars')}<b>25:00</b><span class="dial"></span>Focus time</div>`,
  relooq:`<div class="panel queue"><b>Call queue</b><div class="bars">${[6,12,8,18,10,22,12,6,10,16,8,4].map(h=>`<span style="height:${h}px"></span>`).join('')}</div>${['In call','Waiting','Waiting'].map((s,i)=>`<div>${icon('phone')}<i></i><time>00:${12+i*7}</time><span>${s}</span></div>`).join('')}</div>`
 }
-const visual=p=>`<div aria-hidden="true" class="art ${p.id}">${artwork[p.id]||icon('squares-four')}</div>`
+const visual=p=>`<div aria-hidden="true" class="art ${p.visual||p.id}">${artwork[p.visual||p.id]||icon('squares-four')}</div>`
 const tags=p=>`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`
 const cards=projects.map(p=>`<a class="card project" href="${p.id}.html">${visual(p)}<div><small>${p.year}</small>${icon('arrow-up-right')}<h3>${p.name} — ${p.subtitle}</h3>${p.line}<p>${p.summary}</p>${tags(p)}</div></a>`).join('')+
  '<div class="empty">'+`<div>${icon('folder-dashed')} Coming soon</div>`.repeat(2)+'</div>'
@@ -76,7 +78,7 @@ page('projects','Projects',`<div class="hero"><h1>Projects</h1></div><section ar
 projects.forEach((p,i)=>{
  const adjacent=(n,t)=>`<a href="${n.id}.html">${t} · ${n.name}</a>`
  page(p.id,p.name+' — '+p.subtitle,`<section class="hero"><small>${p.year}</small><h1>${p.name} — ${p.subtitle}</h1><p>${p.summary}</p>${tags(p)}</section>${visual(p)}
- ${p.sections.map(s=>`<section class="story"><h2>${s.title}</h2><p>${s.text}</p>${s.image?`<img width="${s.image.width}" height="${s.image.height}" loading="lazy" src="${s.image.src}" alt="${s.image.alt}">`:''}</section>`).join('')||'<p class="pending">Full case study coming soon.</p>'}
+ ${stories(p.sections||[])||'<p class="pending">Full case study coming soon.</p>'}
  <div class="next">${adjacent(projects.at(i-1),'Previous')}${adjacent(projects[(i+1)%projects.length],'Next')}</div>`,p.summary)
 })
 

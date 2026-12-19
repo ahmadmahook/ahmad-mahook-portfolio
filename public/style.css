@@ -184,7 +184,7 @@ footer .social{margin-right:22px}
 .weather{position:absolute;inset:0 0 auto;height:420px;pointer-events:none;overflow:hidden;z-index:-1}
 .weather:before,.weather:after{content:"";position:absolute}
 .weather:before{inset:0;background:radial-gradient(ellipse 32% 11% at 9% 52%,#fff5,transparent),radial-gradient(ellipse 24% 9% at 18% 47%,#fff3,transparent),radial-gradient(ellipse 24% 9% at 91% 75%,#fff4,transparent);opacity:calc(1 - var(--invert))}
-.weather:after{right:15%;top:35%;width:28px;height:28px;border-radius:50%;box-shadow:-6px 4px #d7e6f5;opacity:var(--invert)}
+.weather:after{right:8%;top:24%;width:28px;height:28px;border-radius:50%;box-shadow:-6px 4px #d7e6f5;opacity:var(--invert)}
 #theme{display:grid;place-items:center}
 #theme svg{grid-area:1/1;transition:opacity var(--control) var(--ease)}
 #theme svg:first-child{opacity:calc(1 - var(--invert))}
@@ -198,7 +198,7 @@ nav [aria-current]:before{content:"";position:absolute;inset:0;border-radius:99p
 @keyframes enter{from{opacity:.35;transform:translateY(12px)}}
 @keyframes drift{from{transform:translateX(-14px)}}
 @keyframes assemble{from{transform:translateY(6px) scale(.94);opacity:.4}}
-@keyframes collect{from{transform:translate(-16px,-12px);opacity:1}}
+@keyframes collect{from{transform:translate(var(--dx,-38px),var(--dy,-26px));opacity:1}}
 @media(prefers-reduced-motion:no-preference){
  nav [aria-current]:before{view-transition-name:selection}
  ::view-transition-group(selection){animation-duration:var(--control);animation-timing-function:var(--ease)}
@@ -208,8 +208,8 @@ nav [aria-current]:before{content:"";position:absolute;inset:0;border-radius:99p
  .hero>:nth-child(4){animation-delay:120ms}
  .hero>:nth-child(5){animation-delay:160ms}
  .weather:before{animation:drift calc(10 * var(--entry)) var(--ease)}
- .entered .chair path,.entered .lunar span,.entered .panel{transform-origin:center;animation:assemble var(--entry) var(--ease) backwards}
- .entered .chair path:last-child,.entered .timer{animation-delay:var(--fast)}
+ .entered .lunar span,.entered .panel{transform-origin:center;animation:assemble var(--entry) var(--ease) backwards}
+ .entered .timer{animation-delay:var(--fast)}
  .entered .chip{animation:collect var(--entry) var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -235,7 +235,19 @@ a:active,button:active,.project:active,.pill:active{transform:scale(.98)}
 .dial{display:block;width:60%;height:4px;background:var(--soft);border-radius:6px;margin:8px 0}
 .dial:before{content:"";display:block;width:45%;background:var(--blue);height:100%;border-radius:inherit}
 .chip{opacity:.78;left:13%;top:21%}
-.chip+.chip{right:13%;bottom:21%}
+.chip+.chip{--dx:38px;--dy:26px;right:13%;bottom:21%}
 .lunar span{position:relative}
 .lunar span:after{content:"";position:absolute;inset:-10%;border:1px solid var(--blue);border-radius:50%;opacity:.45}
-@media(max-width:640px){.weather:after{right:10%;top:43%}.traits svg{width:60px;height:42px;margin-bottom:14px}.queue{width:94%}.chip{left:4%}.chip+.chip{right:4%}}
+@media(max-width:640px){.weather:after{right:7%;top:32%;width:18px;height:18px}.traits svg{width:60px;height:42px;margin-bottom:14px}.queue{width:94%}.chip{left:4%}.chip+.chip{right:4%}}
+
+main>.art{max-width:680px;margin-inline:auto}
+.sheet{max-width:112px}
+.timer{max-width:210px}
+@media(prefers-reduced-motion:no-preference){
+ .entered #trace rect{animation:trace var(--entry) var(--ease)}
+ @keyframes trace{from{transform:translateY(270px)}}
+ .entered .lunar span:after{animation:orbit var(--entry) var(--ease)}
+ @keyframes orbit{from{transform:scale(.8);opacity:0}}
+}
+@media(min-width:441px) and (max-width:900px){.weather:after{top:21%;right:5%}}
+@media(max-width:440px){.weather:after{top:33%}}

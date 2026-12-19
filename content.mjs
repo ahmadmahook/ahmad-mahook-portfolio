@@ -50,3 +50,4 @@ export const profiles=[
  ['Letterboxd','letterboxd','@ahmadmahook','My film diary',interests[2][1]],
  ['Spotify','spotify','Ahmad Mahook','What I listen to',interests[3][1]]
 ]
+export const extraSections={} // page id -> [{title,text,image?:{src,alt,width,height}}]

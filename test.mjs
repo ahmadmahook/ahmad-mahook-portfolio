@@ -69,9 +69,15 @@ try{
    }
   }
   await p.click('#theme')
+  await p.waitForFunction(mode=>document.documentElement.dataset.mode && document.documentElement.dataset.mode!==mode,colorScheme)
   await p.reload()
   assert.notEqual(await p.evaluate(()=>getComputedStyle(document.body).colorScheme),colorScheme)
   assert.deepEqual(errors,[])
+  await p.emulateMedia({reducedMotion:'reduce'})
+  await p.goto(url)
+  assert.equal(await p.locator('.hero h1').evaluate(el=>getComputedStyle(el).animationName),'fade')
+  await p.keyboard.press('Tab')
+  assert(await p.locator('.skip').evaluate(el=>el===document.activeElement))
   console.log(width,colorScheme,'passed')
   await p.close()
  }
