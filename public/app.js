@@ -79,6 +79,7 @@ if ($("#back") && document.referrer) {
 const picker = all(".picker button"),
   scenes = all(".demo article");
 function select(i) {
+  $(".picker")?.style.setProperty("--choice", i);
   picker.forEach((b, j) => {
     b.ariaPressed = String(i === j);
     scenes[j].hidden = i !== j;

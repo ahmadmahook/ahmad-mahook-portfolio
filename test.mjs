@@ -10,6 +10,29 @@ const browser = await chromium.launch({
   args: ["--remote-debugging-port=9228"],
 });
 const url = "http://127.0.0.1:4174/";
+async function verifySurfaces(p, dark) {
+  const cards = await p.locator(".project").evaluateAll((nodes) =>
+    nodes.map((card) => {
+      const frame = getComputedStyle(card);
+      const inside = getComputedStyle(card.querySelector(".inside"));
+      return [
+        frame.backgroundColor,
+        inside.backgroundColor,
+        frame.borderColor,
+        inside.borderColor,
+        frame.color,
+        getComputedStyle(card.querySelector("p")).color,
+        frame.backgroundImage.includes("repeating-linear-gradient"),
+      ];
+    }),
+  );
+  assert(cards.length);
+  const rgb = (n) => `rgb(${n}, ${n}, ${n})`;
+  const palette = dark
+    ? [38, 29, 64, 64, 250, 163]
+    : [245, 255, 212, 212, 23, 82];
+  for (const card of cards) assert.deepEqual(card, [...palette.map(rgb), true]);
+}
 async function verifyCards(p) {
   const cards = await p.locator(".project").all();
   const rest = async (card) =>
@@ -236,6 +259,26 @@ try {
         shift = Math.max(shift, cls);
         if (overflow || size > 350 * 1024)
           errors.push([width, file, overflow, size]);
+        if (file === "index.html" || file === "projects.html")
+          await verifySurfaces(p, colorScheme === "dark");
+        if (file === "index.html") {
+          const options = await p
+            .locator(".picker button")
+            .evaluateAll((buttons) =>
+              buttons.map((b) => [
+                b.textContent,
+                b.childElementCount,
+                b.offsetWidth,
+                b.offsetHeight,
+                getComputedStyle(b).fontWeight,
+              ]),
+            );
+          assert.deepEqual(options, [
+            ["Bad", 0, 72, 36, "500"],
+            ["Good", 0, 72, 36, "400"],
+            ["Great", 0, 72, 36, "400"],
+          ]);
+        }
         if (review && [375, 768, 1440].includes(width))
           await p.screenshot({
             animations: "disabled",
@@ -292,6 +335,7 @@ try {
         );
         assert.equal(await p.locator("#theme svg:visible").count(), 1);
         await p.click("#theme");
+        await verifySurfaces(p, colorScheme === "light");
         assert(
           await p
             .locator(
@@ -305,7 +349,19 @@ try {
           await p.locator("html").getAttribute("data-theme"),
           colorScheme,
         );
-        await p.getByText("Great", { exact: true }).click();
+        const great = p.getByRole("button", { name: "Great", exact: true });
+        if (width === 375) await great.tap();
+        else await great.click();
+        assert.equal(await great.getAttribute("aria-pressed"), "true");
+        assert.equal(
+          await p
+            .locator(".picker")
+            .evaluate(
+              (el) =>
+                new DOMMatrix(getComputedStyle(el, "::before").transform).m41,
+            ),
+          144,
+        );
         assert.equal(await p.locator(".demo article:visible").count(), 1);
         await p.evaluate(() => scrollTo(0, 1600));
         await p.waitForSelector(".floating");

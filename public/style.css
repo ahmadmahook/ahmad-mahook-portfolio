@@ -50,6 +50,14 @@
 }
 :root {
   --paper: var(--neutral-100);
+  --project-frame: var(--neutral-100);
+  --project-surface: var(--neutral-white);
+  --project-pattern: rgb(0 0 0 / 3.5%);
+  --segment-track: var(--neutral-50);
+  --segment-line: var(--neutral-200);
+  --segment-fill: var(--neutral-white);
+  --segment-edge: var(--neutral-300);
+  --segment-text: var(--neutral-500);
   --surface: var(--neutral-50);
   --raised: white;
   --soft: #ebebeb;
@@ -84,10 +92,17 @@
   --unit: 4px;
   --radius: 16px;
 }
-[data-theme="dark"],
-.project {
+[data-theme="dark"] {
   color-scheme: dark;
   --paper: #0a0a0a;
+  --project-frame: var(--neutral-800);
+  --project-surface: #1d1d1d;
+  --project-pattern: rgb(255 255 255 / 3.5%);
+  --segment-track: var(--neutral-800);
+  --segment-line: var(--neutral-700);
+  --segment-fill: var(--neutral-700);
+  --segment-edge: var(--neutral-600);
+  --segment-text: var(--neutral-400);
   --surface: #171717;
   --raised: #262626;
   --soft: #262626;
@@ -551,30 +566,51 @@ footer {
   display: none;
 }
 .js .picker {
+  --segment-width: 72px;
+  --segment-height: 36px;
   display: flex;
   position: absolute;
   left: 48%;
   top: 40px;
-  gap: 4px;
-  background: var(--rule);
-  box-shadow: inset 0 0 0 1px var(--line);
+  gap: 0;
   padding: 4px;
-  border-radius: 24px;
+  background: var(--segment-track);
+  box-shadow: inset 0 0 0 1px var(--segment-line);
+  border-radius: 12px;
+  isolation: isolate;
   z-index: 1;
 }
-.picker .btn {
-  min-width: 72px;
-  height: 36px;
-  color: var(--text);
-  transition:
-    color 240ms,
-    background-color 240ms;
+.picker::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: var(--segment-width);
+  background: var(--segment-fill);
+  border-radius: 8px;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 1px var(--segment-edge);
+  transform: translateX(calc(var(--choice, 0) * 100%));
+  transition: transform var(--hover-time) var(--ease-out);
+  pointer-events: none;
+  z-index: -1;
+}
+.picker button {
+  width: var(--segment-width);
+  height: var(--segment-height);
+  padding: 0;
+  background: transparent;
+  border-radius: 8px;
+  font: 400 14px/20px var(--mono);
+  color: var(--segment-text);
+  transition: color 150ms;
 }
 .picker [aria-pressed="true"] {
-  color: var(--on);
-  background: var(--ink);
-  font-weight: 600;
-  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-weight: 500;
+}
+.picker button:focus-visible {
+  outline-offset: -2px;
 }
 .js .demo article > div + div {
   padding-top: 64px;
@@ -594,13 +630,42 @@ footer {
 }
 .project,
 .study .art {
-  background: #171717
-    repeating-linear-gradient(135deg, transparent 0 6px, #ffffff09 6px 7px);
+  background-color: var(--project-frame);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    var(--project-pattern) 6px 7px
+  );
   color: var(--ink);
-  border: 1px solid #333;
+  border: 1px solid var(--edge);
   border-radius: 16px;
   padding: 16px;
   margin-top: 24px;
+}
+.study .art {
+  --project-frame: #171717;
+  --project-pattern: #ffffff09;
+  border-color: #333;
+}
+.project,
+.project .inside,
+.project small,
+.project p,
+.project .tags span {
+  transition:
+    background-color var(--hover-time),
+    border-color var(--hover-time),
+    color var(--hover-time);
+}
+.project .secondary {
+  transition:
+    background-color var(--hover-time),
+    color var(--hover-time),
+    box-shadow var(--hover-time),
+    transform var(--hover-time) var(--ease-out);
+}
+.project .secondary:active {
+  transition-duration: 100ms;
 }
 #work > p {
   margin-bottom: 48px;
@@ -625,8 +690,8 @@ footer {
 .inside {
   padding: 24px;
   border-radius: 10px;
-  border: 1px solid #333;
-  background: #1d1d1d;
+  border: 1px solid var(--edge);
+  background: var(--project-surface);
   display: grid;
   grid-template-columns: 3fr 1fr;
   align-items: center;
@@ -762,6 +827,14 @@ footer .signature {
   :root:not([data-theme]) {
     color-scheme: dark;
     --paper: #0a0a0a;
+    --project-frame: var(--neutral-800);
+    --project-surface: #1d1d1d;
+    --project-pattern: rgb(255 255 255 / 3.5%);
+    --segment-track: var(--neutral-800);
+    --segment-line: var(--neutral-700);
+    --segment-fill: var(--neutral-700);
+    --segment-edge: var(--neutral-600);
+    --segment-text: var(--neutral-400);
     --surface: #171717;
     --raised: #262626;
     --soft: #262626;
@@ -1057,7 +1130,8 @@ footer .signature {
     margin: auto;
   }
   .js .picker {
-    position: static;
+    position: relative;
+    inset: auto;
     width: max-content;
     margin: auto;
   }
