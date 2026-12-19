@@ -43,6 +43,7 @@ jobs:
             return data.build_type === 'workflow'
       - run: node build.mjs
         env:
+          REFRESH: 1
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-artifact@v4
         with:

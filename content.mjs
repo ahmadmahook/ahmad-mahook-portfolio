@@ -1,60 +1,284 @@
-export const email='ahmadjafarimahook@gmail.com'
-export const socials=[
- ['LinkedIn','linkedin-logo','https://www.linkedin.com/in/ahmadmahook/'],
- ['WhatsApp','whatsapp-logo','https://wa.me/989365357036'],
- ['Email','envelope-simple','mailto:'+email],
- ['GitHub','github-logo','https://github.com/ahmadmahook']]
-export const qualities=[
- ['path','Keep going',"I don't need all the answers to start. I learn, adapt, and keep moving until I find the way forward."],
- ['magnifying-glass','Question the obvious',"I'm curious about what others overlook. I ask questions, challenge assumptions, and look for what's really going on."],
- ['flask','Learn by doing',"I don't wait until I feel ready. I experiment, make mistakes, and turn what I learn into better work."]]
-export const projects=[
- {id:'assembly',name:'Mobile Assembly Line',subtitle:'From Physical to Digital',year:2026,
- line:'Digitizing assembly-line operations',
- summary:'I mapped how teams worked on the assembly line and brought their manual processes into one digital platform, making day-to-day operations easier to manage.',
- tags:['Service Design','Enterprise UX','B2B Product Design','SaaS','Workflow Automation','Process Mapping'],sections:[]},
- {id:'clarix',name:'ClariX',subtitle:'Protecting Deep Work',year:2025,
- line:'Reducing mental pressure at work',
- summary:'I designed a browser extension that brings workplace tools together and cuts notification overload so tech professionals can protect their focus and plan their day.',
- tags:['Product Design','Service Design','Browser Extension','Interaction Design','Productivity & Wellbeing'],sections:[]},
- {id:'relooq',name:'ReLOOQ',subtitle:'Call Center Platform',year:2024,
- line:'Bringing order to complexity',
- summary:'I redesigned a call center platform for a team of 300. I restructured the admin dashboard and operator interface to make workflows clearer and more consistent.',
- tags:['Enterprise Product Design','B2B','Workflow Design','Information Architecture','End-to-End Design'],sections:[]}
-]
-export const interests=[
- ['Persian carpets',''],['Chess','https://www.chess.com/member/ahmadmahook'],
- ['Movies','https://letterboxd.com/ahmadmahook/'],['Music','https://open.spotify.com/user/1l3jvujgze5gvfge5nykmiic2']]
+export const projects = [
+  {
+    visual: "assembly",
+    selected: true,
+    name: "Mobile Assembly Line",
+    title: "From Physical to Digital",
+    year: "2026",
+    intro: "Digitizing and streamlining assembly-line operations.",
+    description:
+      "Mapped existing workflows and transformed manual processes into a digital platform, helping teams manage operations through a more structured and efficient system.",
+    tags: [
+      "Service Design",
+      "Enterprise UX",
+      "B2B Product Design",
+      "SaaS",
+      "Workflow Automation",
+      "Process Mapping",
+    ],
+    sections: [],
+  },
+  {
+    visual: "clarix",
+    selected: true,
+    name: "ClariX",
+    title: "Protecting Deep Work",
+    year: "2025",
+    intro: "Reducing workplace mental pressure for tech professionals.",
+    description:
+      "Designed a browser extension that brings workplace tools together, reduces notification overload, and helps tech professionals protect their focus and manage their workday.",
+    tags: [
+      "Product Design",
+      "Service Design",
+      "Browser Extension",
+      "Interaction Design",
+      "Productivity & Wellbeing",
+    ],
+    sections: [],
+  },
+  {
+    visual: "relooq",
+    selected: true,
+    name: "ReLOOQ",
+    title: "Call Center Platform",
+    year: "2024",
+    intro: "Bringing Order to Complexity",
+    description:
+      "Redesigned an end-to-end call center platform used by a 300-person team, restructuring both the admin dashboard and operator interface to create a clearer, more consistent workflow.",
+    tags: [
+      "Enterprise Product Design",
+      "B2B",
+      "Workflow Design",
+      "Information Architecture",
+      "End-to-End Design",
+    ],
+    sections: [],
+  },
+];
+export const cv = {
+  Experience: [
+    [
+      "Taba Telecom",
+      "Product Designer",
+      "Oct 2024 — Present · Full-time · On-site",
+      "Designed a B2B manufacturing platform used by phone assembly-line operators, covering product setup, operator workflows, dashboards, barcode operations, permissions, and activity logs across 15+ features.",
+    ],
+    [
+      "The Top Dogs Studio",
+      "Product Designer",
+      "Sep 2025 — Dec 2025 · Part-time · Remote",
+      "Contributed to UX flows and interface design for a consumer mobile product for an international client as part of a remote design team.",
+    ],
+    [
+      "ReLOOQ",
+      "Junior Product Designer",
+      "Jan 2024 — Oct 2024 · Full-time · Remote",
+      "Redesigned two B2B platforms, a survey maker and a call center tool (admin + operator), for 500+ users, improving task completion by 15% and reducing user errors by 10% after redesign rollout.",
+    ],
+  ],
+  "Volunteer work": [
+    [
+      "MarziUXD",
+      "UX Mentor",
+      "Nov 2025 — Apr 2026 · Part-time · Remote",
+      "Assisted a senior industry mentor in running a structured design challenge for 50+, guiding them through building case studies and navigating early-career design through group workshops and ongoing feedback.",
+    ],
+  ],
+  Education: [
+    [
+      "Iran University of Science & Technology",
+      "Master of Business Administration (MBA)",
+      "Sep 2025 — Sep 2027",
+    ],
+    [
+      "Allameh Tabataba'i University of Tehran",
+      "Bachelor's degree, Law",
+      "Sep 2018 — Jun 2023",
+    ],
+  ],
+  Skills: [
+    "UX Design",
+    "UI Design",
+    "Interaction Design",
+    "UX Research",
+    "Product Thinking",
+    "Design Systems",
+    "AI Product Design",
+    "Usability Testing",
+    "Product Documentation",
+    "Enterprise Products",
+    "B2B SaaS",
+    "Complex Workflows",
+  ],
+  Tools: [
+    "Pen + Paper",
+    "Figma",
+    "FigJam",
+    "Framer",
+    "Notion",
+    "Miro",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Microsoft Clarity",
+  ],
+  Languages: ["Persian — Native.", "English — Full Professional proficiency."],
+};
+export const chairs = [
+  [
+    "Bad",
+    "You notice what doesn't work.",
+    "You sit down, and something feels wrong. The chair is uncomfortable, and instead of focusing on what you came to do, you're thinking about the chair itself.",
+    "The design gets in your way.",
+  ],
+  [
+    "Good",
+    "You notice how well it works.",
+    "You sit on a beautifully designed chair. It's comfortable, thoughtfully made, and pleasant to look at. You appreciate the chair and the designer behind it.",
+    "The design earns your attention.",
+  ],
+  [
+    "Great",
+    "You simply experience it.",
+    "You sit down, have a conversation, read a book, or enjoy a moment of rest. When you're finished, you get up and leave without giving the chair a second thought.",
+    "The design disappears into the experience.",
+  ],
+];
+export const extraSections = {};
+export const site = "https://ahmadmahook.github.io/ahmad-mahook-portfolio/";
+export const email = "ahmadjafarimahook@gmail.com",
+  mail = "mailto:" + email,
+  phone = "+98 936 535 7036";
+export const socials = {
+  LinkedIn: "https://www.linkedin.com/in/ahmadmahook/",
+  WhatsApp: "https://wa.me/" + phone.replace(/\D/g, ""),
+  Email: mail,
+  GitHub: "https://github.com/ahmadmahook",
+};
+export const nav = {
+  index: "Home",
+  projects: "Projects",
+  about: "About",
+  cv: "CV",
+};
+export const copy = {
+  name: "Ahmad Mahook",
+  role: "Product Designer",
+  logo: "m.",
+  hello: "Hi, I'm Ahmad Mahook.",
+  headline: "I make things happen.",
+  intro:
+    "I'm drawn to problems bigger than myself. They're the ones that make me a better designer.",
+  philosophy: "The best design is the one you never notice.",
+  example:
+    "To understand how I think about design, let's look at something ordinary: a chair.",
+  closing: "I want to design things people never realize were designed.",
+  why: "That starts with understanding what people need and giving them room to focus on what matters.",
+  selected: "Selected work.",
+  work: "A selection of projects where complex problems meet thoughtful design.",
+  projects:
+    "An ongoing exploration of how design can bring clarity to complexity and create meaningful experiences.",
+  about: "I'm drawn to all kinds of things.",
+  stage: "You set the stage. Explore whatever you're curious to know about me.",
+  signature: "0 → 1 by me. Passionately iterating.",
+  copyright: "© 2027",
+  contact: "Let's talk",
+  progress: "Case study in development.",
+  pdf: "Ahmad-Mahook-CV.pdf",
+};
+export const profiles = {
+  chess: "https://www.chess.com/member/ahmadmahook",
+  cinema: "https://letterboxd.com/ahmadmahook/",
+  mahook: "https://maps.google.com/?q=33.178444,59.375917",
+  carpet: "https://www.metmuseum.org/art/collection/search/452921",
+};
+export const topics = [
+  {
+    id: "design",
+    name: "Design philosophy",
+    title: "Invisibility is what I strive for.",
+    body:
+      "Japanese minimalism and MUJI taught me to pay attention to everyday objects. Cinema taught me when to stop. When the editing feels natural, I forget there was ever a cut.\nI try to keep my attention on the problem, even when I’m tempted to think about how solving it will make me look. " +
+      copy.closing,
+  },
+  {
+    id: "journey",
+    name: "My journey",
+    title: "From the track to design.",
+    body: "I studied law because I loved it. Design eventually became the work I wanted to do every day. My MBA is a way to understand the business decisions that shape what we design.",
+    items: [
+      "Monday, January 17, 2000 · Born at 5 a.m.",
+      "Childhood · Curious and full of stories",
+      "2015–2016 · National junior running medals",
+      "2018 · Started studying law",
+      "2023 · Graduated in law",
+      "2024 · Started working in product design",
+      "2025 · Began my MBA",
+      "Today · Designing, learning and exploring",
+    ],
+  },
+  {
+    id: "sports",
+    name: "Sports",
+    title: "Blue since seven.",
+    body: "I’ve supported Chelsea since I was seven. Didier Drogba is my favorite player. Even now I remember the 2009 Champions League semifinal and the disappointment of that night.\nOn the track I ran the 800 m and 1,500 m. In 2015 and 2016 I won four national junior medals, one gold and three silver. It’s been a while since I ran regularly. I want to get back to it.",
+  },
+  {
+    id: "chess",
+    name: "Chess",
+    title: "Every move makes you think.",
+    body: "I discovered chess at 23. I love the hesitation before a move, when I’m trying to imagine all the ways it could play out.\nI play Rapid on Chess.com. My favorite opening is the Queen’s Gambit.",
+    link: "Chess.com · ahmadmahook",
+  },
+  {
+    id: "cinema",
+    name: "Cinema",
+    title: "A seat for everyone.",
+    body: "I love character-driven films. My favorite director is Billy Wilder. I admire a film that draws in someone who rarely goes to the movies and still rewards a lifetime of studying cinema. I want that same depth and accessibility in my work.",
+    link: "Letterboxd",
+    items: [
+      "8½ — Federico Fellini",
+      "Some Like It Hot — Billy Wilder",
+      "The Godfather — Francis Ford Coppola",
+      "Inglourious Basterds — Quentin Tarantino",
+    ],
+  },
+  {
+    id: "music",
+    name: "Music",
+    title: "Rock for walking.",
+    body: "Jazz helps me focus or unwind. I listen to classical music while I work, too. I keep coming back to Shostakovich and Madrugada. For The Snowstorm, I prefer Vladimir Fedoseyev.\nClassical covers show example recordings.",
+    items: [
+      "Ode to the Mets — The Strokes",
+      "Piano Concerto No. 2, I. Moderato — Sergei Rachmaninoff",
+      "The Gadfly Suite — Dmitri Shostakovich",
+      "The Snowstorm — Georgy Sviridov",
+    ],
+  },
+  {
+    id: "carpet",
+    name: "Art & Iranian carpets",
+    title: "Just look at them.",
+    body: "Some of the most beautiful things on Earth are Iranian carpets. Their patterns, colors, craftsmanship, and astonishing complexity fascinate me.\nArt, in all its forms, is something I'm endlessly curious about.",
+    link: "The Seley Carpet · The Met",
+  },
+  {
+    id: "mahook",
+    name: "Mahook",
+    title: "A little moon.",
+    body: "Mahook means little moon. It is also the name of the village where my father was born, and it became part of my family name.\nI've visited the village myself, and its natural surroundings are something I particularly appreciate.",
+    link: "33.178444° N, 59.375917° E",
+  },
+  {
+    id: "nature",
+    name: "Nature",
+    title: "Nature is a miracle.",
+    body: "I can find inspiration in another designer's work or discover an interesting idea on a website. But nature inspires me differently.\nWhen I spend time in nature, ideas emerge in ways I cannot trace. Sometimes I stop and look at the details of a leaf, the shape of a tree, the sky, or the mountains.\nThere is something deeply fascinating about finding inspiration without deliberately searching for it.",
+  },
+];
 
-
-export const home={
- brand:'mahook',role:'Product designer',contact:'Contact',cv:'Download CV',more:'More about me',
- title:"I'm a designer, but nobody is perfect.",
- bio:'I break complex problems into clear products, and I look for the ones bigger than me.',
- counter:'complexity',work:'Selected projects',talk:"Let's talk",
- prompt:'Something in mind, or feedback on this website?',
- footer:'Zero to one, by me. Still getting better.'
-}
-// Each fragment has a symbol, horizontal position, vertical offset and rotation.
-export const fragments=[
- ['tabs',7,9,-13],['wave',14,-51,9],['list',21,29,8],
- ['timer',27,-31,-7],['chat',33,42,-11],['check',38,-45,13],
- ['call',62,35,-9],['tabs',67,-41,10],['wave',74,23,-6],
- ['list',80,-36,-12],['timer',86,43,7],['chat',93,-9,12]
-]
-export const about={
- title:'I love problems bigger than me.',
- intro:'B2B is where I’ve done most of my work. I’m open to other kinds of problems, too.',
- chair:['A bad chair makes you notice it. A good chair makes you say “wow.”','The best chair? You sit down, do what you came for and leave without giving it a thought.','That’s the kind of design I want to make.'],
- name:'My father was born in Mahook, a small village in Iran. That’s where my name comes from. It means “little moon.”',
- map:'https://maps.google.com/?q=33.178444,59.375917',
- coords:'33°10′42.4″N 59°22′33.3″E',
- hobbies:'I love Persian carpets, chess, movies and music.',
- close:'I’m not afraid of failure. I look at everything with a designer’s eye. Designing is what I love most.'
-}
-export const profiles=[
- ['Chess.com','chessdotcom','@ahmadmahook','My games and ratings',interests[1][1]],
- ['Letterboxd','letterboxd','@ahmadmahook','My film diary',interests[2][1]],
- ['Spotify','spotify','Ahmad Mahook','What I listen to',interests[3][1]]
-]
-export const extraSections={} // page id -> [{title,text,image?:{src,alt,width,height}}]
+export const attribution = {
+  mahook:
+    '<small>Mahook, South Khorasan Province, Iran · Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>',
+  nature:
+    '<small><a href="https://commons.wikimedia.org/wiki/File:Taro_leaf_underside,_backlit_by_sun.jpg">Taro leaf underside, backlit by sun</a> by Avenue · Resized WebP · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>',
+};

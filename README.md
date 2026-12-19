@@ -1,11 +1,32 @@
-# Ahmad Mahook portfolio
+# Ahmad Mahook · Portfolio 1.1
 
-Run npm ci with Node 22, then node build.mjs. Serve dist with VS Code Live Server. Run node test.mjs with Chrome installed for layout, theme, PDF, scroll interaction and Lighthouse checks.
+Node 22 builds static pages for [GitHub Pages](https://ahmadmahook.github.io/ahmad-mahook-portfolio/). Run **npm ci** and **npm start**. Open http://127.0.0.1:4174/ or http://127.0.0.1:4174/components.html. The server serves dist. Run **npm run build** after source edits.
 
-Edit content.mjs to change copy, profiles and projects. A project's unique lowercase id becomes its HTML filename. Each entry in sections accepts title, text and optional image with src, width, height and alt. Put files in public. Artwork in build.mjs uses the project id and defaults to a grid icon.
+## Architecture and editing
 
-Contact links open the visitor's email application.
+- build.mjs owns the route table, metadata, share image, icons, sitemap and fonts. Keep public assets flat. dist is disposable. The short head script initializes the saved theme before paint. Browser behavior lives in public/app.js.
+- See [DESIGN.md](DESIGN.md) and [MOTION.md](MOTION.md) for shared geometry, typography, colors, button states, shadows and animation.
+- Edit content.mjs for shared copy, socials, projects, chair states, CV entries and topics. Content strings are trusted source code. Review markup and escape special characters before adding external data.
+- Copy a project record. Give it a unique lowercase id, choose assembly, clarix or relooq for visual, set selected and year, and add sections as objects with title and body. Existing routes default to the visual name. Empty sections show the development notice. Add frames as a list of up to three local 4:3 image filenames with the main asset first. Supply equivalent descriptions in the study. Use extraSections keyed by page id for additional text sections.
+- Topic records need a unique id, name, title and body. Separate paragraphs with a newline. Add the matching illustration in art.mjs and --paint in public/style.css. Use details in components.mjs for custom layouts. Update profiles for the link destination. Test about.html#music, Escape and browser Back.
+- Build-time profile refresh uses REFRESH=1. activity.mjs reads public Chess.com stats and Letterboxd RSS with timeouts, escaped output and dated local fallbacks. Update snapshots from verified results. No visitor API requests or credentials are required.
 
-Pages publishes on pushes to main, manual runs and a daily refresh of Letterboxd at 05:27 UTC. SITE_URL controls the canonical base for social previews and the custom 404 page. Chess.com ratings load in the browser and are cached for an hour.
+## Verification and release
 
-Fonts are self-hosted Latin subsets of variable Inter Tight, plus JetBrains Mono. UI glyphs come from Phosphor Light and brand marks from Simple Icons.
+Stop the preview before testing. Set SITE_URL to http://127.0.0.1:4174, run **node scripts/check --local-only**, then **node test.mjs** with REVIEW=1 and Chrome installed. Review the ignored screenshots and lighthouse.json. Clear SITE_URL for production. The workflow on main checks the build, runs Chrome and Lighthouse, refreshes public data, then publishes dist using the Pages base URL. Confirm Actions and run **node scripts/check --live-only**. The daily schedule also refreshes data.
+
+Version 1 replaces the prior UI at 9005063. The old history is preserved. Remaining editorial work includes finished project studies, screenshots, the final wordmark and confirmation of classical editions.
+
+## Asset record
+
+- Ahmad supplied the unchanged portrait and original PDF. Inter and IBM Plex Mono come from Fontsource. Tabler supplies outline icons. Build output includes their licenses.
+- Original SVG chair, topic illustrations and project art are in art.mjs. The carpet detail and thumbnail use [The Seley Carpet, The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/452921), public-domain image DP216190.
+- albums.json records Apple catalog links, performers, editions and source artwork. Local WebP covers accompany the links. Classical selections illustrate the works. Film poster sources in display order are [8½](https://upload.wikimedia.org/wikipedia/en/4/46/8Mezzo.jpg), [Some Like It Hot](https://upload.wikimedia.org/wikipedia/commons/b/b8/Some_Like_It_Hot_%281959_poster%29.png), [The Godfather](https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg) and [Inglourious Basterds](https://upload.wikimedia.org/wikipedia/en/c/c3/Inglourious_Basterds_poster.jpg). These reduced images identify the works discussed. Rights remain with their respective owners.
+
+## Version 1.1
+
+The previous production build at 9005063 remained live because the first redesign had only been built locally. The existing .github/workflows/pages.yml publishes dist from main.
+
+Expanded panels use the [Chelsea crest](https://en.wikipedia.org/wiki/File:Chelsea_FC.svg) and [MUJI logo](https://commons.wikimedia.org/wiki/File:MUJI_logo.svg) as personal references. Both marks belong to their owners. Nature uses a resized WebP of [Taro leaf underside, backlit by sun](https://commons.wikimedia.org/wiki/File:Taro_leaf_underside,_backlit_by_sun.jpg) by Avenue, shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+public/iran.svg is a local regional map based on [Natural Earth 1:10m Admin 1](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson). South Khorasan is highlighted. Project each longitude and latitude to x = 244 + 53 × (longitude − 59.375917), y = 158 + 63 × (33.178444 − latitude). The marker is at (244, 158). Neighboring polygons are clipped by the viewBox.

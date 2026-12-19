@@ -1,14 +1,7 @@
-# Portfolio maintenance
+﻿# Portfolio maintenance
 
-Read DESIGN.md and MOTION.md before changing UI. They replace DESIGN_1.md. Follow the shared tokens in public/style.css. Present Ahmad as a product designer. Keep the site in English.
+Read DESIGN.md and MOTION.md before editing UI. Present Ahmad as a product designer in English. Use Node 22, semantic static HTML, CSS and deferred vanilla JS. Build dist from build.mjs. Never edit generated output.
 
-Use Node 22, semantic static HTML, CSS and deferred vanilla JS. Generate dist from build.mjs and content.mjs. Never edit generated files. Keep copy, links and projects in content.mjs. Use projects[].sections for case studies and extraSections keyed by page id. Reuse assembly, clarix or relooq artwork via visual. Derive lists from data.
+Edit content.mjs for copy, contact details, projects, CV and topics. Use projects[].sections, visual and extraSections keyed by page id. Keep supplied portrait and PDF unchanged. Preserve existing Pages URLs and the GitHub Actions workflow. Keep content accessible without JS. Respect reduced motion. Reserve media dimensions, defer secondary artwork and keep initial first-party resources under 350 KiB per page and browser JS below 10 KiB.
 
-Keep initial first-party resources within 350 KiB uncompressed per page including fonts and browser JS under 10 KiB. Exclude optional third parties and downloads. Reserve media dimensions and defer below-fold assets. Preserve content without JS and respect reduced motion.
-
-## Verification
-
-- Run npm ci and node scripts/check. Review git diff for unrelated edits.
-- Run node test.mjs with REVIEW=1. Inspect phone, tablet and desktop in both themes. Verify keyboard navigation, theme persistence, reduced motion, CV and any existing form states.
-- Report Lighthouse scores, weight, JS size, layout shifts and frame gaps.
-- GitHub Actions publishes dist to Pages. For authorized deployments verify the run and HTTP 200 for HTML, CSS, JS and fonts with node scripts/check --live-only.
+Run npm ci, node scripts/check --local-only and node test.mjs with REVIEW=1. Inspect both themes on phone, tablet and desktop. Review git diff. Report Lighthouse, weight, JS size, shifts and frame gaps. After authorized deployment check the Actions run and run node scripts/check --live-only.

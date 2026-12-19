@@ -1,24 +1,21 @@
-# Ahmad Mahook / Product designer
+# Design system
 
-The grid shows how related pieces fit together. Align navigation, content and footer to the same rails. Use 1px rules between neighboring panels, with shared edges and square corners. Let content determine panel width. Stack columns before text becomes cramped. Keep generous space around the main statement. Save pill shapes for actions.
+Open /components.html on the local server for the component review. Use the header to inspect both modes. Tab through buttons, then compare pressed, hover, loading and disabled treatments. The page stays outside navigation and the sitemap.
 
-## Color roles
+## Foundations
 
-| Token | Day | Night |
-| --- | --- | --- |
-| --paper | #dfe4ef | #0c111f |
-| --ink | #1c2333 | #edf1fa |
-| --text | #48546b | #b4bfd6 |
-| --line | #b4bdce | #343e54 |
-| --surface | #edf1f8 | #151d30 |
-| --accent | #ef5b45 | #ef5b45 |
+public/style.css starts with the neutral and blue palettes, local fonts and semantic roles. Use --paper for the canvas, --surface and --raised for panels, --ink for foreground and --text for supporting copy. Update dark values in both the manual selector and the system preference block. Project frames stay dark. Change fonts in the build asset map and @font-face together. Inter carries reading and display type. IBM Plex Mono carries controls and metadata.
 
-Use coral sparingly for small decorative signals such as the current navigation dot. Pair it with an independent state cue. Hairlines only group content. Use ink for focus outlines and strong control boundaries. Maintain AA contrast in both modes. Keep social marks in brand colors on contrasting grounds. Avoid gradient washes and card shadows.
-
-## Typography
-
-Self-host Latin variable Inter Tight for display, reading and controls. Display uses weight 650, tracking -0.055em and line height 1.02. Body starts at 16px with line height 1.55. Use JetBrains Mono at 12-14px for years, annotations and counters only. Keep headings in sentence case with a single color. Avoid eyebrow labels, decorative numbering and repeated link arrows.
+Keep spacing in multiples of four. The main rail is 88% wide up to 1184px. Layouts change at 1000, 820 and 700px, with smaller corrections at 380 and 350px. The header occupies 56px in every state.
 
 ## Components
 
-Use a 4px spacing unit, fluid gutters and a maximum frame width of 1152px. Keep controls at least 44px tall. Use semantic links for navigation and buttons for state changes. Provide visible keyboard focus and accessible names for inline SVG controls. Show the moon phase tooltip on hover and focus. Start with system colors and remember explicit choices.
+components.mjs exports HTML renderers. button takes a label, destination, class list, Tabler outline name and optional attributes. An empty destination creates a button. Set --height, --pad and --icon in .btn, .small and .large. The heights are 40, 32 and 44px respectively. The 1.5px secondary stroke is an inset shadow on the pseudo-element so it preserves outer dimensions. --shadow controls button elevation and --tile controls About cards. Edit --edge separately for contrast.
+
+Use class selectors scoped under .study and the project id for individual case studies. Illustration coordinates and project layers live in art.mjs. Keep real screenshots separate from the abstract illustrations. See README.md for content and publishing.
+
+## Version 1.1
+
+The full-width header rail has 10px insets and equal outside grid columns. The 36px contact pill sits 10px from three edges. Its 28px circle surrounds a 20px arrow. The 44px theme control contains a single visible 24px icon. The floating header keeps its 56px height at 92% desktop width, with smaller margins below 1000px.
+
+The chair picker uses --rule for the track and --ink for the pressed segment. Its three illustrations share the same chair geometry in art.mjs. The short leg, cushion and open book move attention from the problem to the activity. Courier New provides a closer fallback for Plex while fonts load.

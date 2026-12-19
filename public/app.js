@@ -1,98 +1,173 @@
-const one=s=>document.querySelector(s)
-const html=document.documentElement
-const get=k=>{try{return localStorage.getItem(k)}catch{}}
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
-const system=matchMedia('(prefers-color-scheme:dark)')
-function sync(){
- const night=html.dataset.mode?html.dataset.mode==='dark':system.matches
- theme.dataset.tip=night?'Light mode':'Dark mode'
- theme.setAttribute('aria-label','Dark mode')
- theme.setAttribute('aria-pressed',String(night))
+﻿const $ = (s) => document.querySelector(s),
+  all = (s) => [...document.querySelectorAll(s)];
+const root = document.documentElement,
+  system = matchMedia("(prefers-color-scheme:dark)");
+
+function theme(dark) {
+  root.dataset.theme = dark ? "dark" : "light";
+  $("#theme").ariaLabel = "Switch to " + (dark ? "light" : "dark") + " mode";
 }
-const theme=one('#theme')
-theme.onclick=()=>{
- html.dataset.mode=theme.getAttribute('aria-pressed')==='true'?'light':'dark'
- set('mode',html.dataset.mode)
- sync()
+let manual = !!root.dataset.theme;
+theme(manual ? root.dataset.theme === "dark" : system.matches);
+system.onchange = () => {
+  if (!manual) theme(system.matches);
+};
+$("#theme").onclick = () => {
+  manual = true;
+  theme(root.dataset.theme === "light");
+  try {
+    localStorage.theme = root.dataset.theme;
+  } catch {}
+  tip.hidden = true;
+};
+const menu = $("#menu"),
+  links = $("nav");
+function toggle(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  links.classList.toggle("shown", open);
+  if (open) links.querySelector("a").focus();
 }
-system.onchange=sync
-sync()
-one('#copy').onclick=async function(){
- const out=one('output')
- try{await navigator.clipboard.writeText(this.dataset.email);out.value='Copied'}
- catch{out.value=this.dataset.email}
- setTimeout(()=>out.value='',3000)
+menu.onclick = () => toggle(!links.classList.contains("shown"));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) toggle(false);
+});
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest("header")) toggle(false);
+});
+const tip = document.createElement("span");
+tip.id = "tip";
+tip.hidden = true;
+tip.ariaHidden = "true";
+document.body.append(tip);
+for (const el of all("[data-tip]")) {
+  el.onfocus = el.onmouseenter = () => {
+    if (!el.matches(":focus-visible") && !matchMedia("(hover:hover)").matches)
+      return;
+    tip.hidden = false;
+    tip.textContent = el.getAttribute("aria-label");
+    const b = el.getBoundingClientRect();
+    tip.style.left =
+      Math.max(
+        8,
+        Math.min(
+          innerWidth - tip.offsetWidth - 8,
+          b.left + (b.width - tip.offsetWidth) / 2,
+        ),
+      ) + "px";
+    tip.style.top = (b.top > 50 ? b.top - 44 : b.bottom + 8) + "px";
+  };
+  el.onblur = el.onmouseleave = () => (tip.hidden = true);
 }
-const up=one('#up')
-const rail=one('.rail')
-const reduce=matchMedia('(prefers-reduced-motion:reduce)')
-let distance=0
-let frame=0
-function updateScroll(){
- frame=0
- up.hidden=scrollY<Math.min(innerHeight*.9,html.scrollHeight-innerHeight)||scrollY<1
- if(!rail||reduce.matches)return
- const t=Math.min(1,Math.max(0,scrollY/distance))
- const value=Math.round(100*(1-t))+'%'
- const counter=rail.querySelector('span')
- if(counter.textContent!==value)counter.textContent=value
- if(!CSS.supports('animation-timeline:scroll()')){
-  rail.style.setProperty('--loose',1-t)
-  rail.style.setProperty('--visibility',Math.max(.09,1-5*t,5*t-4))
- }
+function scrollState() {
+  $("header").classList.toggle("floating", scrollY > 24);
+  $("#up").classList.toggle("show", scrollY > innerHeight);
+  tip.hidden = true;
 }
-function arrange(){
- rail.classList.remove('moving')
- if(reduce.matches){
-  rail.querySelector('span').textContent='0%'
-  return
- }
- const portrait=one('.portrait').getBoundingClientRect()
- const band=rail.getBoundingClientRect()
- distance=Math.max(1,band.top+scrollY)
- const parts=[...rail.querySelectorAll('svg')]
- const boxes=parts.map(el=>el.getBoundingClientRect())
- parts.forEach((el,i)=>{
-  const box=boxes[i]
-  const x=+el.style.getPropertyValue('--x')
-  el.style.setProperty('--dx',band.left+band.width*x/100-box.left-box.width/2+'px')
-  el.style.setProperty('--dy',portrait.top+portrait.height/2-box.top-box.height/2+'px')
- })
- rail.style.setProperty('--distance',distance+'px')
- rail.classList.add('moving')
- updateScroll()
+addEventListener("scroll", scrollState, { passive: true });
+scrollState();
+if ($("#print")) $("#print").onclick = () => print();
+if ($("#back") && document.referrer) {
+  const ref = new URL(document.referrer);
+  if (
+    [
+      new URL("./", location).href,
+      new URL("index.html", location).href,
+    ].includes(ref.href)
+  )
+    $("#back").href = "./#work";
 }
-if(rail){
- new ResizeObserver(arrange).observe(one('.intro'))
- reduce.addEventListener('change',arrange)
- arrange()
+const picker = all(".picker button"),
+  scenes = all(".demo article");
+function select(i) {
+  picker.forEach((b, j) => {
+    b.ariaPressed = String(i === j);
+    scenes[j].hidden = i !== j;
+  });
 }
-addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(updateScroll)},{passive:true})
-addEventListener('resize',()=>rail?arrange():updateScroll())
-updateScroll()
-const chess=one('.chessdotcom')
-if(chess)addEventListener('load',async()=>{
- try{
-  let saved=JSON.parse(get('chessProfile')||'null')
-  if(!saved||Date.now()-saved.time>3600000){
-   const [user,stats]=await Promise.all(['','/stats'].map(async path=>{
-    const response=await fetch('https://api.chess.com/pub/player/ahmadmahook'+path,{signal:AbortSignal.timeout(6000)})
-    if(!response.ok)throw Error()
-    return response.json()
-   }))
-   const ratings=['Rapid','Blitz','Bullet','Daily'].flatMap(mode=>{
-    const score=stats['chess_'+mode.toLowerCase()]?.last?.rating
-    return score?[mode+' '+score]:[]
-   })
-   saved={time:Date.now(),avatar:user.avatar,text:ratings.join(' · ')}
-   set('chessProfile',JSON.stringify(saved))
+picker.forEach((b, i) => (b.onclick = () => select(i)));
+select(0);
+$(".demo")?.classList.add("ready");
+if (
+  "IntersectionObserver" in window &&
+  !matchMedia("(prefers-reduced-motion:reduce)").matches
+) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries)
+      if (e.isIntersecting) {
+        e.target.classList.remove("wait");
+        observer.unobserve(e.target);
+      }
+  });
+  for (const el of all(".art")) {
+    el.classList.add("wait");
+    observer.observe(el);
   }
-  if(saved.text)one('.chessdotcom p').textContent=saved.text
-  if(saved.avatar?.startsWith('https://')){
-   const img=new Image(34,34)
-   img.alt=''
-   img.onload=()=>chess.querySelector('div').append(img)
-   img.src=saved.avatar
+}
+const grid = $(".topics"),
+  tiles = all(".tiles a"),
+  close = $("#close");
+let origin, position;
+function topic() {
+  const current = tiles.find((a) => a.hash === location.hash);
+  if (current && !origin) {
+    origin = current;
+    position = scrollY;
   }
- }catch{}
-})
+  grid.classList.toggle("open", !!current);
+  tiles.forEach((a) => {
+    a.ariaExpanded = String(a === current);
+    $(a.hash).hidden = a !== current;
+  });
+  if (current) {
+    const panel = $(current.hash);
+    // Native fragment scrolling can run after focus and font layout.
+    // Align its target with the top of the topic controls too.
+    panel.style.scrollMarginTop = panel.offsetTop + "px";
+    panel.focus({ preventScroll: true });
+    grid.scrollIntoView({ behavior: "instant" });
+  } else if (origin) {
+    origin.focus({ preventScroll: true });
+    scrollTo({ top: position, behavior: "instant" });
+    origin = null;
+  }
+}
+if (grid) {
+  for (const a of tiles)
+    a.onclick = (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      history[origin ? "replaceState" : "pushState"](null, "", a.hash);
+      topic();
+    };
+  close.onclick = () => {
+    history.replaceState(null, "", location.pathname);
+    topic();
+  };
+  addEventListener("hashchange", topic);
+  if (location.hash)
+    addEventListener(
+      "load",
+      () =>
+        requestAnimationFrame(() => {
+          if (origin) grid.scrollIntoView({ behavior: "instant" });
+        }),
+      { once: true },
+    );
+  topic();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    tip.hidden = true;
+    if (links.classList.contains("shown")) {
+      toggle(false);
+      menu.focus();
+    } else if (origin) close.click();
+  }
+});
+
+// Preserve the underlying illustration and the topic text on media errors.
+for (const image of all(".picture img")) {
+  const fallback = () => (image.hidden = true);
+  image.addEventListener("error", fallback);
+  if (image.complete && !image.naturalWidth) fallback();
+}
