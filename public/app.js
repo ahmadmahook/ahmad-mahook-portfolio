@@ -50,3 +50,37 @@ addEventListener('load',()=>{
  }
  one('#notice .pill').onclick=()=>{set('consent','yes');notice.hidden=true;start()}
 })
+const form=one('form')
+if(form)form.onsubmit=async e=>{
+ e.preventDefault()
+ const {email,message,botcheck}=form.elements
+ const report=one('form [role]'),send=one('form button'),link=one('#direct')
+ if(botcheck.checked||send.disabled)return
+ if(!email.validity.valid||!/.+@.+\..+/.test(email.value)){
+  report.textContent='That email doesn’t look right.'
+  return email.focus()
+ }
+ if(!message.value.trim()){
+  report.textContent='Please add a message.'
+  return message.focus()
+ }
+ if(!form.dataset.key){
+  report.textContent='Send the draft in your email app or email me directly.'
+  location.href=link.href+'?subject=Portfolio&body='+encodeURIComponent(message.value+'\n'+email.value)
+  return
+ }
+ const data=new FormData(form)
+ data.set('access_key',form.dataset.key)
+ send.disabled=true
+ report.textContent='Sending…'
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,signal:AbortSignal.timeout(15000)})
+  if(!r.ok||!(await r.json()).success)throw Error()
+  form.reset()
+  report.textContent='Thanks! Your message was sent.'
+  link.hidden=true
+ }catch{
+  report.textContent='Your message didn’t go through. Try again or email me directly.'
+  link.hidden=false
+ }finally{send.disabled=false}
+}

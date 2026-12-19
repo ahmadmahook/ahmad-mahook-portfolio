@@ -28,3 +28,10 @@ export const interests=[
  ['Persian carpets',''],['Chess','https://www.chess.com/member/ahmadmahook'],
  ['Movies','https://letterboxd.com/ahmadmahook/'],['Music','https://open.spotify.com/user/1l3jvujgze5gvfge5nykmiic2']]
 
+
+export const home={
+ title:'Hey, I’m Ahmad Mahook',
+ bio:'I’m a product designer focused on B2B. I love breaking down problems bigger than me. That’s how I grow. My goal is to make the design disappear so people can get on with their work.',
+ line:'I’m a designer, but nobody is perfect.',
+ prompt:'Have something in mind about a project, or feedback on this website?'
+}

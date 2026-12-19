@@ -36,5 +36,34 @@ ${id==='404'?`<base href="${base}">`:''}
 }
 await sharp('public/portrait.jpg').resize(630).extend({left:570,background:'#cee3f6'}).composite([{input:await sharp('dist/mark.png').resize(64).png().toBuffer(),left:48,top:165},{input:Buffer.from('<svg width="570" height="630"><g font-family="sans-serif" fill="#070709"><text x="48" y="320" font-size="59">Ahmad Mahook</text><text x="50" y="378" font-size="34">Product designer</text></g></svg>'),left:0,top:0}]).jpeg().toFile('dist/share.jpg')
 page('404','Page missing','<section class="hero"><h1>This page has moved or doesn’t exist.</h1><a class="pill" href="./">Back home</a></section>')
-// Landing
-for(const [id,title] of [['index','Product designer'],['projects','Projects'],['about','About']])page(id,title,`<section class="hero"><h1>${id==='index'?'Ahmad Mahook':title}</h1><p>${id==='index'?'Product designer working in B2B.':'I’m putting this page together. You can find my experience and work in my CV.'}</p>${download}</section>`)
+
+import {home} from './content.mjs'
+const artwork={
+ assembly:`<div class="sheet">${icon('clipboard-text')}<i></i><i></i><i></i></div><div class="connector">${icon('arrow-right')}</div><div class="panel"><b>Assembly line</b>${['Assembly','Inspection','Packing'].map((s,i)=>`<div>${icon(i===2?'circle':'check-circle')} ${s}</div>`).join('')}</div>`,
+ clarix:`<div class="chip">${icon('chat-circle')} 8 messages</div><div class="chip">${icon('calendar')} Standup</div><div class="panel timer">${icon('moon-stars')}<b>25:00</b>Focus time</div>`,
+ relooq:`<div class="panel queue"><b>Call queue</b>${['In call','Waiting','Waiting'].map((s,i)=>`<div>${icon('phone')}<i></i><span>${s}</span></div>`).join('')}</div>`
+}
+const visual=p=>`<div aria-hidden="true" class="art ${p.id}">${artwork[p.id]||icon('squares-four')}</div>`
+const tags=p=>`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`
+const cards=projects.map(p=>`<a class="card project" href="${p.id}.html">${visual(p)}<div><small>${p.year}</small>${icon('arrow-up-right')}<h3>${p.name} — ${p.subtitle}</h3>${p.line}<p>${p.summary}</p>${tags(p)}</div></a>`).join('')+
+ '<div class="empty">'+`<div>${icon('folder-dashed')} Coming soon</div>`.repeat(2)+'</div>'
+const key=process.env.WEB3FORMS_KEY||''
+const contact=`<section class="contact"><h2>${home.prompt}</h2>
+<form class="card" data-key="${key}" novalidate>
+<label>Your email<input type="email" name="email" autocomplete="email" spellcheck="false" placeholder="you@example.com…" required></label>
+<label>Message<textarea name="message" placeholder="What’s on your mind…" required></textarea></label>
+<input hidden name="botcheck" type="checkbox">
+<button class="pill">${key?'Send message':'Open email app'} ${icon('paper-plane-tilt')}</button>
+<div role="status"></div><a id="direct" href="mailto:${email}" ${key?'hidden':''}>${email}</a></form></section>`
+page('index','B2B product designer',`<section class="hero intro"><img src="portrait.jpg" alt="Ahmad Mahook" width="128" height="128" fetchpriority="high"><h1>${home.title}</h1><p>${home.bio}</p>${download}<div>${home.line}</div></section>
+<section class="traits">${qualities.map(([i,title,text])=>`<article class="card">${icon(i)}<h2>${title}</h2><p>${text}</p></article>`).join('')}</section>
+<section class="work"><h2>Selected projects</h2>${cards}</section>
+${quotes.length?'<section><h2>Testimonials</h2>'+quotes.map(([q,a])=>`<blockquote>${q}<cite>${a}</cite></blockquote>`).join('')+'</section>':''}${contact}`)
+page('projects','Projects',`<div class="hero"><h1>Projects</h1></div><section aria-label="Selected projects">${cards.replaceAll('h3>','h2>')}</section>`,'Explore my design work in manufacturing, productivity and customer service.')
+projects.forEach((p,i)=>{
+ const adjacent=(n,t)=>`<a href="${n.id}.html">${t} · ${n.name}</a>`
+ page(p.id,p.name+' — '+p.subtitle,`<section class="hero"><small>${p.year}</small><h1>${p.name} — ${p.subtitle}</h1><p>${p.summary}</p>${tags(p)}</section>${visual(p)}
+ ${p.sections.map(s=>`<section class="story"><h2>${s.title}</h2><p>${s.text}</p>${s.image?`<img width="${s.image.width}" height="${s.image.height}" loading="lazy" src="${s.image.src}" alt="${s.image.alt}">`:''}</section>`).join('')||'<p class="pending">Full case study coming soon.</p>'}
+ <div class="next">${adjacent(projects.at(i-1),'Previous')}${adjacent(projects[(i+1)%projects.length],'Next')}</div>`,p.summary)
+})
+page('about','About','<section class="hero"><h1>About me</h1><p>I love problems bigger than me. B2B is my specialty, and I’m open to more.</p>'+download+'</section>')
