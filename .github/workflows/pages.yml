@@ -1,5 +1,7 @@
 name: Portfolio
 on:
+  schedule:
+    - cron: '27 5 * * *'
   push:
     branches: [main]
   workflow_dispatch:

@@ -142,3 +142,27 @@ form [role]:not(:empty){margin-top:16px}
 .empty{gap:10px;font-size:14px}
 .intro img{width:104px;height:104px}
 }
+
+
+.split,.profile-grid{display:grid;align-items:center;grid-template-columns:1.2fr 1fr;gap:36px}
+.split{padding:clamp(24px,6vw,80px);margin-top:48px;font-size:19px}
+.chair{width:min(240px,100%);height:auto;margin:auto}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.chair{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 65%}
+@keyframes settle{from{transform:translateY(14px) rotate(-7deg)}}
+}}
+.lunar{flex-direction:column;gap:24px;border-radius:18px}
+.lunar span{width:146px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f6faff,#bfd7ed 55%,#6384a7 90%);box-shadow:inset -24px -12px 28px #132a49cc,0 0 50px #97c5ff45}
+.lunar small{font-size:13px}
+.profile-grid{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;margin-top:32px}
+.profile-grid article{display:flex;flex-direction:column;align-items:start;padding:26px}
+.profile-grid article>div{display:flex;align-items:center;gap:10px;margin-bottom:24px;width:100%}
+.profile-grid img{border-radius:50%;margin-left:auto}
+.profile-grid p{margin-bottom:28px}
+.profile-grid a{margin-top:auto}
+.chessdotcom>div svg{color:#719e39}
+.spotify>div svg{color:#1db954}
+.closing{max-width:32ch;text-align:center;margin:var(--space) auto 0;font-size:clamp(26px,3vw,40px)}
+@media(max-width:840px){.profile-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.split{grid-template-columns:1fr}.chair{width:170px}.lunar small{font-size:11px}}

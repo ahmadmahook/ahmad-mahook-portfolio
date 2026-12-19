@@ -84,3 +84,29 @@ if(form)form.onsubmit=async e=>{
   link.hidden=false
  }finally{send.disabled=false}
 }
+const chess=one('.chessdotcom')
+if(chess)addEventListener('load',async()=>{
+ try{
+  let saved=JSON.parse(get('chessProfile')||'null')
+  if(!saved||Date.now()-saved.time>3600000){
+   const [user,stats]=await Promise.all(['','/stats'].map(async path=>{
+    const response=await fetch('https://api.chess.com/pub/player/ahmadmahook'+path,{signal:AbortSignal.timeout(6000)})
+    if(!response.ok)throw Error()
+    return response.json()
+   }))
+   const ratings=['Rapid','Blitz','Bullet','Daily'].flatMap(mode=>{
+    const score=stats['chess_'+mode.toLowerCase()]?.last?.rating
+    return score?[mode+' '+score]:[]
+   })
+   saved={time:Date.now(),avatar:user.avatar,text:ratings.join(' · ')}
+   set('chessProfile',JSON.stringify(saved))
+  }
+  if(saved.text)one('.chessdotcom p').textContent=saved.text
+  if(saved.avatar?.startsWith('https://')){
+   const img=new Image(34,34)
+   img.alt=''
+   img.onload=()=>chess.querySelector('div').append(img)
+   img.src=saved.avatar
+  }
+ }catch{}
+})

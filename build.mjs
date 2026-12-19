@@ -66,4 +66,29 @@ projects.forEach((p,i)=>{
  ${p.sections.map(s=>`<section class="story"><h2>${s.title}</h2><p>${s.text}</p>${s.image?`<img width="${s.image.width}" height="${s.image.height}" loading="lazy" src="${s.image.src}" alt="${s.image.alt}">`:''}</section>`).join('')||'<p class="pending">Full case study coming soon.</p>'}
  <div class="next">${adjacent(projects.at(i-1),'Previous')}${adjacent(projects[(i+1)%projects.length],'Next')}</div>`,p.summary)
 })
-page('about','About','<section class="hero"><h1>About me</h1><p>I love problems bigger than me. B2B is my specialty, and I’m open to more.</p>'+download+'</section>')
+
+import {about,profiles} from './content.mjs'
+async function diary(){
+ try{
+  const response=await fetch(interests[2][1]+'rss/',{signal:AbortSignal.timeout(5000)})
+  if(!response.ok)return ''
+  const feed=await response.text()
+  const films=feed.split('<item>').slice(1).filter(item=>item.includes('<letterboxd:watchedDate>'))
+   .map(item=>item.match(/<letterboxd:filmTitle>(.*?)<\/letterboxd:filmTitle>/s)?.[1])
+   .filter(Boolean).slice(0,3).map(s=>s.replace(/^<!\[CDATA\[|\]\]>$/g,'').replaceAll('<','&lt;').replaceAll('>','&gt;'))
+  return films.length?'Recently watched · '+films.join(', '):''
+ }catch{return ''}
+}
+const recent=await diary()
+const cardsAbout=profiles.map(([name,mark,handle,info,url])=>`<article class="card ${mark}">
+<div>${brand(mark)}<h3>${name}</h3></div><small>${handle}</small>
+<p>${mark==='letterboxd'&&recent||info}</p>
+<a href="${url}" class="pill" aria-label="Open profile on ${name}">Open profile ${icon('arrow-up-right')}</a></article>`).join('')
+page('about','About',`<section class="hero"><h1>${about.title}</h1><p>${about.intro}</p></section>
+<section class="split card"><div><h2>Invisible design</h2>${about.chair.map(t=>`<p>${t}</p>`).join('')}</div>
+<svg class="chair" viewBox="0 0 260 270" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M61 237L74 130 58 41 M159 108L149 27 M159 108L168 197 M74 130Q115 108 159 108L220 132Q177 138 134 162Z M74 130V139L134 171 220 141V132 M134 162V171L128 256 M220 141L228 225"/>
+<path fill="var(--soft)" d="M50 39Q92 12 155 23L160 66Q111 56 57 83Z"/></svg></section>
+<section class="split"><div><h2>Little moon</h2><p>${about.name}</p></div><a class="lunar" href="${about.map}" aria-label="Open Mahook in Maps"><span></span><small>${about.coords} ↗</small></a></section>
+<section class="work"><h2>Beyond work</h2><p>${about.hobbies}</p><div class="profile-grid">${cardsAbout}</div></section>
+<h2 class="closing">${about.close}</h2>`,about.intro)

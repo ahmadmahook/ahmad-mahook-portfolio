@@ -35,3 +35,18 @@ export const home={
  line:'I’m a designer, but nobody is perfect.',
  prompt:'Have something in mind about a project, or feedback on this website?'
 }
+export const about={
+ title:'I love problems bigger than me.',
+ intro:'B2B is where I’ve done most of my work. I’m open to other kinds of problems, too.',
+ chair:['A bad chair makes you notice it. A good chair makes you say “wow.”','The best chair? You sit down, do what you came for and leave without giving it a thought.','That’s the kind of design I want to make.'],
+ name:'My father was born in Mahook, a small village in Iran. That’s where my name comes from. It means “little moon.”',
+ map:'https://maps.google.com/?q=33.178444,59.375917',
+ coords:'33°10′42.4″N 59°22′33.3″E',
+ hobbies:'I love Persian carpets, chess, movies and music.',
+ close:'I’m not afraid of failure. I look at everything with a designer’s eye. Designing is what I love most.'
+}
+export const profiles=[
+ ['Chess.com','chessdotcom','@ahmadmahook','My games and ratings',interests[1][1]],
+ ['Letterboxd','letterboxd','@ahmadmahook','My film diary',interests[2][1]],
+ ['Spotify','spotify','Ahmad Mahook','What I listen to',interests[3][1]]
+]
