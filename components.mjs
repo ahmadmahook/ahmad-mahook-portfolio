@@ -6,6 +6,7 @@ import {
   socials,
   chairs,
   projects,
+  extraSections,
   cv,
   email,
   phone,
@@ -51,22 +52,61 @@ export const footer = `<footer><a class="big" href="${mail}">${c.contact.toLower
 <div class="row signature"><span>${c.signature}</span>${c.copyright}</div></footer>${tool("Back to top", "arrow-up", "#top", 'id="up"')}`;
 const tags = (items) =>
   `<div class="tags">${list(items, (t) => `<span>${t}</span>`)}</div>`;
-export function work(home = false) {
-  return `<section id="work"><${home ? "h2" : "h1"}>${home ? c.selected : nav.projects + "."}</${home ? "h2" : "h1"}><p>${home ? c.work : c.projects}</p>
-${list(
-  projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year),
-  (p) =>
-    `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}</${home ? "h3" : "h2"}></div>${button("Explore", (p.id || p.visual) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
-)}</section>`;
+const projectId = (p) => p.id || p.visual;
+function card(p, heading, compact = false) {
+  return `<a class="project" href="${projectId(p)}.html">
+    <div class="inside">${art(p)}</div>
+    <${heading} class="project-title">${p.name}</${heading}><p>${p.title}</p>
+    <div class="row"><small>${p.year}</small><span>${compact ? "" : "Explore"}${icon("arrow-up-right")}</span></div>
+  </a>`;
 }
+export function work(home = false) {
+  const heading = home ? "h2" : "h1";
+  const items = projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year);
+  return `<section id="work"><${heading}>${home ? c.selected : nav.projects + "."}</${heading}><p>${home ? c.work : c.projects}</p>
+    <div class="project-grid">${list(items, (p) => card(p, home ? "h3" : "h2"))}</div></section>`;
+}
+export function related(current) {
+  const others = projects.filter((p) => projectId(p) !== projectId(current));
+  return others.length ? `<section class="related"><h2>${c.related}</h2><div class="project-grid">${list(others, (p) => card(p, "h3", true))}</div></section>` : "";
+}
+
+const symbols = {
+  information: "info-circle",
+  warning: "alert-circle",
+  success: "circle-check",
+  error: "circle-x",
+};
+export function alert({ variant = "information", title, description, action, dismiss }) {
+  return `<div class="alert ${variant}" role="note">${icon(symbols[variant])}<div>
+    ${title ? `<strong>${esc(title)}</strong>` : ""}
+    ${description ? esc(description) : ""}
+    ${action ? `<a href="${esc(action.href)}">${esc(action.label)}</a>` : ""}
+    </div>${dismiss ? `<button type="button" hidden aria-label="Dismiss">${icon("x")}</button>` : ""}</div>`;
+}
+const disclosure = () => alert({ variant: "warning", description: c.nda });
 export function study(p) {
-  return `<article class="study ${p.id || p.visual}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${p.name}</h1><p>${p.intro}</p><dl><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Focus</dt><dd>${p.title}</dd></div></dl>${art(p)}<p>${p.description}</p>${tags(p.tags)}${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}</article>`;
+  const id = projectId(p);
+  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${p.name}</h1><p>${p.intro}</p><dl><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Focus</dt><dd>${p.title}</dd></div></dl>
+    ${p.nda ? disclosure() : ""}${art(p)}<p>${p.description}</p>${tags(p.tags)}
+    ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}
+    ${sections(extraSections[id] || [])}</article>`;
 }
 export const sections = (rows) =>
-  list(
-    rows,
-    ({ title, body }) => `<section><h2>${title}</h2><p>${body}</p></section>`,
+  list(rows, ({ title, body, component }) =>
+    component ? component() : `<section><h2>${title}</h2><p>${body}</p></section>`,
   );
+
+function semanticReview() {
+  const scales = list(["error", "warning", "success"], (name) =>
+    `<h3>${name}</h3><div class="swatches">${list([25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900], (step) =>
+      `<span style="--sample:var(--${name}-${step})">--${name}-${step}</span>`)}</div>`);
+  return `<section class="semantic"><h2>Semantic colors</h2>${scales}<h2>Alerts</h2>
+    ${alert({ title: "Information", description: "The project overview is available.", action: { href: "projects.html", label: "Browse projects" } })}
+    ${disclosure()}
+    ${alert({ variant: "success", description: "Changes saved.", dismiss: true })}
+    ${alert({ variant: "error", description: "Unable to save changes. Please try again." })}</section>`;
+}
 export function home() {
   return `<section class="hero"><img fetchpriority="high" src="portrait.jpg" width="640" height="640" alt="${c.name}"><div><div class="hello"><span>${c.hello}</span> <span class="badge">${c.role}</span></div><h1>${c.headline}</h1><p>${c.intro}</p><div class="actions">${button("View projects", "#work", "large", "arrow-down-right")}${button("Download CV", c.pdf, "secondary large", "download", "download")}</div></div></section>
 <section class="thinking"><h2>${c.philosophy}</h2><p>${c.example}</p><div class="demo"><div class="picker" role="group" aria-label="Chair design">${list(chairs, ([name], i) => `<button type="button" aria-pressed="${i === 0}">${name}</button>`)}</div><div aria-live="polite">${list(chairs, ([name, title, body, end], i) => `<article><div>${chair(i)}</div><div><h3>${title}</h3><p>${body}</p><strong>${end}</strong></div></article>`)}</div></div><h3>${c.closing}</h3><p>${c.why}</p></section>${work(true)}`;
@@ -108,5 +148,5 @@ ${tool("Minimize topic", "arrows-minimize", "", 'id="close"')}
 ${list(topics, (t) => `<article tabindex="-1" id="${t.id}" class="panel ${t.id}"><div class="picture">${illustration(t.id, true)}</div><div><h2>${t.title}</h2>${list(t.body.split("\n"), (p) => `<p>${p}</p>`)}</div><div class="extra">${details(t)}</div></article>`)}</div>`;
 }
 export function preview() {
-  return `<h1>Components</h1>${list(["small", "", "large"], (size) => `<div class="actions">${list(["primary", "secondary", "accent", "ghost"], (kind) => button(kind, "", kind + " " + size, "arrow-up-right"))}${button("", "", "ghost only " + size, "sun", 'aria-label="Sun"')}</div>`)}<div class="actions">${button("Disabled", "", "", "", "disabled")}${button("Loading", "", "", "loader", 'disabled aria-busy="true"')}<span class="badge">Neutral</span><span class="badge blue">Blue</span></div>${tags(projects[0].tags)}<hr>${work(true)}`;
+  return `<h1>Components</h1>${list(["small", "", "large"], (size) => `<div class="actions">${list(["primary", "secondary", "accent", "ghost"], (kind) => button(kind, "", kind + " " + size, "arrow-up-right"))}${button("", "", "ghost only " + size, "sun", 'aria-label="Sun"')}</div>`)}<div class="actions">${button("Disabled", "", "", "", "disabled")}${button("Loading", "", "", "loader", 'disabled aria-busy="true"')}<span class="badge">Neutral</span><span class="badge blue">Blue</span></div>${tags(projects[0].tags)}${semanticReview()}<hr>${work(true)}`;
 }

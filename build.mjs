@@ -6,6 +6,7 @@ import {
   footer,
   home,
   study,
+  related,
   resume,
   about,
   preview,
@@ -60,6 +61,7 @@ const pages = {
 for (const p of projects) pages[p.id || p.visual] = [p.name, p.intro, study(p)];
 const urls = [];
 for (const [id, [label, desc, body]] of Object.entries(pages)) {
+  const project = projects.find((p) => (p.id || p.visual) === id);
   const url = base + (id === "index" ? "" : id + ".html"),
     title = c.name + " — " + label;
   const hide = ["404", "components"].includes(id);
@@ -70,7 +72,7 @@ for (const [id, [label, desc, body]] of Object.entries(pages)) {
 <title>${title}</title><meta name="description" content="${desc}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 ${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image })}
 <link rel="icon" href="mark.svg"><script>document.documentElement.classList.add("js");try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>${header(projects.some((p) => (p.id || p.visual) === id) ? "projects" : id)}<main id="main" class="${id}">${body}${sections(extraSections[id] || [])}</main>${footer}</body></html>`,
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
   );
 }
 write(

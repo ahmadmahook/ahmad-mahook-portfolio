@@ -20,6 +20,7 @@ export const projects = [
   },
   {
     visual: "clarix",
+    cover: { src: "clarix.svg", width: 249, height: 228, logo: true },
     selected: true,
     name: "ClariX",
     title: "Protecting Deep Work",
@@ -183,6 +184,8 @@ export const copy = {
   signature: "0 → 1 by me. Passionately iterating.",
   copyright: "© 2027",
   contact: "Let's talk",
+  related: "Explore more work.",
+  nda: "Some details and data may have been modified or omitted to respect confidentiality and non-disclosure agreements.",
   progress: "Case study in development.",
   pdf: "Ahmad-Mahook-CV.pdf",
 };

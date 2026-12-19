@@ -49,6 +49,8 @@ h1{font-size:92px;line-height: .99;letter-spacing:-.055em;text-wrap:initial}
     });
     const file = `share-${createHash("sha256").update(data).digest("hex").slice(0, 12)}.jpg`;
     fs.writeFileSync("dist/" + file, data);
+    // Older social caches still request the original unversioned URL.
+    fs.writeFileSync("dist/share.jpg", data);
     return file;
   } finally {
     await browser.close();
@@ -62,6 +64,7 @@ export function metadata({ title, description, url, image }) {
     "og:url": url,
     "og:description": description,
     "og:image": image,
+    ...(image.startsWith("https:") && { "og:image:secure_url": image }),
     "og:image:width": width,
     "og:image:height": height,
     "og:image:type": "image/jpeg",
@@ -70,6 +73,7 @@ export function metadata({ title, description, url, image }) {
     "twitter:title": title,
     "twitter:description": description,
     "twitter:image": image,
+    "twitter:image:alt": `${copy.name}, ${copy.role}. ${copy.headline}`,
   };
   return Object.entries(properties)
     .map(

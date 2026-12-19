@@ -88,21 +88,9 @@ function select(i) {
 picker.forEach((b, i) => (b.onclick = () => select(i)));
 select(0);
 $(".demo")?.classList.add("ready");
-if (
-  "IntersectionObserver" in window &&
-  !matchMedia("(prefers-reduced-motion:reduce)").matches
-) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const e of entries)
-      if (e.isIntersecting) {
-        e.target.classList.remove("wait");
-        observer.unobserve(e.target);
-      }
-  });
-  for (const el of all(".art")) {
-    el.classList.add("wait");
-    observer.observe(el);
-  }
+for (const dismiss of all(".alert button")) {
+  dismiss.hidden = false;
+  dismiss.onclick = () => dismiss.closest(".alert").remove();
 }
 const grid = $(".topics"),
   tiles = all(".tiles a"),

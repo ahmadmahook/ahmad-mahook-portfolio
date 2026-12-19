@@ -1,10 +1,13 @@
-import { profiles, copy } from "./content.mjs";
+import { study } from "./components.mjs";
+import { projects, profiles, copy } from "./content.mjs";
 import sharp from "sharp";
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import lighthouse from "lighthouse";
 import { server } from "./server.mjs";
+assert(study({ ...projects[0], nda: true }).includes(copy.nda));
+assert(!study(projects[0]).includes(copy.nda));
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--remote-debugging-port=9228"],
@@ -35,67 +38,14 @@ async function verifySurfaces(p, dark) {
 }
 async function verifyCards(p) {
   const cards = await p.locator(".project").all();
-  const rest = async (card) =>
-    card
-      .locator(".art")
-      .evaluate((el) => [
-        getComputedStyle(el).translate,
-        ...[...el.children]
-          .slice(1)
-          .flatMap((c) => [
-            getComputedStyle(c).rotate,
-            getComputedStyle(c).translate,
-          ]),
-      ]);
-  const closed = ["none", "none", "none", "none", "none"];
-  const point = async (card) => {
-    const { x, y, width, height } = await card.locator(".art").boundingBox();
-    await p.mouse.move(x + width / 2, y + height * 0.3);
-  };
-  await p.mouse.move(1, 1);
-  for (const [index, card] of cards.entries()) {
-    await card.evaluate((c) =>
-      c.scrollIntoView({ block: "center", behavior: "instant" }),
-    );
-    await point(card);
-    await p.waitForTimeout(540);
-    assert.deepEqual(await rest(card), [
-      "0px -3px",
-      "-4deg",
-      "0px -10%",
-      "4deg",
-      "0px 10%",
-    ]);
-    await p.mouse.move(5, 400);
-    await p.waitForTimeout(550);
-    assert.deepEqual(await rest(card), closed);
-    for (let i = 0; i < 3; i++) {
-      await point(card);
-      await p.waitForTimeout(60);
-      await p.mouse.move(5, 400);
-      await p.waitForTimeout(40);
-    }
-    const neighbor = cards[index === 2 ? 1 : index + 1];
-    await point(card);
-    const bounds = await neighbor.boundingBox();
-    const top = Math.max(72, bounds.y);
-    const bottom = Math.min(p.viewportSize().height, bounds.y + bounds.height);
-    assert(bottom > top);
-    await p.mouse.move(bounds.x + bounds.width / 2, (top + bottom) / 2);
-    await p.waitForFunction(
-      (i) => document.querySelectorAll(".project")[i].matches(":hover"),
-      index === 2 ? 1 : index + 1,
-    );
-    assert(await neighbor.evaluate((c) => c.matches(":hover")));
-    await p.mouse.move(5, 400);
-    await p.waitForTimeout(550);
-    assert.deepEqual(await rest(card), closed);
-    assert.deepEqual(await rest(neighbor), closed);
-    await point(card);
-    await p.mouse.wheel(0, index === 2 ? -520 : 520);
-    await p.waitForTimeout(800);
-    assert.deepEqual(await rest(card), closed);
-    await p.mouse.move(5, 400);
+  for (const card of cards) {
+    await card.scrollIntoViewIfNeeded();
+    const art = card.locator(".art > *");
+    assert.equal(await art.count(), 1);
+    const position = await art.boundingBox();
+    await card.hover();
+    assert.deepEqual(await art.boundingBox(), position);
+    assert.equal(await card.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
   }
 }
 async function verifyRefinements(p) {
@@ -259,8 +209,21 @@ try {
         shift = Math.max(shift, cls);
         if (overflow || size > 350 * 1024)
           errors.push([width, file, overflow, size]);
-        if (file === "index.html" || file === "projects.html")
+        const current = projects.find((item) => (item.id || item.visual) + ".html" === file);
+        if (current || file === "index.html" || file === "projects.html") {
           await verifySurfaces(p, colorScheme === "dark");
+          const cols = await p.locator(".project-grid").evaluate((el) =>
+            getComputedStyle(el).gridTemplateColumns.split(" ").length);
+          assert.equal(cols, width < 600 ? 1 : current || width < 1000 ? 2 : 3);
+          if (current) {
+            assert.equal(await p.locator(".related a").count(), projects.length - 1);
+            assert.equal(await p.locator(`.related a[href="${file}"]`).count(), 0);
+          }
+        }
+        if (file === "components.html") {
+          assert.equal(await p.locator(".alert").count(), 4);
+          assert.equal(await p.locator(".swatches span").count(), 33);
+        }
         if (file === "index.html") {
           const options = await p
             .locator(".picker button")
@@ -450,7 +413,7 @@ try {
   });
   await touch.goto(url + "projects.html");
   for (const card of await touch.locator(".project").all()) {
-    await card.locator(".inside").tap();
+    await card.scrollIntoViewIfNeeded();
     assert.equal(
       await card
         .locator(".art")
@@ -458,6 +421,9 @@ try {
       "none",
     );
   }
+  await touch.locator('.project[href="clarix.html"]').tap();
+  await touch.locator('.related a[href="assembly.html"]').tap();
+  await touch.waitForURL("**/assembly.html");
   await touch.close();
   if (!process.env.QUICK) {
     const { lhr } = await lighthouse(url, {

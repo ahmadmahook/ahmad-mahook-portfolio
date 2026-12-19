@@ -22,22 +22,20 @@ ${bad ? "" : `<path d="M96 115Q100 102 160 99Q219 102 235 115Q243 126 222 131Q18
 </g>
 ${bad ? '<path d="M208 198l-7 11m16-13 6 14m1-24 13 3" stroke="#e26539" stroke-width="3" stroke-linecap="round"/>' : reading ? `<g transform="translate(145 48) rotate(-6 60 40)"><path fill="#28569a" d="M0 5H122V73H0Z"/><path fill="#fff5df" stroke="#aa8d67" d="M4 0Q35 -6 61 10Q86 -5 118 0V64Q84 61 61 73Q32 61 4 64Z"/><path stroke="#b19c84" d="M61 10V73"/>${repeat(6, (j) => `<path transform="translate(0 ${j * 7})" d="M13 11Q29 10 51 18M72 18Q92 10 109 11" stroke="#88735b" stroke-width="1.5"/>`)}<path fill="#c45234" d="M84 3L92 1V36L88 31L84 36Z"/></g>` : '<path d="M222 39Q224 61 242 63Q224 65 222 87Q220 65 202 63Q220 61 222 39M249 33L252 42L260 45L252 48L249 57L246 48L238 45L246 42Z" fill="#c69242"/>'}`);
 }
-export function art({ visual, frames }) {
+export function art({ visual, cover }) {
   const shapes = {
     assembly:
       '<path d="M40 104L160 42 280 104 160 170Z" fill="#ffd6a2"/><path d="M40 104L160 170 280 104V120L160 187 40 120Z" fill="#e48341"/>',
-    clarix: repeat(
-      14,
-      (i) =>
-        `<ellipse cx="160" cy="120" rx="98" ry="38" stroke="#b9b1ff" stroke-width="3" transform="rotate(${i * 13} 160 120)"/>`,
-    ),
     relooq: repeat(
       23,
       (i) =>
         `<rect x="${48 + i * 10}" y="${120 - 42 * (1 + Math.cos(i * 0.52))}" width="6" height="${6 + 84 * (1 + Math.cos(i * 0.52))}" rx="3" fill="#8ce7ce"/>`,
     ),
   };
-  return `<div class="art ${visual}" aria-hidden="true">${frames ? frames.map((f) => `<img loading="lazy" width="320" height="240" src="${f}" alt="">`).join("") : repeat(3, () => svg(shapes[visual]))}</div>`;
+  const image = cover
+    ? `<img class="${cover.logo ? "logo" : "cover"}" loading="lazy" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="">`
+    : svg(shapes[visual]);
+  return `<div class="art" aria-hidden="true">${image}</div>`;
 }
 export function illustration(id, expanded = false) {
   const drawings = {

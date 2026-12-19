@@ -28,8 +28,17 @@ if (!process.argv.includes("--live-only")) {
   console.log("Internal links passed");
 }
 if (!process.argv.includes("--local-only")) {
+  const html = run("curl", ["-fsSL", "--retry", "2", base], { encoding: "utf8" });
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  if (!image?.startsWith(base + "share-") ||
+      !html.includes('name="twitter:image" content="' + image + '"') ||
+      !html.includes('rel="canonical" href="' + base + '"'))
+    throw Error("Invalid production preview metadata");
   for (const file of [
     "",
+    image.slice(base.length),
+    "share.jpg",
+    "clarix.svg",
     "style.css",
     "app.js",
     "inter.woff2",
