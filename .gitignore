@@ -1,0 +1,7 @@
+node_modules/
+dist/
+package/
+*.tgz
+node.zip
+lighthouse*.json
+*.test.png
