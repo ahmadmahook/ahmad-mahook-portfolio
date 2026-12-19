@@ -39,7 +39,7 @@ const tool = (label, symbol, url, attrs = "") =>
     symbol,
     `aria-label="${label}" data-tip ${attrs}`,
   );
-const identity = `<a class="identity" href="./"><b>${c.logo}</b><span>${c.name.replace(" ", "<br>")}</span></a>`;
+export const identity = `<a class="identity" href="./"><b>${c.logo}</b><span>${c.name.replace(" ", "<br>")}</span></a>`;
 const talk = button(c.contact, mail, "talk", "arrow-up-right");
 export function header(id) {
   return `<a class="skip" href="#main">Skip to content</a><header><div class="bar">${identity}
@@ -92,7 +92,14 @@ function details({ id, items, link }) {
     result += `<p class="stat">${esc(activity(id))}</p>`;
   return (
     result +
-    (link ? button(link, profiles[id], "secondary", "arrow-up-right") : "")
+    (link && profiles[id]
+      ? button(
+          link,
+          profiles[id],
+          id === "music" ? "ghost" : "secondary",
+          "arrow-up-right",
+        )
+      : "")
   );
 }
 export function about() {

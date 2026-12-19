@@ -4,8 +4,8 @@ Adjust the root tokens in public/style.css. Use --ease-out to settle movement. -
 
 public/app.js uses IntersectionObserver once per artwork. The primary layer stays visible. Supporting layers move out from the center. Keep transforms small and deterministic. The header keeps its flow height and uses a backdrop filter with a solid fallback. Topic navigation updates the fragment and restores focus and position on minimize. Preserve the reduced-motion rule and avoid blocking input during transitions.
 
-## Version 1.1
+## Version 1.2
 
-The portrait, introduction, role, headline, description and actions enter once per document with CSS keyframes. Use --change for duration and 120ms between groups. Other page headings enter without delay. Reduced motion skips the sequence.
+The portrait, introduction, role, headline, description and actions enter once per document with CSS keyframes. Set --intro-offset (-14px), --intro-time (850ms) and --intro-step (110ms) in public/style.css. Other page headings enter without delay. Reduced motion skips the sequence.
 
-The original supporting frames stayed spread after the first intersection. This could resemble a hover that never reset. The wait state now applies without a reverse transition at initialization. Only the children own the scroll reveal transforms. Fine-pointer hover translates the parent artwork by 3px and returns it on exit. Test rapid crossings after the reveal settles.
+The one-time reveal used to leave the supporting layers fully spread. Project cards now reveal to a compact 3% offset and 1° rotation using transform. Fine-pointer hover uses separate translate and rotate properties for the additional spread and lifts the artwork by 3px. Only the reveal has a stagger. The card defines the hover boundary, and decorative layers ignore pointer events. Test interrupted transitions and scroll exits on both listings.

@@ -1,4 +1,6 @@
-﻿import { chromium } from "playwright-core";
+import { profiles, copy } from "./content.mjs";
+import sharp from "sharp";
+import { chromium } from "playwright-core";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import lighthouse from "lighthouse";
@@ -8,10 +10,92 @@ const browser = await chromium.launch({
   args: ["--remote-debugging-port=9228"],
 });
 const url = "http://127.0.0.1:4174/";
+async function verifyCards(p) {
+  const cards = await p.locator(".project").all();
+  const rest = async (card) =>
+    card
+      .locator(".art")
+      .evaluate((el) => [
+        getComputedStyle(el).translate,
+        ...[...el.children]
+          .slice(1)
+          .flatMap((c) => [
+            getComputedStyle(c).rotate,
+            getComputedStyle(c).translate,
+          ]),
+      ]);
+  const closed = ["none", "none", "none", "none", "none"];
+  const point = async (card) => {
+    const { x, y, width, height } = await card.locator(".art").boundingBox();
+    await p.mouse.move(x + width / 2, y + height * 0.3);
+  };
+  await p.mouse.move(1, 1);
+  for (const [index, card] of cards.entries()) {
+    await card.evaluate((c) =>
+      c.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await point(card);
+    await p.waitForTimeout(540);
+    assert.deepEqual(await rest(card), [
+      "0px -3px",
+      "-4deg",
+      "0px -10%",
+      "4deg",
+      "0px 10%",
+    ]);
+    await p.mouse.move(5, 400);
+    await p.waitForTimeout(550);
+    assert.deepEqual(await rest(card), closed);
+    for (let i = 0; i < 3; i++) {
+      await point(card);
+      await p.waitForTimeout(60);
+      await p.mouse.move(5, 400);
+      await p.waitForTimeout(40);
+    }
+    const neighbor = cards[index === 2 ? 1 : index + 1];
+    await point(card);
+    const bounds = await neighbor.boundingBox();
+    const top = Math.max(72, bounds.y);
+    const bottom = Math.min(p.viewportSize().height, bounds.y + bounds.height);
+    assert(bottom > top);
+    await p.mouse.move(bounds.x + bounds.width / 2, (top + bottom) / 2);
+    await p.waitForFunction(
+      (i) => document.querySelectorAll(".project")[i].matches(":hover"),
+      index === 2 ? 1 : index + 1,
+    );
+    assert(await neighbor.evaluate((c) => c.matches(":hover")));
+    await p.mouse.move(5, 400);
+    await p.waitForTimeout(550);
+    assert.deepEqual(await rest(card), closed);
+    assert.deepEqual(await rest(neighbor), closed);
+    await point(card);
+    await p.mouse.wheel(0, index === 2 ? -520 : 520);
+    await p.waitForTimeout(800);
+    assert.deepEqual(await rest(card), closed);
+    await p.mouse.move(5, 400);
+  }
+}
 async function verifyRefinements(p) {
   await p.goto(url);
   for (let i = 0; i < 2; i++) {
     if (i) await p.reload();
+    const frames = await p.locator(".hero").evaluate((el) =>
+      el
+        .getAnimations({ subtree: true })
+        .filter((a) => a.animationName === "intro")
+        .map((a) => {
+          const effect = a.effect;
+          return [
+            effect.getTiming().duration,
+            effect.getTiming().delay,
+            effect.getKeyframes()[0].transform,
+          ];
+        }),
+    );
+    assert.deepEqual(
+      frames,
+      Array.from({ length: 6 }, (_, i) => [850, i * 110, "translateY(-14px)"]),
+    );
     assert.equal(
       await p
         .locator(".hero")
@@ -25,6 +109,24 @@ async function verifyRefinements(p) {
     );
   }
   await p.waitForTimeout(1400);
+  assert.equal(
+    await p
+      .locator(".hero h1")
+      .evaluate((el) => getComputedStyle(el).transform),
+    "none",
+  );
+  const og = await p
+    .locator('meta[property="og:image"]')
+    .getAttribute("content");
+  assert.match(og, /^https?:.*share-[a-f0-9]{12}.jpg$/);
+  const { width, height } = await sharp(
+    "dist/" + og.split("/").pop(),
+  ).metadata();
+  assert.deepEqual([width, height], [1200, 630]);
+  assert.equal(
+    await p.locator('meta[property="og:description"]').getAttribute("content"),
+    copy.shareDescription,
+  );
   const checkBar = async (floating) => {
     const result = await p.evaluate(() => {
       const rect = (s) => document.querySelector(s).getBoundingClientRect();
@@ -64,27 +166,15 @@ async function verifyRefinements(p) {
     await p.keyboard.press("Space");
     assert.equal(await b.getAttribute("aria-pressed"), "true");
   }
-  for (const card of await p.locator(".project").all()) {
-    const art = card.locator(".art");
-    await p.mouse.move(1, 1);
-    await art.evaluate((el) =>
-      el.scrollIntoView({ block: "center", behavior: "instant" }),
-    );
-    await p.waitForTimeout(1650);
-    const position = () =>
-      art.evaluate((el) => [
-        getComputedStyle(el).translate,
-        ...[...el.children].map((c) => getComputedStyle(c).transform),
-      ]);
-    const before = await position();
-    assert.notEqual(before[2], "none");
-    for (let i = 0; i < 3; i++) {
-      await art.hover();
-      await p.mouse.move(1, 1);
-    }
-    await p.waitForTimeout(580);
-    assert.deepEqual(await position(), before);
-  }
+  await verifyCards(p);
+  await p.locator('header nav a[href="projects.html"]').click();
+  assert.equal(
+    await p
+      .locator("h1")
+      .evaluate((el) => getComputedStyle(el).animationDuration),
+    "0.85s",
+  );
+  await verifyCards(p);
   await p.route("**/leaf.webp", (route) => route.abort());
   await p.goto(url + "about.html#nature");
   await p.waitForSelector("#nature img[hidden]", { state: "attached" });
@@ -292,7 +382,29 @@ try {
   await deep.goto(url + "about.html#music");
   await deep.waitForTimeout(900);
   assert((await deep.locator(".tiles").boundingBox()).y >= 56);
+  if (profiles.music)
+    assert.equal(
+      await deep
+        .getByRole("link", { name: "Find me on Spotify" })
+        .getAttribute("href"),
+      profiles.music,
+    );
   await deep.close();
+  const touch = await browser.newPage({
+    hasTouch: true,
+    viewport: { width: 390, height: 840 },
+  });
+  await touch.goto(url + "projects.html");
+  for (const card of await touch.locator(".project").all()) {
+    await card.locator(".inside").tap();
+    assert.equal(
+      await card
+        .locator(".art")
+        .evaluate((el) => getComputedStyle(el).translate),
+      "none",
+    );
+  }
+  await touch.close();
   if (!process.env.QUICK) {
     const { lhr } = await lighthouse(url, {
       port: 9228,

@@ -74,6 +74,9 @@
   --hover-time: 480ms;
   --contract: 750ms;
   --change: 720ms;
+  --intro-time: 850ms;
+  --intro-step: 110ms;
+  --intro-offset: -14px;
   --reveal: 1200ms;
   --step: 150ms;
   --gap: clamp(64px, 9vw, 144px);
@@ -634,6 +637,7 @@ footer {
   margin-top: 8px;
 }
 .art {
+  pointer-events: none;
   display: grid;
   place-items: center;
   isolation: isolate;
@@ -652,16 +656,24 @@ footer {
   z-index: 1;
 }
 .art > :nth-child(2) {
+  --side: -1;
   --move: translateY(-13%) rotate(-5deg);
   transition-delay: var(--step);
 }
 .art > :nth-child(3) {
+  --side: 1;
   --move: translateY(13%) rotate(5deg);
   transition-delay: calc(2 * var(--step));
 }
 .art > :not(:first-child) {
   transform: var(--move);
   opacity: 0.55;
+}
+/* The reveal settles into a compact stack. Only hover opens it fully. */
+.project .art > :not(:first-child) {
+  --move: translateY(calc(3% * var(--side))) rotate(calc(1deg * var(--side)));
+  transform-box: border-box;
+  transform-origin: center;
 }
 .art.wait > :not(:first-child) {
   transition: none;
@@ -1182,6 +1194,21 @@ footer .signature {
   .project:hover .art {
     translate: 0 -3px;
   }
+  .project .art:not(.wait) > :not(:first-child) {
+    transition-property: transform, opacity, translate, rotate;
+    transition-duration:
+      var(--reveal), var(--reveal), var(--hover-time), var(--hover-time);
+    transition-timing-function: var(--ease-out);
+    transition-delay: var(--delay), var(--delay), 0s, 0s;
+    --delay: var(--step);
+  }
+  .project .art:not(.wait) > :nth-child(3) {
+    --delay: calc(2 * var(--step));
+  }
+  .project:hover .art > :not(:first-child) {
+    translate: 0 calc(10% * var(--side));
+    rotate: calc(4deg * var(--side));
+  }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero img,
@@ -1190,11 +1217,8 @@ footer .signature {
   .hero p,
   .hero .actions,
   main:not(.index) h1 {
-    animation: intro var(--change) var(--ease-out) backwards;
-    animation-delay: calc(var(--order, 0) * 120ms);
-  }
-  .hero img {
-    --start: scale(0.98);
+    animation: intro var(--intro-time) var(--ease-out) backwards;
+    animation-delay: calc(var(--order, 0) * var(--intro-step));
   }
   .hello span:first-child {
     --order: 1;
@@ -1215,7 +1239,7 @@ footer .signature {
 @keyframes intro {
   from {
     opacity: 0;
-    transform: var(--start, translateY(10px));
+    transform: translateY(var(--intro-offset));
   }
   to {
     opacity: 1;

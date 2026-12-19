@@ -166,6 +166,7 @@ export const copy = {
   logo: "m.",
   hello: "Hi, I'm Ahmad Mahook.",
   headline: "I make things happen.",
+  shareDescription: "Exploring complex problems through thoughtful design.",
   intro:
     "I'm drawn to problems bigger than myself. They're the ones that make me a better designer.",
   philosophy: "The best design is the one you never notice.",
@@ -186,6 +187,8 @@ export const copy = {
   pdf: "Ahmad-Mahook-CV.pdf",
 };
 export const profiles = {
+  music:
+    "https://open.spotify.com/user/1l3jvujgze5gvfge5nykmiic2?si=bae1a3a248354ec0",
   chess: "https://www.chess.com/member/ahmadmahook",
   cinema: "https://letterboxd.com/ahmadmahook/",
   mahook: "https://maps.google.com/?q=33.178444,59.375917",
@@ -244,6 +247,7 @@ export const topics = [
   },
   {
     id: "music",
+    link: "Find me on Spotify",
     name: "Music",
     title: "Rock for walking.",
     body: "Jazz helps me focus or unwind. I listen to classical music while I work, too. I keep coming back to Shostakovich and Madrugada. For The Snowstorm, I prefer Vladimir Fedoseyev.\nClassical covers show example recordings.",

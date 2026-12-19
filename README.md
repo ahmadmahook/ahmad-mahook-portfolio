@@ -1,4 +1,10 @@
-# Ahmad Mahook · Portfolio 1.1
+# Ahmad Mahook · Portfolio 1.2
+
+## Sharing and Music
+
+Install Chrome before building. share.mjs uses Playwright to render the existing identity, local fonts, CSS tokens, headline and portrait offline with motion disabled. The resulting 1200 × 630 JPEG has a content hash in its filename. Edit copy.shareDescription or profiles.music in content.mjs to update the homepage preview text or Spotify destination. An empty profile value hides the action.
+
+build.mjs includes Open Graph and Twitter metadata in the initial HTML. Each study uses its own title, description and canonical URL. The shared metadata helper accepts an absolute image URL for future project-specific previews. After deploying, check og:image in the live HTML. Submit the page URL to [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to request a refresh. Other platforms may keep cached cards, especially for existing posts.
 
 Node 22 builds static pages for [GitHub Pages](https://ahmadmahook.github.io/ahmad-mahook-portfolio/). Run **npm ci** and **npm start**. Open http://127.0.0.1:4174/ or http://127.0.0.1:4174/components.html. The server serves dist. Run **npm run build** after source edits.
 

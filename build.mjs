@@ -1,5 +1,5 @@
 ﻿import fs from "node:fs";
-import sharp from "sharp";
+import { renderShare, metadata } from "./share.mjs";
 import { site, copy as c, nav, projects, extraSections } from "./content.mjs";
 import {
   header,
@@ -40,18 +40,7 @@ write(
   "mark.svg",
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#171717"/><text x="5" y="33" font-family="Arial,sans-serif" font-weight="700" font-size="33" fill="white">${c.logo}</text></svg>`,
 );
-await sharp("public/portrait.jpg")
-  .resize(630, 630)
-  .extend({ right: 570, background: "#171717" })
-  .composite([
-    {
-      input: Buffer.from(
-        `<svg width="1200" height="630"><g fill="white" font-family="sans-serif"><text x="680" y="310" font-size="56">${c.name}</text><text x="680" y="370" font-size="36">${c.role}</text></g></svg>`,
-      ),
-    },
-  ])
-  .jpeg()
-  .toFile("dist/share.jpg");
+const image = base + (await renderShare());
 const pages = {
   index: [c.role, c.intro, home()],
   projects: [nav.projects, c.projects, work()],
@@ -79,7 +68,7 @@ for (const [id, [label, desc, body]] of Object.entries(pages)) {
     id + ".html",
     `<!doctype html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${id === "404" ? `<base href="${base}">` : ""}
 <title>${title}</title><meta name="description" content="${desc}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-<meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${base}share.jpg">
+${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image })}
 <link rel="icon" href="mark.svg"><script>document.documentElement.classList.add("js");try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>${header(projects.some((p) => (p.id || p.visual) === id) ? "projects" : id)}<main id="main" class="${id}">${body}${sections(extraSections[id] || [])}</main>${footer}</body></html>`,
   );
