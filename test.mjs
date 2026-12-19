@@ -79,6 +79,11 @@ async function verifyRefinements(p) {
   await p.goto(url);
   for (let i = 0; i < 2; i++) {
     if (i) await p.reload();
+    await p.waitForFunction(
+      () =>
+        document.querySelector(".hero").getAnimations({ subtree: true })
+          .length === 6,
+    );
     const frames = await p.locator(".hero").evaluate((el) =>
       el
         .getAnimations({ subtree: true })
@@ -96,19 +101,12 @@ async function verifyRefinements(p) {
       frames,
       Array.from({ length: 6 }, (_, i) => [850, i * 110, "translateY(-14px)"]),
     );
-    assert.equal(
-      await p
-        .locator(".hero")
-        .evaluate(
-          (el) =>
-            el
-              .getAnimations({ subtree: true })
-              .filter((a) => a.animationName === "intro").length,
-        ),
-      6,
-    );
   }
-  await p.waitForTimeout(1400);
+  await p
+    .locator(".hero")
+    .evaluate((el) =>
+      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+    );
   assert.equal(
     await p
       .locator(".hero h1")
@@ -118,7 +116,7 @@ async function verifyRefinements(p) {
   const og = await p
     .locator('meta[property="og:image"]')
     .getAttribute("content");
-  assert.match(og, /^https?:.*share-[a-f0-9]{12}.jpg$/);
+  assert.match(og, /^https?:.*share-[a-f0-9]{12}\.jpg$/);
   const { width, height } = await sharp(
     "dist/" + og.split("/").pop(),
   ).metadata();
@@ -424,6 +422,17 @@ try {
   }
   assert.deepEqual(errors, []);
   assert(js < 10240 && shift <= 0.1);
+} catch (error) {
+  if (process.env.GITHUB_ACTIONS) {
+    const line = error.stack.match(/test\.mjs:(\d+)/)?.[1] || 1;
+    const summary = error.message
+      .split("\n")
+      .slice(0, 15)
+      .join(" ")
+      .slice(0, 400);
+    console.error(`::error file=test.mjs,line=${line}::${summary}`);
+  }
+  throw error;
 } finally {
   await browser.close();
   server.close();
