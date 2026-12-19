@@ -4,12 +4,10 @@ export const socials=[
  ['WhatsApp','whatsapp-logo','https://wa.me/989365357036'],
  ['Email','envelope-simple','mailto:'+email],
  ['GitHub','github-logo','https://github.com/ahmadmahook']]
-export const intro="I’m a product designer working mostly in B2B. I like problems bigger than me. Breaking them down is how I grow. I want the design to disappear so people can get on with their work."
 export const qualities=[
- ['path','Keep going','I start with what I know. I learn, adapt and keep moving until I find a way forward.'],
- ['magnifying-glass','Question the obvious','I’m curious about what we overlook. I question assumptions to find out what’s really going on.'],
- ['flask','Learn by doing','I try things before I feel ready. I make mistakes and use what I learn to improve the next version.']]
-export const quotes=[] // [quote, author]
+ ['path','Keep going',"I don't need all the answers to start. I learn, adapt, and keep moving until I find the way forward."],
+ ['magnifying-glass','Question the obvious',"I'm curious about what others overlook. I ask questions, challenge assumptions, and look for what's really going on."],
+ ['flask','Learn by doing',"I don't wait until I feel ready. I experiment, make mistakes, and turn what I learn into better work."]]
 export const projects=[
  {id:'assembly',name:'Mobile Assembly Line',subtitle:'From Physical to Digital',year:2026,
  line:'Digitizing assembly-line operations',
@@ -30,11 +28,20 @@ export const interests=[
 
 
 export const home={
- title:'Hey, I’m Ahmad Mahook',
- bio:'I’m a product designer focused on B2B. I love breaking down problems bigger than me. That’s how I grow. My goal is to make the design disappear so people can get on with their work.',
- line:'I’m a designer, but nobody is perfect.',
- prompt:'Have something in mind about a project, or feedback on this website?'
+ brand:'mahook',role:'Product designer',contact:'Contact',cv:'Download CV',more:'More about me',
+ title:"I'm a designer, but nobody is perfect.",
+ bio:'I break complex problems into clear products, and I look for the ones bigger than me.',
+ counter:'complexity',work:'Selected projects',talk:"Let's talk",
+ prompt:'Something in mind, or feedback on this website?',
+ footer:'Zero to one, by me. Still getting better.'
 }
+// Each fragment has a symbol, horizontal position, vertical offset and rotation.
+export const fragments=[
+ ['tabs',7,9,-13],['wave',14,-51,9],['list',21,29,8],
+ ['timer',27,-31,-7],['chat',33,42,-11],['check',38,-45,13],
+ ['call',62,35,-9],['tabs',67,-41,10],['wave',74,23,-6],
+ ['list',80,-36,-12],['timer',86,43,7],['chat',93,-9,12]
+]
 export const about={
  title:'I love problems bigger than me.',
  intro:'B2B is where I’ve done most of my work. I’m open to other kinds of problems, too.',

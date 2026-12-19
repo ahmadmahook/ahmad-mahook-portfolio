@@ -19,11 +19,10 @@ button{border:0;background:none;font:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .skip{position:absolute;top:-100px;padding:12px;background:var(--surface);z-index:6}
 .skip:focus{top:0}
-header,nav,footer,.social,#notice div{display:flex;align-items:center}
+header,nav,footer,.social{display:flex;align-items:center}
 header{padding:12px var(--gutter);border-block:1px solid var(--line);margin-top:24px;width:100%;gap:8px;font-size:14px;font-weight:600}
-.logo{font-size:19px;font-weight:600;letter-spacing:-.04em}
-.logo img{filter:invert(var(--invert))}
-nav{margin:auto}
+.logo{font-size:28px;font-weight:750;letter-spacing:-.055em}
+nav{margin-left:auto}
 nav a{padding:0 clamp(12px,2vw,28px);border-radius:0;border-left:1px solid var(--line)}
 nav a:last-child{border-right:1px solid var(--line)}
 nav a:hover{background:var(--surface)}
@@ -43,7 +42,7 @@ header [data-tip]:after{top:110%;bottom:auto;right:0}
 }
 a:active,button:active{transform:scale(.98)}
 main{flex:1;min-width:0}
-main>:is(.hero,.work,.contact,.story,.next,.empty,.closing){padding-inline:var(--gutter)}
+main>:is(.hero,.work,.story,.next,.closing){padding-inline:var(--gutter)}
 
 .hero{text-align:center;margin:var(--space) auto;max-width:900px}
 h1,h2,h3{font-weight:650;letter-spacing:-.035em;line-height:1.12;margin:0;text-wrap:balance}
@@ -53,7 +52,7 @@ h3{font-size:24px}
 p{color:var(--text);margin:14px 0;text-wrap:pretty}
 .hero p{font-size:clamp(18px,2vw,22px);max-width:47ch;margin:24px auto;color:var(--ink)}
 .card,#up{border:1px solid var(--line);border-radius:0}
-#up,#notice{background:var(--surface)}
+#up{background:var(--surface)}
 footer{padding:32px var(--gutter) 60px;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:var(--space)}
 footer p{font-size:14px;margin:0 auto 0 0}
 .social{position:relative}
@@ -62,18 +61,14 @@ footer p{font-size:14px;margin:0 auto 0 0}
 .WhatsApp{color:#25d366}
 .Email{color:var(--ink)}
 output{position:absolute;top:100%;right:0;font-size:14px}
-#up,#notice{position:fixed;right:18px;bottom:18px;z-index:4}
+#up{position:fixed;right:18px;bottom:18px;z-index:4}
 #up{border-radius:50%}
-#notice{padding:22px;width:min(340px,90vw)}
-#notice div{justify-content:space-between;margin-top:16px}
 @media(max-width:900px){
-header .pill span{display:none}
-header .pill{padding:10px}
+header .pill{padding:10px 16px}
 nav a{min-height:44px}
 }
 @media(max-width:640px){
 header{margin-top:12px;gap:4px;justify-content:space-between}
-header .logo span{display:none}
 nav{font-size:13px}
 nav a{padding:0 10px}
 footer{flex-direction:column;gap:12px}
@@ -81,29 +76,22 @@ footer p{margin:auto}
 }
 
 
-.intro{margin-top:clamp(44px,6vw,90px)}
-.intro img{border-radius:50%;margin-bottom:22px}
-.intro>div{margin-top:18px;font-size:15px}
-.traits,.empty,.contact,.project{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
-.traits article,form{padding:clamp(22px,3vw,36px)}
-.traits svg{width:36px;height:36px;color:var(--ink);margin-bottom:30px}
+.traits,.project{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
 .traits h2{font-size:24px}
 .traits p{margin-bottom:0}
-.work,.contact,.story,.next{margin-top:var(--space)}
+.work,.story,.next{margin-top:var(--space)}
 .work>h2{margin-bottom:32px}
 .project{grid-template-columns:44% 1fr;padding:16px;gap:4%;margin-bottom:24px;align-items:stretch}
 .project>div+div{padding:26px 24px 26px 0}
 .project>div+div>svg{float:right}
 .project :is(h2,h3){margin:16px 0;font-size:clamp(24px,2.4vw,34px)}
 small{font:14px Mono}
-.tags,.next,.empty div{display:flex;align-items:center;gap:6px}
+.tags,.next{display:flex;align-items:center;gap:6px}
 .tags{flex-wrap:wrap}
 .tags span,.queue span{border-radius:2px;padding:5px 10px;font-size:13px;background:var(--surface)}
-.hero .tags,.empty div,.pending{justify-content:center;text-align:center}
+.hero .tags{justify-content:center;text-align:center}
 .next{justify-content:space-between;gap:24px}
 .story img{width:100%;height:auto}
-.empty,.contact{grid-template-columns:1fr 1fr}
-.empty div{border:1px dashed var(--text);border-radius:0;padding:32px 8px;color:var(--text)}
 .art{background:var(--surface);min-height:310px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;isolation:isolate;font-size:14px}
 .art svg{color:var(--ink)}
 .panel,.sheet,.chip{background:var(--paper);border:1px solid var(--line);padding:18px}
@@ -121,32 +109,18 @@ small{font:14px Mono}
 .queue span{margin-left:auto}
 .queue i{width:34%}
 .queue>div:first-of-type span{background:var(--ink);color:var(--paper)}
-.contact{align-items:start;gap:6%}
-.contact h2{font-size:clamp(30px,3vw,42px)}
-input,textarea{font:inherit;display:block;padding:12px;width:100%;margin:6px 0 20px;border:1px solid var(--text);border-radius:2px;background:var(--surface);color:var(--ink)}
-::placeholder{color:var(--text)}
-textarea{height:130px;resize:vertical}
-form{min-width:0}
-.contact h2,.project>div{min-width:0;overflow-wrap:anywhere}
-form [role]:not(:empty){margin-top:16px}
-#direct{display:block;overflow-wrap:anywhere;text-decoration:underline;padding-top:12px}
 @media(hover:hover){.project:hover{background:var(--surface)}}
 @media(max-width:900px){
 .project{grid-template-columns:1fr;gap:0}
 .project>div+div{padding:24px 10px 12px}
-.traits{gap:12px}
-.traits article{padding:18px}
 }
 @media(max-width:700px){
-.traits,.contact{grid-template-columns:1fr;gap:22px}
-.traits svg{float:left;margin:0 16px 0 0;width:28px;height:28px}
+.traits{grid-template-columns:1fr}
 .project{padding:10px}
 .art{min-height:252px;font-size:13px}
 .panel{padding:14px}
 .sheet{padding:12px}
 .timer b{font-size:30px}
-.empty{gap:10px;font-size:14px}
-.intro img{width:104px;height:104px}
 }
 
 
@@ -170,16 +144,13 @@ form [role]:not(:empty){margin-top:16px}
 
 
 
-header .pill:has(span):after,.intro .pill:after{display:none}
-@media(max-width:900px){header .pill:has(span):after{display:block}}
 @media(max-width:480px){
 .social{gap:3px}
 .hero h1{font-size:clamp(36px,10.8vw,46px)}
-.empty div{flex-direction:column}
 }
-@media(hover:hover){.next a:hover,#direct:hover,.lunar:hover small{text-decoration:underline}}
+@media(hover:hover){.next a:hover,.lunar:hover small{text-decoration:underline}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.hero p,.intro>div{text-wrap:balance}
+.hero p{text-wrap:balance}
 .hero p{max-width:48ch}
 footer .social{margin-right:22px}
 .social a:focus-visible,.social a:hover{background:var(--surface)}
@@ -191,7 +162,6 @@ footer .social{margin-right:22px}
 .traits p{margin-top:12px}
 .work>h2{margin-bottom:36px}
 .project{margin-bottom:36px}
-.empty div{border-color:var(--line)}
 .panel .progress,.panel .bars{border:0;gap:4px;padding:0;margin-top:8px}
 .progress i{background:var(--ink);height:4px}
 .progress i:last-child{background:var(--line)}
@@ -216,15 +186,8 @@ main>.art{max-width:680px;margin-inline:auto}
 :is(.traits,.profile-grid) article+article{border-left:1px solid var(--line)}
 @media(max-width:840px){.profile-grid article+article{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:700px){.traits article+article{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:540px){
- header{flex-wrap:wrap}
- header .logo{margin-right:auto}
- header .logo span{display:inline}
- header [data-tip]:after{top:calc(100% + 64px)}
- nav{order:4;width:100%;margin-top:8px}
- nav a{flex:1}
-}
-@media(max-width:370px){header .logo span{display:none}.panel{padding:9px}.assembly{font-size:12px}}
+
+@media(max-width:370px){.panel{padding:9px}.assembly{font-size:12px}}
 .social .WhatsApp,.social .LinkedIn,.social .GitHub{background:white;border:1px solid var(--line)}
 .social .GitHub{color:#181717}
 .social{gap:var(--unit)}
@@ -244,4 +207,87 @@ main>.art{max-width:680px;margin-inline:auto}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important}
  a:is(:hover,:active),button:is(:hover,:active){transform:none!important}
+}
+
+/* Home */
+.journey{position:relative}
+.intro{margin:0 auto;max-width:none;padding-inline:8px;padding-bottom:clamp(44px,6vw,80px)}
+.portrait{height:clamp(194px,20vw,246px);display:grid;place-items:center}
+.portrait img{border-radius:50%;width:clamp(76px,10vw,112px);height:auto}
+.intro h1{max-width:17ch;margin:auto;font-size:clamp(42px,7.6vw,96px)}
+.intro p{max-width:42ch;font-size:clamp(18px,1.7vw,21px);color:var(--text);margin:24px auto 32px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.actions a{padding:12px 22px;font-weight:600;font-size:15px}
+.actions a+a{border:1px solid var(--text)}
+.actions a+a:hover,.row:hover{background:var(--surface)}
+.rail{border-block:1px solid var(--line);display:flex;background:var(--paper);align-items:stretch;pointer-events:none;z-index:2;position:relative}
+.rail.moving{position:sticky;top:0}
+.rail small{width:170px;display:flex;align-items:center;justify-content:center;gap:1ch;font-size:13px}
+.rail span{width:4ch;text-align:right}
+.pieces{display:grid;grid-template-columns:repeat(12,1fr);flex:1;padding-block:14px}
+.pieces svg{width:min(85%,44px);height:32px;justify-self:center;stroke:currentColor;stroke-width:2;fill:var(--surface);stroke-linecap:round;stroke-linejoin:round}
+.pieces text{font:15px Mono;text-anchor:middle;stroke:none;fill:var(--ink)}
+.badge{fill:var(--accent);stroke:none}
+.badge+text{fill:#101522}
+.rail:before{content:"";position:absolute;inset:0 0 0 170px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / 12))}
+.moving svg{--offset:calc(var(--dy) + var(--y));--scale:1.5}
+@media(prefers-reduced-motion:no-preference){
+ .moving svg{opacity:var(--visibility,1);transform:translate(calc(var(--dx)*var(--loose,1)),calc(var(--offset)*var(--loose,1))) rotate(calc(var(--r)*var(--loose,1))) scale(calc(1 + (var(--scale) - 1)*var(--loose,1)))}
+ @supports(animation-timeline:scroll()){
+  .moving svg{animation:sort linear both;animation-timeline:scroll(root);animation-range:0px var(--distance)}
+  @keyframes sort{
+   from{transform:translate(var(--dx),var(--offset)) rotate(var(--r)) scale(var(--scale));opacity:1}
+   20%,80%{opacity:.09}
+   to{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
+  }
+ }
+}
+.traits{border-top:0}
+.traits article{padding-block:clamp(40px,6vw,84px)}
+#projects{scroll-margin-top:12px}
+#projects h2{padding:var(--gutter)}
+.row{display:grid;grid-template-columns:12% 40% 1fr;justify-items:start;padding:32px var(--gutter);border-block-start:1px solid var(--line);border-radius:0;gap:0}
+.row h3{font-size:clamp(22px,2.4vw,32px)}
+.row p{margin:0}
+.talk{text-align:center;padding:var(--space) var(--gutter);border-top:1px solid var(--line)}
+.talk h2{font-size:clamp(74px,14vw,170px);letter-spacing:-.065em}
+.talk a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.025em;text-underline-offset:.08em}
+body:has(.talk) footer{margin-top:0}
+@media(max-width:900px){
+ .moving svg{--scale:1.25}
+ .row{grid-template-columns:16% 1fr;gap:8px}
+ .row p{grid-column:2}
+}
+@media(max-width:700px){
+ .pieces svg:nth-child(even){display:none}
+ .pieces{grid-template-columns:repeat(6,1fr);padding-block:8px}
+ .pieces svg{height:26px;width:94%}
+ .rail small{width:122px;font-size:11px}
+ .rail:before{left:122px;background-size:200% 100%}
+ .moving svg{--scale:1.36;--offset:calc(var(--dy) + var(--y))}
+ .moving svg:nth-child(3),.moving svg:nth-child(9){--y:-36px!important}
+ .moving svg:nth-child(5),.moving svg:nth-child(7){--y:54px!important}
+ .traits article{padding:28px var(--gutter)}
+ .intro h1{font-size:clamp(38px,9vw,58px)}
+ .actions a{padding:11px 14px;font-size:14px}
+ .actions{gap:8px}
+ .row{padding-block:24px}
+}
+@media(max-width:540px){
+ header{padding:8px;gap:1px}
+ .logo{font-size:21px}
+ nav a{padding:0 7px;border:0}
+ nav a:last-child{border:0}
+ header .pill{font-size:13px;padding:8px 12px}
+ nav [aria-current]:before{display:none}
+ nav [aria-current]{text-decoration:underline}
+ .intro p{font-size:17px}
+}
+@media(max-width:365px){
+ header{flex-wrap:wrap;gap:4px}
+ nav{order:4;width:100%;justify-content:center}
+ header .logo{margin-right:auto}
+ .rail small{width:112px}
+ .rail:before{left:112px}
+ .actions a{padding:10px;font-size:13px}
 }

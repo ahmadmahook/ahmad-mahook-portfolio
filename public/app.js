@@ -23,66 +23,53 @@ one('#copy').onclick=async function(){
  catch{out.value=this.dataset.email}
  setTimeout(()=>out.value='',3000)
 }
-const toggleTop=()=>one('#up').hidden=scrollY<320
-addEventListener('scroll',toggleTop,{passive:true})
-toggleTop()
-addEventListener('load',()=>{
- const id=html.dataset.analytics
- if(!id)return
- const notice=one('#notice')
- one('#privacy').hidden=false
- one('#privacy').onclick=()=>notice.hidden=false
- notice.hidden=!!get('consent')
- function start(){
-  if(window.clarity)return
-  window.clarity=function(){(clarity.q=clarity.q||[]).push(arguments)}
-  const script=document.createElement('script')
-  script.async=true
-  script.src='https://www.clarity.ms/tag/'+id
-  document.head.append(script)
+const up=one('#up')
+const rail=one('.rail')
+const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+let distance=0
+let frame=0
+function updateScroll(){
+ frame=0
+ up.hidden=scrollY<Math.min(innerHeight*.9,html.scrollHeight-innerHeight)||scrollY<1
+ if(!rail||reduce.matches)return
+ const t=Math.min(1,Math.max(0,scrollY/distance))
+ const value=Math.round(100*(1-t))+'%'
+ const counter=rail.querySelector('span')
+ if(counter.textContent!==value)counter.textContent=value
+ if(!CSS.supports('animation-timeline:scroll()')){
+  rail.style.setProperty('--loose',1-t)
+  rail.style.setProperty('--visibility',Math.max(.09,1-5*t,5*t-4))
  }
- if(get('consent')==='yes')start()
- one('#notice button').onclick=()=>{
-  set('consent','no')
-  notice.hidden=true
-  if(window.clarity){clarity('consent',false);location.reload()}
- }
- one('#notice .pill').onclick=()=>{set('consent','yes');notice.hidden=true;start()}
-})
-const form=one('form')
-if(form)form.onsubmit=async e=>{
- e.preventDefault()
- const {email,message,botcheck}=form.elements
- const report=one('form [role]'),send=one('form button'),link=one('#direct')
- if(botcheck.checked||send.disabled)return
- if(!email.validity.valid||!/.+@.+\..+/.test(email.value)){
-  report.textContent='That email doesn’t look right.'
-  return email.focus()
- }
- if(!message.value.trim()){
-  report.textContent='Please add a message.'
-  return message.focus()
- }
- if(!form.dataset.key){
-  report.textContent='Send the draft in your email app or email me directly.'
-  location.href=link.href+'?subject=Portfolio&body='+encodeURIComponent(message.value+'\n'+email.value)
+}
+function arrange(){
+ rail.classList.remove('moving')
+ if(reduce.matches){
+  rail.querySelector('span').textContent='0%'
   return
  }
- const data=new FormData(form)
- data.set('access_key',form.dataset.key)
- send.disabled=true
- report.textContent='Sending…'
- try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,signal:AbortSignal.timeout(15000)})
-  if(!r.ok||!(await r.json()).success)throw Error()
-  form.reset()
-  report.textContent='Thanks! Your message was sent.'
-  link.hidden=true
- }catch{
-  report.textContent='Your message didn’t go through. Try again or email me directly.'
-  link.hidden=false
- }finally{send.disabled=false}
+ const portrait=one('.portrait').getBoundingClientRect()
+ const band=rail.getBoundingClientRect()
+ distance=Math.max(1,band.top+scrollY)
+ const parts=[...rail.querySelectorAll('svg')]
+ const boxes=parts.map(el=>el.getBoundingClientRect())
+ parts.forEach((el,i)=>{
+  const box=boxes[i]
+  const x=+el.style.getPropertyValue('--x')
+  el.style.setProperty('--dx',band.left+band.width*x/100-box.left-box.width/2+'px')
+  el.style.setProperty('--dy',portrait.top+portrait.height/2-box.top-box.height/2+'px')
+ })
+ rail.style.setProperty('--distance',distance+'px')
+ rail.classList.add('moving')
+ updateScroll()
 }
+if(rail){
+ new ResizeObserver(arrange).observe(one('.intro'))
+ reduce.addEventListener('change',arrange)
+ arrange()
+}
+addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(updateScroll)},{passive:true})
+addEventListener('resize',()=>rail?arrange():updateScroll())
+updateScroll()
 const chess=one('.chessdotcom')
 if(chess)addEventListener('load',async()=>{
  try{

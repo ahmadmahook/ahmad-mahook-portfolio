@@ -48,24 +48,15 @@ try{
     await p.screenshot({path:file+width+colorScheme+'.test.png',fullPage:true})
    }
    if(file==='index.html'){
-    if(await p.locator('form').count()){
-     await p.locator('form button').click()
-     assert.match(await p.locator('form [role]').innerText(),/email/)
-     if(width===375){
-      await p.locator('form').evaluate(f=>f.dataset.key='test')
-      await p.fill('input[type=email]','test@example.com')
-      await p.fill('textarea','Test')
-      await p.route('https://api.web3forms.com/submit',r=>r.fulfill({json:{success:false}}))
-      await p.click('form button')
-      await p.waitForSelector('#direct:visible')
-      await p.route('https://api.web3forms.com/submit',r=>r.fulfill({json:{success:true}}))
-      await p.click('form button')
-      await p.getByText('Thanks! Your message was sent.').waitFor({timeout:4000})
-     }
-    }
-    const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('header [download]').click()])
+    assert.equal(await p.locator('form,.empty,#notice').count(),0)
+    assert.equal(await p.locator('header a[href^="mailto:"],.talk a[href^="mailto:"]').count(),2)
+    assert.equal(await p.locator('.rail span').innerText(),'100%')
+    await p.screenshot({path:width+colorScheme+'.test.png'})
+    await p.locator('header nav a').first().click()
+    await p.waitForFunction(()=>document.querySelector('.rail span').textContent==='0%')
+    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+    const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('.actions [download]').click()])
     assert.equal(await dl.failure(),null)
-    await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:width+colorScheme+'.test.png'})
    }
   }
   await p.focus('#theme')
@@ -77,6 +68,8 @@ try{
   await p.emulateMedia({reducedMotion:'reduce'})
   await p.goto(url)
   assert.equal(await p.locator('.hero h1').evaluate(el=>getComputedStyle(el).animationName),'none')
+  assert.equal(await p.locator('.rail span').innerText(),'0%')
+  assert.equal(await p.locator('.pieces svg').first().evaluate(el=>getComputedStyle(el).transform),'none')
   await p.keyboard.press('Tab')
   assert(await p.locator('.skip').evaluate(el=>el===document.activeElement))
   console.log(width,colorScheme,'passed')
