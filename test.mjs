@@ -14,10 +14,10 @@ const browser = await chromium.launch({
 });
 const url = "http://127.0.0.1:4174/";
 async function verifySurfaces(p, dark) {
-  const cards = await p.locator(".project").evaluateAll((nodes) =>
+  const cards = await p.locator(".project, .related-card").evaluateAll((nodes) =>
     nodes.map((card) => {
       const frame = getComputedStyle(card);
-      const inside = getComputedStyle(card.querySelector(".inside"));
+      const inside = getComputedStyle(card.querySelector(".inside, .related-cover"));
       return [
         frame.backgroundColor,
         inside.backgroundColor,
@@ -45,7 +45,7 @@ async function verifyCards(p) {
     const position = await art.boundingBox();
     await card.hover();
     assert.deepEqual(await art.boundingBox(), position);
-    assert.equal(await card.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
+    assert.equal(await art.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
   }
 }
 async function verifyRefinements(p) {
@@ -212,10 +212,23 @@ try {
         const current = projects.find((item) => (item.id || item.visual) + ".html" === file);
         if (current || file === "index.html" || file === "projects.html") {
           await verifySurfaces(p, colorScheme === "dark");
-          const cols = await p.locator(".project-grid").evaluate((el) =>
-            getComputedStyle(el).gridTemplateColumns.split(" ").length);
-          assert.equal(cols, width < 600 ? 1 : current || width < 1000 ? 2 : 3);
-          if (current) {
+          if (!current) {
+            const items = projects.filter((item) => file !== "index.html" || item.selected);
+            assert.equal(await p.locator("#work > article.project").count(), items.length);
+            for (const item of items) {
+              const card = p.locator(".project").filter({ hasText: item.name });
+              assert.equal(await card.locator(".inside p").textContent(), item.description);
+              assert.deepEqual(await card.locator(".tags span").allTextContents(), item.tags);
+              assert.equal(await card.locator(".secondary").getAttribute("href"),
+                (item.id || item.visual) + ".html");
+              const cols = await card.locator(".inside").evaluate((el) =>
+                getComputedStyle(el).gridTemplateColumns.split(" ").length);
+              assert.equal(cols, width <= 820 ? 1 : 2);
+            }
+          } else {
+            const cols = await p.locator(".related .project-grid").evaluate((el) =>
+              getComputedStyle(el).gridTemplateColumns.split(" ").length);
+            assert.equal(cols, width < 600 ? 1 : 2);
             assert.equal(await p.locator(".related a").count(), projects.length - 1);
             assert.equal(await p.locator(`.related a[href="${file}"]`).count(), 0);
           }
@@ -242,12 +255,17 @@ try {
             ["Great", 0, 72, 36, "400"],
           ]);
         }
-        if (review && [375, 768, 1440].includes(width))
+        if (review && [375, 768, 1440].includes(width)) {
+          await p.locator(".art img").evaluateAll((images) => Promise.all(images.map((img) => {
+            img.loading = "eager";
+            return img.decode();
+          })));
           await p.screenshot({
             animations: "disabled",
             path: file + width + colorScheme + ".test.png",
             fullPage: true,
           });
+        }
         if (file === "about.html") {
           await p.locator(".tiles a").first().focus();
           await p.keyboard.press("Enter");
@@ -421,7 +439,7 @@ try {
       "none",
     );
   }
-  await touch.locator('.project[href="clarix.html"]').tap();
+  await touch.locator('.project a[href="clarix.html"]').tap();
   await touch.locator('.related a[href="assembly.html"]').tap();
   await touch.waitForURL("**/assembly.html");
   await touch.close();

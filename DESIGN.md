@@ -28,7 +28,7 @@ The chair picker uses three equal 72 × 36 px text buttons in a 4px padded track
 
 ## Version 1.4
 
-Use the project grid for listings and related(current) for the final section before the footer. Cards have a 12px frame and an 8px inset with 4:3 artwork. Each column needs 286px plus a 20px gutter between columns. The rail fits three columns. Related work caps at two.
+Use the full-width Version 1.3 cards in work(). The 3:1 inset places one static visual on the right. At 820px and below the artwork sits above the copy. Only related(current) uses a compact grid with up to two columns, 12px frames and 8px insets.
 
 Scope custom layouts, diagrams and illustrations under .study.<id> in public/style.css. Override --study-accent (blue-500), --study-background (paper) and --study-surface (project-surface) there. Add a component function to a sections entry for custom static HTML. Keep the header and related cards outside that scope.
 

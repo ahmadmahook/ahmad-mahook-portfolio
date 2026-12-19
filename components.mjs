@@ -53,22 +53,24 @@ export const footer = `<footer><a class="big" href="${mail}">${c.contact.toLower
 const tags = (items) =>
   `<div class="tags">${list(items, (t) => `<span>${t}</span>`)}</div>`;
 const projectId = (p) => p.id || p.visual;
-function card(p, heading, compact = false) {
-  return `<a class="project" href="${projectId(p)}.html">
-    <div class="inside">${art(p)}</div>
-    <${heading} class="project-title">${p.name}</${heading}><p>${p.title}</p>
-    <div class="row"><small>${p.year}</small><span>${compact ? "" : "Explore"}${icon("arrow-up-right")}</span></div>
-  </a>`;
-}
 export function work(home = false) {
-  const heading = home ? "h2" : "h1";
-  const items = projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year);
-  return `<section id="work"><${heading}>${home ? c.selected : nav.projects + "."}</${heading}><p>${home ? c.work : c.projects}</p>
-    <div class="project-grid">${list(items, (p) => card(p, home ? "h3" : "h2"))}</div></section>`;
+  return `<section id="work"><${home ? "h2" : "h1"}>${home ? c.selected : nav.projects + "."}</${home ? "h2" : "h1"}><p>${home ? c.work : c.projects}</p>
+${list(
+  projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year),
+  (p) =>
+    `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}</${home ? "h3" : "h2"}></div>${button("Explore", projectId(p) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
+)}</section>`;
+}
+function relatedCard(p) {
+  return `<a class="related-card" href="${projectId(p)}.html">
+    <div class="related-cover">${art(p)}</div>
+    <h3 class="related-title">${p.name}</h3><p>${p.title}</p>
+    <div class="row"><small>${p.year}</small><span>${icon("arrow-up-right")}</span></div>
+  </a>`;
 }
 export function related(current) {
   const others = projects.filter((p) => projectId(p) !== projectId(current));
-  return others.length ? `<section class="related"><h2>${c.related}</h2><div class="project-grid">${list(others, (p) => card(p, "h3", true))}</div></section>` : "";
+  return others.length ? `<section class="related"><h2>${c.related}</h2><div class="project-grid">${list(others, relatedCard)}</div></section>` : "";
 }
 
 const symbols = {
