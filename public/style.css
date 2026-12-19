@@ -166,3 +166,21 @@ form [role]:not(:empty){margin-top:16px}
 .closing{max-width:32ch;text-align:center;margin:var(--space) auto 0;font-size:clamp(26px,3vw,40px)}
 @media(max-width:840px){.profile-grid{grid-template-columns:1fr}}
 @media(max-width:680px){.split{grid-template-columns:1fr}.chair{width:170px}.lunar small{font-size:11px}}
+
+/* Keep button labels and focus indicators legible across the sky. */
+#theme svg:last-child{display:none}
+header .pill:has(span):after,.intro .pill:after{display:none}
+@media(max-width:900px){header .pill:has(span):after{display:block}}
+@media(max-width:480px){
+.social{gap:3px}
+.hero h1{font-size:clamp(36px,10.8vw,46px)}
+.empty div{flex-direction:column}
+}
+@media(hover:hover){.next a:hover,#direct:hover,.lunar:hover small{text-decoration:underline}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.hero p,.intro>div{text-wrap:balance}
+.hero p{max-width:48ch}
+footer .social{margin-right:22px}
+.social a:focus-visible,.social a:hover{background:var(--soft)}
+#copy{color:var(--text)}
+@media(max-width:640px){footer .social{margin-right:0}}

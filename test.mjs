@@ -6,7 +6,7 @@ import lighthouse from 'lighthouse'
 const server=createServer((req,res)=>{
  const file='dist/'+(req.url==='/'?'index.html':req.url.slice(1))
  if(!fs.existsSync(file)||file.includes('..')){res.writeHead(404);return res.end()}
- res.setHeader('Content-Type',({html:'text/html',js:'text/javascript',css:'text/css',jpg:'image/jpeg',png:'image/png',woff2:'font/woff2',pdf:'application/pdf'})[file.split('.').pop()])
+ res.setHeader('Content-Type',({html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',jpg:'image/jpeg',png:'image/png',woff2:'font/woff2',pdf:'application/pdf'})[file.split('.').pop()])
  res.end(fs.readFileSync(file))
 }).listen(4174,'127.0.0.1')
 const browser=await chromium.launch({channel:'chrome',args:['--remote-debugging-port=9228']})
@@ -17,15 +17,29 @@ try{
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   await p.route('https://**',r=>r.abort())
-  for(const file of fs.readdirSync('dist').filter(f=>f.endsWith('.html')&&f!=='404.html')){
+  for(const file of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){
+   if(file==='404.html')await p.route(url+file,r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('dist/'+file,'utf8').replace(/<base [^>]+>/,'')}))
    await p.goto(url+file)
    await p.evaluate(()=>document.fonts.ready)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' '+file)
    assert.equal(await p.evaluate(()=>getComputedStyle(document.body).colorScheme),colorScheme)
+   if(['projects.html','about.html'].includes(file)&&width!==820)
+    await p.screenshot({path:file+width+colorScheme+'.test.png',fullPage:true})
    if(file==='index.html'){
     if(await p.locator('form').count()){
      await p.locator('form button').click()
      assert.match(await p.locator('form [role]').innerText(),/email/)
+     if(width===375){
+      await p.locator('form').evaluate(f=>f.dataset.key='test')
+      await p.fill('input[type=email]','test@example.com')
+      await p.fill('textarea','Test')
+      await p.route('https://api.web3forms.com/submit',r=>r.fulfill({json:{success:false}}))
+      await p.click('form button')
+      await p.waitForSelector('#direct:visible')
+      await p.route('https://api.web3forms.com/submit',r=>r.fulfill({json:{success:true}}))
+      await p.click('form button')
+      await p.getByText('Thanks! Your message was sent.').waitFor({timeout:4000})
+     }
     }
     const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('header [download]').click()])
     assert.equal(await dl.failure(),null)

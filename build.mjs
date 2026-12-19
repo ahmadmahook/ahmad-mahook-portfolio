@@ -5,6 +5,7 @@ const base=(process.env.SITE_URL||'https://ahmadmahook.github.io/ahmad-mahook-po
 fs.cpSync('public','dist',{recursive:true})
 fs.copyFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2','dist/mono.woff2')
 for(const dir of ['@fontsource/jetbrains-mono','@phosphor-icons/core'])fs.copyFileSync('node_modules/'+dir+'/LICENSE','dist/'+dir.split('/')[1]+'.txt')
+await sharp('public/portrait.jpg').resize(288).webp({quality:88}).toFile('dist/portrait.webp')
 await sharp('public/logo.svg').resize(96).png().toFile('dist/mark.png')
 const read=f=>fs.readFileSync(f,'utf8')
 const icon=n=>read(`node_modules/@phosphor-icons/core/assets/light/${n}-light.svg`).replace('<svg','<svg aria-hidden="true"')
@@ -25,6 +26,10 @@ ${id==='404'?`<base href="${base}">`:''}
 <title>${title} | Ahmad Mahook</title><meta name="description" content="${description}">
 <meta property="og:title" content="${title} | Ahmad Mahook"><meta property="og:image" content="${base}share.jpg"><meta property="og:description" content="${description}"><meta property="og:type" content="website"><meta property="og:url" content="${base}${id}.html"><meta name="twitter:card" content="summary_large_image">
 <script>try{document.documentElement.dataset.mode=localStorage.mode||''}catch{}</script>
+<link rel="preload" href="body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="mark.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <header>${logo}<nav>${nav}</nav>${download}<button id="theme" ${label('Switch theme')}>${icon('moon')}${icon('sun')}</button></header>
@@ -55,7 +60,7 @@ const contact=`<section class="contact"><h2>${home.prompt}</h2>
 <input hidden name="botcheck" type="checkbox">
 <button class="pill">${key?'Send message':'Open email app'} ${icon('paper-plane-tilt')}</button>
 <div role="status"></div><a id="direct" href="mailto:${email}" ${key?'hidden':''}>${email}</a></form></section>`
-page('index','B2B product designer',`<section class="hero intro"><img src="portrait.jpg" alt="Ahmad Mahook" width="128" height="128" fetchpriority="high"><h1>${home.title}</h1><p>${home.bio}</p>${download}<div>${home.line}</div></section>
+page('index','B2B product designer',`<section class="hero intro"><img src="portrait.webp" alt="Ahmad Mahook" width="128" height="128" fetchpriority="high"><h1>${home.title}</h1><p>${home.bio}</p>${download}<div>${home.line}</div></section>
 <section class="traits">${qualities.map(([i,title,text])=>`<article class="card">${icon(i)}<h2>${title}</h2><p>${text}</p></article>`).join('')}</section>
 <section class="work"><h2>Selected projects</h2>${cards}</section>
 ${quotes.length?'<section><h2>Testimonials</h2>'+quotes.map(([q,a])=>`<blockquote>${q}<cite>${a}</cite></blockquote>`).join('')+'</section>':''}${contact}`)
