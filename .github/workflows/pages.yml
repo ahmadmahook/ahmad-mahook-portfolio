@@ -1,0 +1,69 @@
+name: Portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.pages.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node build.mjs
+        env:
+          SITE_URL: http://127.0.0.1:4173
+      - run: node test.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse.json
+      - id: pages
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const {data} = await github.rest.repos.getPages(context.repo)
+              core.setOutput('base_url', data.html_url)
+              return data.build_type === 'workflow'
+            } catch (e) {
+              if (![403,404,422].includes(e.status)) throw e
+              core.notice('Pages unavailable. Download the portfolio artifact to preview.')
+              return false
+            }
+      - run: node build.mjs
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          CLARITY_ID: ${{ vars.CLARITY_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.result == 'true'
+        with:
+          path: dist
+  publish:
+    needs: build
+    if: needs.build.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
