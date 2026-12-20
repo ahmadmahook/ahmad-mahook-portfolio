@@ -61,29 +61,6 @@ try {
           );
       const frame = await page.screenshot();
       await save(frame, name);
-      if (["ra", "operator", "admin"].includes(name))
-        await sharp(frame)
-          .resize(640)
-          .webp({ quality: 90, effort: 5 })
-          .toFile(
-            `relooq/assets/${name}-preview${theme === "dark" ? "-dark" : ""}.webp`,
-          );
-      if (name === "before-build" || name === "build") {
-        const control = await page
-          .locator(old ? ".panel button" : ".wide")
-          .boundingBox();
-        await save(
-          await page.screenshot({
-            clip: {
-              x: old ? 956 : 0,
-              y: control.y - (old ? 30 : 54),
-              width: 292,
-              height: 104,
-            },
-          }),
-          old ? "before-add" : "add",
-        );
-      }
     }
   }
 } finally {

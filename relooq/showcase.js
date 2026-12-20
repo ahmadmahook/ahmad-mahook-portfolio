@@ -1,3 +1,12 @@
+function syncPreviewTheme() {
+  const mode = document.documentElement.dataset.theme === "dark" ? "Dark" : "Light";
+  document.querySelector('.rq-demo input[value="' + mode + '"]').checked = true;
+}
+new MutationObserver(syncPreviewTheme).observe(document.documentElement, {
+  attributeFilter: ["data-theme"],
+});
+syncPreviewTheme();
+
 const demo = document.querySelector(".rq-demo form");
 const feedback = demo.querySelector('[role="status"]');
 const slider = demo.querySelector('[type="range"]');

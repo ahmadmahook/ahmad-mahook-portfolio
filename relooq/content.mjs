@@ -14,18 +14,6 @@ const screen = (name, alt) => ({
   alt,
 });
 export const media = {
-  ra: screen(
-    "ra",
-    "Research Assistant dashboard with six dealership research services.",
-  ),
-  operator: screen(
-    "operator",
-    "CATI call controls, interview script and sample customer details.",
-  ),
-  admin: screen(
-    "admin",
-    "CATI administration with a survey overview and a link to Survey Studio.",
-  ),
   publish: screen(
     "publish",
     "Publish tab with the draft questionnaire and rules available for review.",
@@ -109,22 +97,19 @@ export const ideas = [
 
 export const applications = [
   [
-    "ra",
     "chart--line",
     "Research Assistant (RA)",
-    "Automotive dealerships could explore customer insights, track satisfaction, analyze behavior and request research services in one place.",
+    "We sold this B2B product to automotive dealerships. It provided customer research and analytics to help dealers understand satisfaction and buying behavior.",
   ],
   [
-    "operator",
-    "headset",
-    "CATI Operator",
-    "Interviewers could manage customer details, conduct telephone interviews and record responses in structured surveys.",
-  ],
-  [
-    "admin",
     "settings",
     "CATI Admin",
-    "The internal team managed survey creation, administration and day-to-day business operations here.",
+    "The company managed its business operations here, from HR and reporting to survey creation and call center administration.",
+  ],
+  [
+    "headset",
+    "CATI Operator",
+    "Call center operators used this dedicated interface to conduct telephone interviews and record responses.",
   ],
 ];
 export const scope = [
@@ -181,10 +166,7 @@ export const story = [
     "diagram",
     "Three Applications, One Foundation",
     "Product Ecosystem",
-    "Dealerships used Research Assistant to understand their customers. Behind that service, two sides of the same computer-assisted telephone interviewing (CATI) platform connected the people preparing surveys with the people making calls.",
-    {
-      note: "These English previews are reconstructions with fictional data and anonymized branding. Open any preview to inspect it at full size.",
-    },
+    "Research Assistant was a separate commercial product. CATI Admin and CATI Operator were two sides of the same internal platform for computer-assisted telephone interviewing (CATI). What connected all three applications was the design foundation and UI kit I developed.",
     { diagram: "apps" },
   ],
   [
@@ -388,7 +370,6 @@ export const story = [
       ],
     },
     { compare: "build" },
-    { detail: true },
     {
       rows: [
         [

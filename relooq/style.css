@@ -26,19 +26,6 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
-  .art {
-    grid-template-rows: 100%;
-    max-width: none;
-    aspect-ratio: 3/1;
-    border-radius: 0;
-    border: 0;
-    background: transparent;
-  }
-  .art svg {
-    height: 100%;
-    width: 100%;
-    min-height: 0;
-  }
   .chapter {
     margin: clamp(64px, 8vw, 112px) auto 0;
     max-width: 960px;
@@ -110,8 +97,7 @@
     width: 100%;
     fill: none;
   }
-  .rq-preview img,
-  .rq-detail img {
+  .rq-preview img {
     display: block;
     width: 100%;
     height: auto;
@@ -122,31 +108,12 @@
     display: block;
     font: 500 13px var(--mono);
   }
-  .rq-preview span,
-  .rq-detail small {
+  .rq-preview span {
     display: block;
     margin-top: 8px;
   }
   .rq-preview a:hover span {
     text-decoration: underline;
-  }
-  .apps > div {
-    display: flex;
-    flex-direction: column;
-  }
-  .apps .rq-preview {
-    margin-top: auto;
-    padding-top: 20px;
-  }
-  .rq-detail {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 640px;
-    margin: 32px auto 56px;
-  }
-  .rq-detail small {
-    font: 500 12px/1.5 var(--mono);
   }
   .plate-night,
   .rq-preview .plate-night {
@@ -229,11 +196,6 @@
     border: var(--line);
     padding: 20px;
     background: var(--study-surface);
-  }
-  .apps img {
-    width: 100%;
-    height: auto;
-    margin-top: 16px;
   }
   .chapter :is(.apps, .findings, .impact) h3 {
     font-size: 20px;
@@ -378,9 +340,6 @@
     }
   }
   @media (max-width: 700px) {
-    .art {
-      aspect-ratio: 4/3;
-    }
     .apps,
     .modules,
     .impact,

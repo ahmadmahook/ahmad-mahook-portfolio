@@ -91,7 +91,7 @@ export function study(p) {
   const id = projectId(p);
   const title = p.customStudy ? `<span>${p.name}</span> &mdash; ${p.title}` : p.name;
   const metadata = { Year: p.year, ...(p.metadata || { Focus: p.title }) };
-  const overview = p.customStudy ? (p.nda ? art(p, true) : "") : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
+  const overview = p.customStudy ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
   return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.visual === "relooq" ? p.description : p.intro}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
     ${p.nda ? disclosure() : ""}${overview}
     ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}

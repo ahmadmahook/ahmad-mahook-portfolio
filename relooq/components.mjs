@@ -9,7 +9,7 @@ import {
   story,
 } from "./content.mjs";
 import { galleries } from "../gallery.mjs";
-import { ImageComparison, themed } from "../comparison.mjs";
+import { ImageComparison } from "../comparison.mjs";
 
 const icon = (name) =>
   fs
@@ -17,10 +17,9 @@ const icon = (name) =>
     .replace("<svg ", '<svg aria-hidden="true" ');
 const foundation =
   '<div class="foundation">Shared design system &amp; UI kit</div>';
-function preview(asset, compact = false) {
-  if (!asset) return "";
+function preview(asset) {
   const variant = (src, cls) =>
-    `<a class="${cls}" href="${src}"><img width="1280" height="800" loading="lazy" decoding="async" src="${compact ? src.replace(/(-dark)?\.webp$/, "-preview$1.webp") : src}" alt="${asset.alt}"><span>View full size ↗</span></a>`;
+    `<a class="${cls}" href="${src}"><img width="1280" height="800" loading="lazy" decoding="async" src="${src}" alt="${asset.alt}"><span>View full size ↗</span></a>`;
   return `<div class="rq-preview">${variant(asset.src, "plate-day")}${variant(asset.dark, "plate-night")}</div>`;
 }
 function venn() {
@@ -33,7 +32,7 @@ function venn() {
 }
 function architecture(type) {
   if (type === "apps")
-    return `<div class="architecture"><div class="apps"><b>Dealerships</b><b>Call center platform</b>${applications.map(([key, i, title, body]) => `<div>${icon(i)}<h3>${title}</h3><p>${body}</p>${preview(media[key], true)}</div>`).join("")}</div>${foundation}</div>`;
+    return `<div class="architecture"><div class="apps"><b>External product</b><b>Internal CATI platform</b>${applications.map(([i, title, body]) => `<div>${icon(i)}<h3>${title}</h3><p>${body}</p></div>`).join("")}</div>${foundation}</div>`;
   return `<div class="architecture">${scope.map(([title, items]) => `<h3>${title}</h3><div class="modules">${items.map(([i, label]) => `<div class="${["Survey Logic", "Survey Organization"].includes(label) ? "featured" : ""}">${icon(i)}${label}</div>`).join("")}</div>`).join("")}${foundation}</div>`;
 }
 function block(item, tool) {
@@ -47,17 +46,6 @@ function block(item, tool) {
         .map(
           ([i, title, body]) =>
             `<div>${icon(i)}<h3>${title}</h3><p>${body}</p></div>`,
-        )
-        .join("") +
-      "</div>"
-    );
-  if (item.detail)
-    return (
-      '<div class="rq-detail">' +
-      ["before-add", "add"]
-        .map(
-          (key, i) =>
-            `<div>${themed({ src: "rq-" + key + ".webp", dark: i ? "rq-add-dark.webp" : null, width: 438, height: 156, alt: "Add question control" })}<small>${i ? "After · Fixed below navigation" : "Before · Above the question table"}</small></div>`,
         )
         .join("") +
       "</div>"

@@ -9,28 +9,11 @@ export function chair(index) {
   ][index];
   return `<img src="chair-${name}.webp" width="640" height="640" loading="lazy" decoding="async" alt="${alt}">`;
 }
-function modularArt() {
-  // Three planes share a single module size and alignment.
-  return `<g transform="matrix(1 .5 -1 .5 160 24)" stroke="currentColor" stroke-width="1.5">
-    <rect x="64" y="64" width="128" height="128" fill="currentColor" fill-opacity=".09"/>
-    <g fill="var(--paper)">
-      <rect x="32" y="32" width="60" height="128"/>
-      <rect x="100" y="32" width="60" height="128"/>
-    </g>
-    <rect width="128" height="128" fill="var(--paper)" stroke="none"/>
-    <g fill="currentColor">
-      <rect width="60" height="60"/>
-      <rect x="68" width="60" height="60"/>
-      <rect y="68" width="60" height="60"/>
-      <rect x="68" y="68" width="60" height="60" fill="#EF6820" stroke="none"/>
-    </g>
-  </g>`;
-}
-export function art({ visual, cover }, studyCover = false) {
+export function art({ visual, cover }) {
   const shapes = {
     assembly:
       '<path d="M40 104L160 42 280 104 160 170Z" fill="#ffd6a2"/><path d="M40 104L160 170 280 104V120L160 187 40 120Z" fill="#e48341"/>',
-    relooq: studyCover ? modularArt() :
+    relooq:
       '<g fill="currentColor"><rect x="78" y="38" width="78" height="164"/><rect x="164" y="38" width="78" height="78"/><rect x="164" y="124" width="78" height="78" fill="#EF6820"/></g>',
   };
   const image = cover

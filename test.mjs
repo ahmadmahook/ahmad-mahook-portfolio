@@ -231,7 +231,7 @@ try {
               assert.equal(cols, width <= 820 ? 1 : 2);
             }
           } else {
-            assert.equal(await p.locator(".study dl + .alert.warning + .art").count(), current.nda ? 1 : 0);
+            assert.equal(await p.locator(".study dl + .alert.warning + .art").count(), current.nda && !current.customStudy ? 1 : 0);
             const cols = await p.locator(".related .project-grid").evaluate((el) =>
               getComputedStyle(el).gridTemplateColumns.split(" ").length);
             assert.equal(cols, width < 600 ? 1 : 2);
@@ -252,7 +252,14 @@ try {
           ]);
         }
         if (file === "relooq.html") {
-          assert.equal(await p.locator(".apps .rq-preview img:visible").count(), 3);
+          assert.equal(await p.locator(".apps h3").count(), 3);
+          assert.equal(await p.locator(".apps img, .rq-detail, .study > .art").count(), 0);
+          const scheme = () => p.locator(".rq-demo").evaluate(el => getComputedStyle(el).colorScheme);
+          assert.equal(await scheme(), colorScheme);
+          await p.click("#theme");
+          assert.equal(await scheme(), colorScheme === "light" ? "dark" : "light");
+          await p.click("#theme");
+          assert.equal(await scheme(), colorScheme);
           assert.equal(await p.locator(".ideas > div").count(), 7);
           assert.equal(await p.locator(".comparison").count(), 3);
           assert.equal(await p.locator(".compare-frame img:visible").count(), 6);
