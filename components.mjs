@@ -49,7 +49,7 @@ export function header(id) {
 }
 export const footer = `<footer><a class="big" href="${mail}">${c.contact.toLowerCase()}. ${icon("arrow-up-right")}</a>
 <div class="row">${identity}<div class="social">${list(Object.entries(socials), ([label, url]) => `<a href="${url}">${label}${icon("arrow-up-right")}</a>`)}</div></div>
-<div class="row signature"><span>${c.signature}</span>${c.copyright}</div></footer>${tool("Back to top", "arrow-up", "#top", 'id="up"')}`;
+<div class="row signature"><span>${c.signature}</span><span>${c.version} / © ${c.copyrightYear}</span></div></footer>${tool("Back to top", "arrow-up", "#top", 'id="up"')}`;
 const tags = (items) =>
   `<div class="tags">${list(items, (t) => `<span>${t}</span>`)}</div>`;
 const projectId = (p) => p.id || p.visual;
@@ -92,14 +92,14 @@ export function study(p) {
   const title = p.customStudy ? `<span>${p.name}</span> &mdash; ${p.title}` : p.name;
   const metadata = { Year: p.year, ...(p.metadata || { Focus: p.title }) };
   const overview = p.customStudy ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
-  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.visual === "relooq" ? p.description : p.intro}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
+  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.studyIntro ?? (p.visual === "relooq" ? p.description : p.intro)}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
     ${p.nda ? disclosure() : ""}${overview}
     ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}
     ${sections(extraSections[id] || [])}</article>`;
 }
 export const sections = (rows) =>
   list(rows, ({ title, body, component }) =>
-    component ? component(tool) : `<section><h2>${title}</h2><p>${body}</p></section>`,
+    component ? component(tool, icon) : `<section><h2>${title}</h2><p>${body}</p></section>`,
   );
 
 function semanticReview() {
@@ -147,8 +147,14 @@ function details({ id, items, link }) {
       : "")
   );
 }
+function topicCover({ id, artwork }) {
+  if (!artwork) return illustration(id);
+  const [width, height] = artwork;
+  return `<img class="topic-cover" src="about-${id}.avif" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">`;
+}
+
 export function about() {
-  return `<h1>${c.about}</h1><p>${c.stage}</p><div class="topics"><div class="tiles">${list(topics, (t) => `<a href="#${t.id}" class="${t.id}" aria-controls="${t.id}"><span class="picture">${illustration(t.id).replace("rug.webp", "thumb.webp")}</span><span>${t.name}${icon("arrows-maximize")}</span></a>`)}</div>
+  return `<h1>${c.about}</h1><p>${c.stage}</p><div class="topics"><div class="tiles">${list(topics, (t) => `<a href="#${t.id}" class="${t.id}" aria-controls="${t.id}"><span class="picture">${topicCover(t)}</span><span>${t.name}${icon("arrows-maximize")}</span></a>`)}</div>
 ${tool("Minimize topic", "arrows-minimize", "", 'id="close"')}
 ${list(topics, (t) => `<article tabindex="-1" id="${t.id}" class="panel ${t.id}"><div class="picture">${illustration(t.id, true)}</div><div><h2>${t.title}</h2>${list(t.body.split("\n"), (p) => `<p>${p}</p>`)}</div><div class="extra">${details(t)}</div></article>`)}</div>`;
 }

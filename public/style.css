@@ -1075,6 +1075,25 @@ footer .signature {
   min-height: 0;
   transition: transform var(--change) var(--ease-out);
 }
+.tiles .picture:has(.topic-cover) {
+  background: var(--surface);
+  grid-template: 100% / 100%;
+}
+.tiles .topic-cover {
+  object-fit: contain;
+  width: var(--cover-width, 100%);
+  height: var(--cover-height, 100%);
+  translate: var(--cover-offset, 0 0);
+}
+.tiles .design { --cover-height: 87%; --cover-offset: 1% -1%; }
+.tiles .cinema { --cover-height: 83%; --cover-offset: 2% 0; }
+.tiles .mahook { --cover-width: 82%; --cover-height: 95%; --cover-offset: 0 -2%; }
+.tiles .journey { --cover-height: 98%; }
+.tiles .sports { --cover-width: 90%; --cover-offset: 0 -3%; }
+.tiles .chess { --cover-height: 102%; }
+.tiles .music { --cover-width: 92%; --cover-height: 94%; --cover-offset: 0 2%; }
+.tiles .carpet { --cover-width: 85%; --cover-height: 96%; --cover-offset: 0 -2%; }
+.tiles .nature { --cover-height: 97%; }
 .design {
   --paint: #e4d9c8;
 }

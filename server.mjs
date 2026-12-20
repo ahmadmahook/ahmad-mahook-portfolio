@@ -12,6 +12,7 @@ export const server = createServer((req, res) => {
       html: "text/html",
       js: "text/javascript",
       css: "text/css",
+      avif: "image/avif",
       webp: "image/webp",
       jpg: "image/jpeg",
       svg: "image/svg+xml",

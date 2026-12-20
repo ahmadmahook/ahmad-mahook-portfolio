@@ -214,6 +214,8 @@ try {
         if (overflow || size > 350 * 1024)
           errors.push([width, file, overflow, size]);
         const current = projects.find((item) => (item.id || item.visual) + ".html" === file);
+        assert.equal(await p.locator("footer .signature span:last-child").textContent(),
+          `${copy.version} / © ${copy.copyrightYear}`);
         if (current || file === "index.html" || file === "projects.html") {
           await verifySurfaces(p, colorScheme === "dark");
           if (!current) {
@@ -221,6 +223,7 @@ try {
             assert.equal(await p.locator("#work > article.project").count(), items.length);
             for (const item of items) {
               const card = p.locator(".project").filter({ hasText: item.name });
+              assert.equal(await card.locator(".art img").getAttribute("src"), item.cardArtwork);
               assert.equal(await card.locator(".project-title .nda").count(), item.nda ? 1 : 0);
               assert.equal(await card.locator(".inside p").textContent(), item.description);
               assert.deepEqual(await card.locator(".tags span").allTextContents(), item.tags);
@@ -236,6 +239,10 @@ try {
               getComputedStyle(el).gridTemplateColumns.split(" ").length);
             assert.equal(cols, width < 600 ? 1 : 2);
             assert.equal(await p.locator(".related a").count(), projects.length - 1);
+            for (const project of projects.filter(item => item !== current)) {
+              const target = (project.id || project.visual) + ".html";
+              assert.equal(await p.locator(`.related a[href="${target}"] .art img`).getAttribute("src"), project.cardArtwork);
+            }
             assert.equal(await p.locator(`.related a[href="${file}"]`).count(), 0);
           }
         }
@@ -250,6 +257,27 @@ try {
           assert.deepEqual(identity, [
             assembly ? "#7A5AF8" : "#EF6820", "Inter", assembly ? "Inter" : "Plex", true,
           ]);
+        }
+        if (file === "assembly.html") {
+          assert.equal(await p.locator(".study h1").textContent(), "Mobile Assembly Line — From Physical to Digital");
+          assert.equal(await p.locator(".study dl div").count(), 7);
+          assert.equal(await p.locator(".study dl + .alert.warning + .landscape").count(), 1);
+          assert.equal(await p.locator(".stages > li").count(), 5);
+          assert.equal(await p.locator(".carton-link li").first().textContent(), "Box B-042");
+          assert.equal(await p.locator(".foundations").count(), 0);
+          assert.deepEqual(await p.evaluate(() =>
+            [".landscape figcaption", ".following h2", ".statement", ".stages h3"].map(selector =>
+              getComputedStyle(document.querySelector(selector)).fontFamily.split(",")[0].replaceAll('"', ""))),
+            ["Source Serif 4", "Source Serif 4", "Source Serif 4", "Inter"]);
+          assert.equal(await p.locator(".station li").count(), 6);
+          assert.deepEqual(await p.locator(".progress").evaluateAll(rows =>
+            rows.map(row => row.querySelectorAll(".filled").length)), [1, 2, 3]);
+          assert.equal(await p.locator(".interfaces img").count(), 0);
+          if (review && [375, 768, 1440].includes(width))
+            await p.locator(".study img").evaluateAll(images => Promise.all(images.map(img => {
+              img.loading = "eager";
+              return img.decode();
+            })));
         }
         if (file === "relooq.html") {
           assert.equal(await p.locator(".apps h3").count(), 3);
@@ -317,6 +345,11 @@ try {
           });
         }
         if (file === "about.html") {
+          assert.equal(await p.locator(".tiles .topic-cover").count(), 9);
+          assert.equal(await p.locator(".tiles .mahook img").getAttribute("src"), "about-mahook.avif");
+          assert.equal(await p.locator("#mahook .picture img").getAttribute("src"), "iran.svg");
+          await p.locator(".tiles .topic-cover").evaluateAll(images =>
+            Promise.all(images.map(image => image.decode())));
           await p.locator(".tiles a").first().focus();
           await p.keyboard.press("Enter");
           for (const a of await p.locator(".tiles a").all()) {

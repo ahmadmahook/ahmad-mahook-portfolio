@@ -20,12 +20,12 @@
   --cx-ink: light-dark(#192336, #eef3ff);
   --cx-copy: light-dark(#344054, #ced7e6);
   --cx-muted: light-dark(#526178, #aebdd4);
-  --cx-soft: light-dark(#f7f9fb, #202938);
-  --cx-panel: light-dark(white, #151b26);
-  --cx-border: light-dark(#dce3ed, #374155);
+  --cx-soft: var(--surface);
+  --cx-panel: var(--project-surface);
+  --cx-border: var(--rule);
   --cx-accent: light-dark(var(--blue-600), var(--blue-300));
-  --cx-grid: light-dark(#d0d5dd50, #94a3b822);
-  --cx-shadow: 0 3px 4px #10182808, 0 12px 16px -6px #1018281a;
+  --cx-grid: var(--project-pattern);
+  --cx-shadow: 0 3px 4px #00000008, 0 12px 16px -6px #0000001a;
   --cx-serif: Fraunces, Georgia, serif;
   --cx-sans: Satoshi, Arial, sans-serif;
   --cx-space: clamp(28px, 4vw, 56px);
@@ -152,7 +152,7 @@
       var(--blue-500) 66%,
       var(--blue-700)
     );
-    box-shadow: 0 8px 13px #10182824;
+    box-shadow: 0 8px 13px #00000024;
   }
   h3,
   .cx-title {
@@ -295,7 +295,7 @@
     filter: var(--cx-line-art, none);
   }
   .cx-evidence img {
-    background: light-dark(transparent, #e3e8ef);
+    background: light-dark(transparent, var(--neutral-200));
   }
   .cx-results img {
     height: clamp(150px, 16vw, 230px);
@@ -475,7 +475,7 @@
   }
   .cx-journey article:nth-child(4) div,
   .cx-journey article:nth-child(5) div {
-    background: light-dark(var(--blue-50), #203353);
+    background: var(--raised);
   }
   .cx-journey article img {
     width: 80px;

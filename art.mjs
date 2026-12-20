@@ -9,17 +9,8 @@ export function chair(index) {
   ][index];
   return `<img src="chair-${name}.webp" width="640" height="640" loading="lazy" decoding="async" alt="${alt}">`;
 }
-export function art({ visual, cover }) {
-  const shapes = {
-    assembly:
-      '<path d="M40 104L160 42 280 104 160 170Z" fill="#ffd6a2"/><path d="M40 104L160 170 280 104V120L160 187 40 120Z" fill="#e48341"/>',
-    relooq:
-      '<g fill="currentColor"><rect x="78" y="38" width="78" height="164"/><rect x="164" y="38" width="78" height="78"/><rect x="164" y="124" width="78" height="78" fill="#EF6820"/></g>',
-  };
-  const image = cover
-    ? `<img class="${cover.logo ? "logo" : "cover"}" loading="lazy" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="">`
-    : svg(shapes[visual]);
-  return `<div class="art" aria-hidden="true">${image}</div>`;
+export function art({ cardArtwork }) {
+  return `<div class="art" aria-hidden="true"><img loading="lazy" decoding="async" src="${cardArtwork}" width="720" height="540" alt=""></div>`;
 }
 export function illustration(id, expanded = false) {
   const drawings = {

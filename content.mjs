@@ -1,3 +1,4 @@
+import { assembly } from "./assembly/content.mjs";
 import { metadata, media } from "./relooq/content.mjs";
 import { sections as relooqSections } from "./relooq/components.mjs";
 import { clarix } from "./clarix/content.mjs";
@@ -5,8 +6,12 @@ import { renderClariX } from "./clarix/components.mjs";
 export const projects = [
   {
     visual: "assembly",
+    cardArtwork: "assembly-card.webp",
+    customStudy: true,
+    metadata: assembly.metadata,
+    studyIntro: assembly.description,
     nda: true,
-    stylesheet: "project-identities.css",
+    stylesheet: "assembly.css",
     selected: true,
     name: "Mobile Assembly Line",
     title: "From Physical to Digital",
@@ -22,15 +27,15 @@ export const projects = [
       "Workflow Automation",
       "Process Mapping",
     ],
-    sections: [],
+    sections: assembly.sections,
   },
   {
     visual: "clarix",
+    cardArtwork: "clarix-card.webp",
     customStudy: true,
     galleries: true,
     metadata: clarix.metadata,
     stylesheet: "clarix.css",
-    cover: { src: "clarix.svg", width: 249, height: 228, logo: true },
     selected: true,
     name: "ClariX",
     title: "Protecting Deep Work",
@@ -49,6 +54,7 @@ export const projects = [
   },
   {
     visual: "relooq",
+    cardArtwork: "relooq-card.webp",
     customStudy: true,
     metadata,
     galleries: [media.kit, media.logic, media.organization].some(group => group.some(flow => flow.frames?.length)),
@@ -198,7 +204,8 @@ export const copy = {
   about: "I'm drawn to all kinds of things.",
   stage: "You set the stage. Explore whatever you're curious to know about me.",
   signature: "0 → 1 by me. Passionately iterating.",
-  copyright: "© 2027",
+  version: "V1",
+  copyrightYear: 2027,
   contact: "Let's talk",
   related: "Explore more work.",
   nda: "Some details and data in this case study have been modified or omitted to respect confidentiality and non-disclosure agreements.",
@@ -216,6 +223,7 @@ export const profiles = {
 export const topics = [
   {
     id: "design",
+    artwork: [480, 480],
     name: "Design philosophy",
     title: "Invisibility is what I strive for.",
     body:
@@ -224,6 +232,7 @@ export const topics = [
   },
   {
     id: "journey",
+    artwork: [500, 500],
     name: "My journey",
     title: "From the track to design.",
     body: "I studied law because I loved it. Design eventually became the work I wanted to do every day. My MBA is a way to understand the business decisions that shape what we design.",
@@ -240,12 +249,14 @@ export const topics = [
   },
   {
     id: "sports",
+    artwork: [520, 520],
     name: "Sports",
     title: "Blue since seven.",
     body: "I’ve supported Chelsea since I was seven. Didier Drogba is my favorite player. Even now I remember the 2009 Champions League semifinal and the disappointment of that night.\nOn the track I ran the 800 m and 1,500 m. In 2015 and 2016 I won four national junior medals, one gold and three silver. It’s been a while since I ran regularly. I want to get back to it.",
   },
   {
     id: "chess",
+    artwork: [490, 490],
     name: "Chess",
     title: "Every move makes you think.",
     body: "I discovered chess at 23. I love the hesitation before a move, when I’m trying to imagine all the ways it could play out.\nI play Rapid on Chess.com. My favorite opening is the Queen’s Gambit.",
@@ -253,6 +264,7 @@ export const topics = [
   },
   {
     id: "cinema",
+    artwork: [460, 460],
     name: "Cinema",
     title: "A seat for everyone.",
     body: "I love character-driven films. My favorite director is Billy Wilder. I admire a film that draws in someone who rarely goes to the movies and still rewards a lifetime of studying cinema. I want that same depth and accessibility in my work.",
@@ -266,6 +278,7 @@ export const topics = [
   },
   {
     id: "music",
+    artwork: [520, 475],
     link: "Find me on Spotify",
     name: "Music",
     title: "Rock for walking.",
@@ -279,6 +292,7 @@ export const topics = [
   },
   {
     id: "carpet",
+    artwork: [480, 480],
     name: "Art & Iranian carpets",
     title: "Just look at them.",
     body: "Some of the most beautiful things on Earth are Iranian carpets. Their patterns, colors, craftsmanship, and astonishing complexity fascinate me.\nArt, in all its forms, is something I'm endlessly curious about.",
@@ -286,6 +300,7 @@ export const topics = [
   },
   {
     id: "mahook",
+    artwork: [500, 500],
     name: "Mahook",
     title: "A little moon.",
     body: "Mahook means little moon. It is also the name of the village where my father was born, and it became part of my family name.\nI've visited the village myself, and its natural surroundings are something I particularly appreciate.",
@@ -293,6 +308,7 @@ export const topics = [
   },
   {
     id: "nature",
+    artwork: [470, 470],
     name: "Nature",
     title: "Nature is a miracle.",
     body: "I can find inspiration in another designer's work or discover an interesting idea on a website. But nature inspires me differently.\nWhen I spend time in nature, ideas emerge in ways I cannot trace. Sometimes I stop and look at the details of a leaf, the shape of a tree, the sky, or the mountains.\nThere is something deeply fascinating about finding inspiration without deliberately searching for it.",

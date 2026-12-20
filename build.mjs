@@ -24,6 +24,8 @@ for (const name of fs.readdirSync("clarix/assets"))
   fs.copyFileSync("clarix/assets/" + name, "dist/clarix-" + name);
 for (const name of fs.readdirSync("relooq/assets"))
   fs.copyFileSync("relooq/assets/" + name, "dist/rq-" + name);
+write("assembly.css", ["public/project-identities.css", "assembly/style.css"]
+  .map(file => fs.readFileSync(file, "utf8")).join("\n"));
 write("relooq.css", ["public/project-identities.css", "relooq/style.css", "relooq/showcase.css"]
   .map(file => fs.readFileSync(file, "utf8")).join("\n"));
 fs.copyFileSync("relooq/showcase.js", "dist/relooq.js");
@@ -67,7 +69,7 @@ const pages = {
     "<h1>Page not found.</h1>" + button("Home", "./"),
   ],
 };
-for (const p of projects) pages[p.id || p.visual] = [p.visual === "relooq" ? p.name + " — " + p.title : p.name, p.intro, study(p)];
+for (const p of projects) pages[p.id || p.visual] = [p.visual === "relooq" || p.visual === "assembly" ? p.name + " — " + p.title : p.name, p.studyIntro ?? p.intro, study(p)];
 const urls = [];
 for (const [id, [label, desc, body]] of Object.entries(pages)) {
   const project = projects.find((p) => (p.id || p.visual) === id);
