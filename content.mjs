@@ -1,3 +1,5 @@
+import { clarix } from "./clarix/content.mjs";
+import { renderClariX } from "./clarix/components.mjs";
 export const projects = [
   {
     visual: "assembly",
@@ -20,6 +22,8 @@ export const projects = [
   },
   {
     visual: "clarix",
+    headline: clarix.headline,
+    stylesheet: "clarix.css",
     cover: { src: "clarix.svg", width: 249, height: 228, logo: true },
     selected: true,
     name: "ClariX",
@@ -35,7 +39,7 @@ export const projects = [
       "Interaction Design",
       "Productivity & Wellbeing",
     ],
-    sections: [],
+    sections: [{ component: () => renderClariX(clarix) }],
   },
   {
     visual: "relooq",

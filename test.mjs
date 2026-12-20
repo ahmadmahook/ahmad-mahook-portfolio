@@ -233,6 +233,21 @@ try {
             assert.equal(await p.locator(`.related a[href="${file}"]`).count(), 0);
           }
         }
+        if (file === "clarix.html") {
+          assert.equal(await p.locator(".cx-ui").innerText(), "UI");
+          assert.equal(await p.locator(".cx-evidence article").count(), 6);
+          assert.equal(await p.locator(".cx-scenes figure").count(), 5);
+          assert.equal(await p.locator(".cx details article").count(), 18);
+          assert.equal(await p.locator(".cx > section").count(), 14);
+          assert(await p.evaluate(() =>
+            ["Fraunces", "Satoshi"].every((name) =>
+              [...document.fonts].some((font) => font.family === name && font.status === "loaded"))));
+          if (review && [375, 768, 1440].includes(width))
+            await p.locator(".cx img").evaluateAll((imgs) => Promise.all(imgs.map((img) => {
+              img.loading = "eager";
+              return img.decode();
+            })));
+        }
         if (file === "components.html") {
           assert.equal(await p.locator(".alert").count(), 4);
           assert.equal(await p.locator(".swatches span").count(), 33);

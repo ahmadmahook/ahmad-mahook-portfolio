@@ -89,8 +89,10 @@ export function alert({ variant = "information", title, description, action, dis
 const disclosure = () => alert({ variant: "warning", description: c.nda });
 export function study(p) {
   const id = projectId(p);
-  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${p.name}</h1><p>${p.intro}</p><dl><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Focus</dt><dd>${p.title}</dd></div></dl>
-    ${p.nda ? disclosure() : ""}${art(p)}<p>${p.description}</p>${tags(p.tags)}
+  const title = p.headline ? `<span>${p.name}:</span>${esc(p.headline.slice(p.name.length + 1))}` : p.name;
+  const overview = p.headline ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
+  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.headline ? p.description : p.intro}</p><dl><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Focus</dt><dd>${p.title}</dd></div></dl>
+    ${p.nda ? disclosure() : ""}${overview}
     ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}
     ${sections(extraSections[id] || [])}</article>`;
 }
