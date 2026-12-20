@@ -3,6 +3,7 @@ import { renderClariX } from "./clarix/components.mjs";
 export const projects = [
   {
     visual: "assembly",
+    nda: true,
     selected: true,
     name: "Mobile Assembly Line",
     title: "From Physical to Digital",
@@ -22,7 +23,8 @@ export const projects = [
   },
   {
     visual: "clarix",
-    headline: clarix.headline,
+    customStudy: true,
+    metadata: clarix.metadata,
     stylesheet: "clarix.css",
     cover: { src: "clarix.svg", width: 249, height: 228, logo: true },
     selected: true,
@@ -43,6 +45,7 @@ export const projects = [
   },
   {
     visual: "relooq",
+    nda: true,
     selected: true,
     name: "ReLOOQ",
     title: "Call Center Platform",
@@ -56,6 +59,7 @@ export const projects = [
       "Workflow Design",
       "Information Architecture",
       "End-to-End Design",
+      "Design System",
     ],
     sections: [],
   },
@@ -189,7 +193,7 @@ export const copy = {
   copyright: "© 2027",
   contact: "Let's talk",
   related: "Explore more work.",
-  nda: "Some details and data may have been modified or omitted to respect confidentiality and non-disclosure agreements.",
+  nda: "Some details and data in this case study have been modified or omitted to respect confidentiality and non-disclosure agreements.",
   progress: "Case study in development.",
   pdf: "Ahmad-Mahook-CV.pdf",
 };

@@ -77,7 +77,7 @@ export function renderClariX(c) {
       `<div class="cx-stats">${list(discovery.stats, ([text, ...tags], i) => `<figure>${image("stat" + i)}<figcaption>${text}</figcaption>${list(tags, (t) => `<span>${t}</span>`)}</figure>`)}</div>
       <blockquote class="cx-question">${discovery.question}</blockquote>`,
       "",
-      `<div class="cx-source">${discovery.source}${image("sources", "Medium, Twitter, LinkedIn, Reddit, OECD, WHO, ILO and other research sources")}</div>`,
+      `<div class="cx-source">${discovery.source}<div role="img" aria-label="Medium, Twitter, LinkedIn, Reddit, OECD, WHO, ILO and other research sources">${Array.from({ length: 8 }, (_, i) => image("avatar" + i)).join("")}</div></div>`,
     )}
     ${section(
       competition,
@@ -93,9 +93,10 @@ export function renderClariX(c) {
     ${section(ideas, matrix(ideas))}
     ${section(
       { ...design, body: null },
-      `<div class="cx-brand"><figure>${image("construction", "ClariX logo construction grid")}<figcaption>${design.letter} + ${image("spark", "Sparkle")}</figcaption></figure>
+      `<div class="cx-brand"><figure><img loading="lazy" src="clarix.svg" alt="ClariX logo" width="249" height="228"><figcaption>${design.letter} + ${image("spark", "Sparkle")}</figcaption></figure>
       <div><h4>${design.brand.slice(0, -1)}<em>X</em></h4>${para(design.body).replace("ClariX", "<em>ClariX</em>").replace("“Clari”", "<em>“Clari”</em>").replace("“X”", "<em>“X”</em>")}</div></div>
       <h3>${design.variants}</h3><div class="cx-variants">${list(design.labels, (label, i) => `<figure>${image("variant" + i)}<figcaption>${label}</figcaption></figure>`)}</div>`,
+      "cx-identity",
     )}
     <section class="cx-block cx-ui"><h2>${c.ui}</h2></section>
     ${section(c.impact)}

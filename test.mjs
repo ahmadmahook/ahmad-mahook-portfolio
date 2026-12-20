@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import lighthouse from "lighthouse";
 import { server } from "./server.mjs";
 assert(study({ ...projects[0], nda: true }).includes(copy.nda));
-assert(!study(projects[0]).includes(copy.nda));
+assert(!study({ ...projects[0], nda: false }).includes(copy.nda));
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--remote-debugging-port=9228"],
@@ -217,6 +217,7 @@ try {
             assert.equal(await p.locator("#work > article.project").count(), items.length);
             for (const item of items) {
               const card = p.locator(".project").filter({ hasText: item.name });
+              assert.equal(await card.locator(".project-title .nda").count(), item.nda ? 1 : 0);
               assert.equal(await card.locator(".inside p").textContent(), item.description);
               assert.deepEqual(await card.locator(".tags span").allTextContents(), item.tags);
               assert.equal(await card.locator(".secondary").getAttribute("href"),
@@ -226,6 +227,7 @@ try {
               assert.equal(cols, width <= 820 ? 1 : 2);
             }
           } else {
+            assert.equal(await p.locator(".study dl + .alert.warning + .art").count(), current.nda ? 1 : 0);
             const cols = await p.locator(".related .project-grid").evaluate((el) =>
               getComputedStyle(el).gridTemplateColumns.split(" ").length);
             assert.equal(cols, width < 600 ? 1 : 2);
@@ -234,6 +236,8 @@ try {
           }
         }
         if (file === "clarix.html") {
+          assert.equal(await p.locator(".study h1").textContent(), "ClariX \u2014 Protecting Deep Work");
+          assert.equal(await p.locator(".study dl div").count(), 5);
           assert.equal(await p.locator(".cx-ui").innerText(), "UI");
           assert.equal(await p.locator(".cx-evidence article").count(), 6);
           assert.equal(await p.locator(".cx-scenes figure").count(), 5);

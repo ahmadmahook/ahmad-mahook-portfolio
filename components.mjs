@@ -58,7 +58,7 @@ export function work(home = false) {
 ${list(
   projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year),
   (p) =>
-    `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}</${home ? "h3" : "h2"}></div>${button("Explore", projectId(p) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
+    `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}${p.nda ? ` <span class="nda">${icon("lock")}NDA</span>` : ""}</${home ? "h3" : "h2"}></div>${button("Explore", projectId(p) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
 )}</section>`;
 }
 function relatedCard(p) {
@@ -89,9 +89,10 @@ export function alert({ variant = "information", title, description, action, dis
 const disclosure = () => alert({ variant: "warning", description: c.nda });
 export function study(p) {
   const id = projectId(p);
-  const title = p.headline ? `<span>${p.name}:</span>${esc(p.headline.slice(p.name.length + 1))}` : p.name;
-  const overview = p.headline ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
-  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.headline ? p.description : p.intro}</p><dl><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Focus</dt><dd>${p.title}</dd></div></dl>
+  const title = p.customStudy ? `<span>${p.name}</span> &mdash; ${p.title}` : p.name;
+  const metadata = { Year: p.year, ...(p.metadata || { Focus: p.title }) };
+  const overview = p.customStudy ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
+  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.intro}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
     ${p.nda ? disclosure() : ""}${overview}
     ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}
     ${sections(extraSections[id] || [])}</article>`;

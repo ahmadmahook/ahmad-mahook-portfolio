@@ -1,13 +1,17 @@
 export const clarix = {
-  headline:
-    "ClariX: Reducing workplace mental pressure for tech professionals by centralizing tools and protecting deep work",
+  metadata: {
+    Focus: "Product Design, Service Design",
+    Team: "3 Designers, 1 Product Manager",
+    Timeframe: "6 weeks",
+    "Project type": "Mentored Project",
+  },
   intro: {
     label: "Introduction",
     caption: "Setting the stage",
     title: "Summary",
     body: "A product design project into to understand tech professionals burnout not from working too much, but from working in chaos. Through research with product managers, developers, designers, and team leads, we uncovered that constant tool-switching, unclear priorities, and relentless notifications fragment their days before meaningful work begins. We designed a solution that unifies scattered tools, protects focus time, and surfaces what actually matters, giving professionals control over their attention.",
     scope: "Project Scope",
-    team: "I worked with 4 UX designers and 1 product manager over 6 weeks, designing for tech professionals across roles: smart, driven people who start their day with intention but end it feeling like they ran a marathon without crossing the finish line.",
+    team: "I worked with two other designers and one product manager over six weeks, designing for tech professionals across roles: smart, driven people who start their day with intention but end it feeling like they ran a marathon without crossing the finish line.",
   },
   discovery: {
     label: "Problem Discovery",

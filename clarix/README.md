@@ -6,7 +6,7 @@ components.mjs produces static HTML. style.css is scoped to the study article so
 
 ## Assets
 
-The graphics come from the supplied ClariX Case.pdf. The construction grid, sparkle, journey curve and six expressions use the original vector paths. The illustrated scenes, mixed-media diagrams, avatars, source marks and app icons are individual WebP exports. media.json records each image's format and intrinsic pixel or viewBox dimensions.
+The graphics come from the supplied ClariX Case.pdf. The logo uses public/clarix.svg. The journey expressions and survey charts use the supplied SVGs. The eight source icons use lossless WebP. The three supplied group illustrations combine their transparent SVG containers and colored highlights in high-resolution WebP. The illustrated scenes, mixed-media diagrams, avatars, source marks and app icons are individual WebP exports. media.json records each image's format and intrinsic pixel or viewBox dimensions.
 
 Fraunces comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/fraunces) under the included SIL Open Font License. The local Latin WOFF2 keeps the 400–650 weight range with display optical sizing. Satoshi Regular and Bold are the original [Fontshare](https://www.fontshare.com/fonts/satoshi) WOFF2 files. Satoshi trademarks and copyrights belong to Indian Type Foundry. See the [Fontshare terms](https://www.fontshare.com/terms).
 
