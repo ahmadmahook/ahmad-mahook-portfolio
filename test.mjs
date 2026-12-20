@@ -153,10 +153,14 @@ async function verifyRefinements(p) {
 }
 
 const review = process.env.REVIEW;
-const js =
-  fs.statSync("dist/app.js").size + fs.statSync("dist/gallery.js").size +
-  fs.readFileSync("dist/index.html", "utf8").match(/<script>(.*?)<\/script>/)[1]
-    .length;
+const js = Math.max(...fs.readdirSync("dist")
+  .filter(file => file.endsWith(".html"))
+  .map(file => [...fs.readFileSync("dist/" + file, "utf8")
+    .matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
+    .reduce((bytes, [, attrs, inline]) => {
+      const src = attrs.match(/src="([^"]+)"/)?.[1];
+      return bytes + (src ? fs.statSync("dist/" + src).size : Buffer.byteLength(inline));
+    }, 0)));
 let worst = 0,
   shift = 0;
 const errors = [];
@@ -246,6 +250,12 @@ try {
           assert.deepEqual(identity, [
             assembly ? "#7A5AF8" : "#EF6820", "Inter", assembly ? "Inter" : "Plex", true,
           ]);
+        }
+        if (file === "relooq.html") {
+          assert.equal(await p.locator(".apps .rq-preview img:visible").count(), 3);
+          assert.equal(await p.locator(".ideas > div").count(), 7);
+          assert.equal(await p.locator(".comparison").count(), 3);
+          assert.equal(await p.locator(".compare-frame img:visible").count(), 6);
         }
         if (file === "clarix.html") {
           assert.equal(await p.locator(".study h1").textContent(), "ClariX \u2014 Protecting Deep Work");
@@ -377,6 +387,7 @@ try {
           144,
         );
         assert.equal(await p.locator(".demo article:visible").count(), 1);
+        assert.equal(await p.locator(".demo article:visible img").getAttribute("src"), "chair-great.webp");
         await p.evaluate(() => scrollTo(0, 1600));
         await p.waitForSelector(".floating");
         assert.deepEqual(
@@ -448,6 +459,14 @@ try {
   await plain.goto(url + "clarix.html");
   assert.equal(await plain.locator(".gallery .frame").count(), 7);
   assert.equal(await plain.locator(".thumbnails a").count(), 20);
+  await plain.goto(url + "relooq.html");
+  assert.equal(await plain.locator(".chapter h2:visible").count(), 18);
+  assert.equal(await plain.locator(".modules .featured").count(), 2);
+  assert.equal(await plain.locator(".impact strong").count(), 4);
+  assert.equal(await plain.locator(".inventory table:visible").count(), 5);
+  assert.equal(await plain.locator(".compare-bar a:visible").count(), 6);
+  assert.equal(await plain.locator(".rq-demo input:visible").count(), 9);
+  assert.equal(await plain.locator(".study h1").textContent(), "ReLOOQ — Bringing Order to Complexity");
   await plain.close();
   const deep = await browser.newPage({ viewport: { width: 320, height: 800 } });
   await deep.goto(url + "about.html#music");
@@ -477,6 +496,21 @@ try {
   }
   await touch.locator('.project a[href="clarix.html"]').tap();
   await touch.waitForURL("**/clarix.html");
+  async function checkPreview(selector, close) {
+    const opener = touch.locator(selector).first();
+    await opener.evaluate(el => el.scrollIntoView({block:"center", behavior:"instant"}));
+    const y = await touch.evaluate(() => scrollY);
+    await opener.press("Enter");
+    const dialog = touch.locator("dialog[open]");
+    await dialog.waitFor();
+    assert(await dialog.locator("[data-close]").evaluate(el => el === document.activeElement));
+    await dialog.locator("img").evaluate(img => img.decode());
+    await close(dialog);
+    await dialog.waitFor({state:"detached"});
+    assert(await opener.evaluate(el => el === document.activeElement));
+    assert(Math.abs(y - await touch.evaluate(() => scrollY)) <= 1);
+  }
+  await checkPreview(".cx-matrix", () => touch.touchscreen.tap(4, 4));
   const galleries = await touch.locator(".gallery").all();
   assert.equal(galleries.length, 7);
   for (const [i, gallery] of galleries.entries()) {
@@ -501,6 +535,15 @@ try {
   }
   await touch.locator('.related a[href="assembly.html"]').tap();
   await touch.waitForURL("**/assembly.html");
+  await touch.locator('.related a[href="relooq.html"]').tap();
+  await touch.waitForURL("**/relooq.html");
+  await checkPreview(".rq-preview a:visible", dialog => dialog.locator("[data-close]").tap());
+  await checkPreview(".compare-bar a:visible", () => touch.keyboard.press("Escape"));
+  const comparison = touch.locator(".comparison").first();
+  await comparison.locator("input").last().press("End");
+  assert.equal(await comparison.locator("input").first().inputValue(), "100");
+  await comparison.locator(".center").tap();
+  assert.equal(await comparison.locator("input").last().inputValue(), "50");
   await touch.close();
   if (!process.env.QUICK) {
     const { lhr } = await lighthouse(url, {

@@ -1,3 +1,5 @@
+import { metadata, media } from "./relooq/content.mjs";
+import { sections as relooqSections } from "./relooq/components.mjs";
 import { clarix } from "./clarix/content.mjs";
 import { renderClariX } from "./clarix/components.mjs";
 export const projects = [
@@ -47,15 +49,18 @@ export const projects = [
   },
   {
     visual: "relooq",
+    customStudy: true,
+    metadata,
+    galleries: [media.kit, media.logic, media.organization].some(group => group.some(flow => flow.frames?.length)),
     nda: true,
-    stylesheet: "project-identities.css",
+    stylesheet: "relooq.css",
     selected: true,
     name: "ReLOOQ",
-    title: "Call Center Platform",
+    title: "Bringing Order to Complexity",
     year: "2024",
-    intro: "Bringing Order to Complexity",
+    intro: "Enterprise UX & Design Systems",
     description:
-      "Redesigned an end-to-end call center platform used by a 300-person team, restructuring both the admin dashboard and operator interface to create a clearer, more consistent workflow.",
+      "Established a cohesive design foundation across three enterprise applications and redesigned critical workflows within a complex call center platform.",
     tags: [
       "Enterprise Product Design",
       "B2B",
@@ -64,7 +69,7 @@ export const projects = [
       "End-to-End Design",
       "Design System",
     ],
-    sections: [],
+    sections: relooqSections,
   },
 ];
 export const cv = {

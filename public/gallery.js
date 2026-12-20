@@ -89,30 +89,22 @@ for (const gallery of document.querySelectorAll(".gallery")) {
       update(index + Math.sign(dx));
     }
   };
-  let opener;
   expand.onclick = frame.onclick = (e) => {
     e.preventDefault();
-    if (dialog.open) {
-      frame.classList.toggle("zoom");
-      return;
-    }
-    opener = e.currentTarget;
+    if (dialog.open) return frame.classList.toggle("zoom");
+    const opener = e.currentTarget;
     gallery.style.minHeight = gallery.getBoundingClientRect().height + "px";
     dialog.append(viewer, document.querySelector("#tip"));
     expand.hidden = true;
     close.hidden = false;
-    dialog.showModal();
-    close.focus();
-  };
-  close.onclick = () => dialog.close();
-  dialog.onclose = () => {
-    document.body.append(document.querySelector("#tip"));
-    frame.classList.remove("zoom");
-    find("p").after(viewer);
-    gallery.style.minHeight = "";
-    close.hidden = true;
-    expand.hidden = false;
-    update(index);
-    opener.focus({ preventScroll: true });
+    showPreview(dialog, opener, () => {
+      document.body.append(document.querySelector("#tip"));
+      frame.classList.remove("zoom");
+      find("p").after(viewer);
+      gallery.style.minHeight = "";
+      close.hidden = true;
+      expand.hidden = false;
+      update(index);
+    });
   };
 }

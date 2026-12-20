@@ -1,0 +1,432 @@
+.study.relooq {
+  --line: 1px solid var(--rule);
+  --tint: color-mix(in srgb, var(--study-accent) 8%, var(--paper));
+  h1 {
+    max-width: 22ch;
+  }
+  --study-text: var(--text);
+  --study-border: var(--rule);
+  .heading small,
+  .heading svg,
+  .impact strong {
+    color: var(--study-action);
+  }
+  dd,
+  tbody th,
+  tbody td:nth-child(2),
+  .chapter:has(figure) td,
+  .modules > div {
+    font: 500 14px/1.5 var(--mono);
+  }
+  dd {
+    margin-inline: 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .art {
+    grid-template-rows: 100%;
+    max-width: none;
+    aspect-ratio: 3/1;
+    border-radius: 0;
+    border: 0;
+    background: transparent;
+  }
+  .art svg {
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+  }
+  .chapter {
+    margin: clamp(64px, 8vw, 112px) auto 0;
+    max-width: 960px;
+  }
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+  .heading h2 {
+    max-width: none;
+    font: 500 clamp(21px, 2.6vw, 31px)/1.2 var(--mono);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    padding-left: 16px;
+    border-left: var(--line);
+  }
+  .heading small {
+    margin: 0 0 0 auto;
+    flex: none;
+  }
+  .chapter svg {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    fill: currentColor;
+  }
+  .chapter p {
+    max-width: 74ch;
+  }
+  .chapter svg.venn {
+    display: block;
+    margin: 32px auto;
+    width: min(100%, 440px);
+    height: auto;
+    font: 500 17px var(--mono);
+  }
+  .ideas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: var(--line);
+    gap: 0 32px;
+  }
+  .ideas > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    padding: 20px 0;
+    border-bottom: var(--line);
+  }
+  .ideas h3 {
+    font-size: 18px;
+  }
+  .ideas p {
+    font-size: 15px;
+    grid-column: 2;
+    margin: 0;
+  }
+  .ideas svg {
+    width: 22px;
+    height: 22px;
+    color: var(--study-action);
+  }
+  .chapter svg.compare-line {
+    height: 100%;
+    width: 100%;
+    fill: none;
+  }
+  .rq-preview img,
+  .rq-detail img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--line);
+    margin: 0;
+  }
+  .rq-preview a {
+    display: block;
+    font: 500 13px var(--mono);
+  }
+  .rq-preview span,
+  .rq-detail small {
+    display: block;
+    margin-top: 8px;
+  }
+  .rq-preview a:hover span {
+    text-decoration: underline;
+  }
+  .apps > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .apps .rq-preview {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+  .rq-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 640px;
+    margin: 32px auto 56px;
+  }
+  .rq-detail small {
+    font: 500 12px/1.5 var(--mono);
+  }
+  .plate-night,
+  .rq-preview .plate-night {
+    display: none;
+  }
+  [data-theme="dark"] & {
+    .plate-day {
+      display: none;
+    }
+    .plate-night {
+      display: block;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) & {
+      .plate-day {
+        display: none;
+      }
+      .plate-night {
+        display: block;
+      }
+    }
+  }
+  @media (max-width: 700px) {
+    .ideas {
+      grid-template-columns: 1fr;
+    }
+  }
+  blockquote,
+  .emphasis {
+    font:
+      500 clamp(22px, 3vw, 34px)/1.32 Inter,
+      sans-serif;
+    letter-spacing: -0.035em;
+    margin: 32px 0;
+    max-width: 46ch;
+  }
+  blockquote {
+    border-left: 2px solid var(--ink);
+    padding: 8px 0 8px 24px;
+  }
+  aside {
+    border-top: var(--line);
+    margin-top: 24px;
+    padding-top: 16px;
+    color: var(--text);
+    font: 14px/1.6 var(--mono);
+  }
+  .architecture,
+  .findings,
+  table,
+  figure,
+  .impact {
+    margin: 32px 0;
+  }
+  .architecture > h3,
+  .apps b,
+  figcaption,
+  .foundation,
+  thead th {
+    font: 500 14px/1.5 var(--mono);
+  }
+  .apps,
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .apps b {
+    border-bottom: var(--line);
+    padding-bottom: 8px;
+    text-align: center;
+  }
+  .apps b + b {
+    grid-column: span 2;
+  }
+  .apps > div,
+  .modules > div,
+  .foundation {
+    border: var(--line);
+    padding: 20px;
+    background: var(--study-surface);
+  }
+  .apps img {
+    width: 100%;
+    height: auto;
+    margin-top: 16px;
+  }
+  .chapter :is(.apps, .findings, .impact) h3 {
+    font-size: 20px;
+  }
+  .apps h3 {
+    margin-top: 16px;
+  }
+  .apps p {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .modules {
+    margin: 8px 0 20px;
+  }
+  .modules > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    padding: 16px;
+  }
+  .modules svg {
+    fill: currentColor;
+    width: 24px;
+    height: 24px;
+  }
+  .modules .featured {
+    background: var(--tint);
+    border-color: var(--study-accent);
+  }
+  .featured svg {
+    fill: var(--study-action);
+  }
+  .foundation {
+    text-align: center;
+    position: relative;
+    margin-top: 32px;
+  }
+  .foundation:before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    height: 33px;
+    width: 68%;
+    left: 16%;
+    border-inline: var(--line);
+    background: linear-gradient(var(--rule), var(--rule)) center/1px 100%
+      no-repeat;
+  }
+  .findings > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: var(--line);
+  }
+  .findings p {
+    margin: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.5;
+  }
+  th,
+  td {
+    font-weight: 400;
+    text-align: left;
+    padding: 16px;
+    border: var(--line);
+  }
+  th {
+    font-weight: 500;
+  }
+  thead,
+  figure {
+    background: var(--study-surface);
+  }
+  figure {
+    padding: 24px;
+    border: var(--line);
+    font: 14px var(--mono);
+  }
+  figure div {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 9ch 1fr 4ch;
+    align-items: center;
+    gap: 12px;
+  }
+  figure span {
+    background: var(--rule);
+  }
+  figure i {
+    display: block;
+    background: var(--study-accent);
+    height: 16px;
+  }
+  figure div:first-of-type i {
+    background: var(--text);
+  }
+  .impact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: var(--line);
+    border-left: var(--line);
+  }
+  .impact > div {
+    padding: 24px;
+    border-bottom: var(--line);
+    border-right: var(--line);
+  }
+  .impact strong {
+    display: block;
+    margin: 16px 0;
+    font: 500 clamp(26px, 3.8vw, 46px)/1.2 var(--mono);
+    letter-spacing: -0.05em;
+  }
+  @media (max-width: 900px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+    .modules > div {
+      flex-direction: column;
+      align-items: start;
+    }
+    .apps > div {
+      padding: 12px;
+    }
+    .heading {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 12px;
+    }
+    .heading small {
+      grid-column: 2;
+      margin: 0;
+      padding-left: 13px;
+    }
+    .heading h2 {
+      padding-left: 12px;
+    }
+  }
+  @media (max-width: 700px) {
+    .art {
+      aspect-ratio: 4/3;
+    }
+    .apps,
+    .modules,
+    .impact,
+    .findings > div {
+      grid-template-columns: 1fr;
+    }
+    .apps b + b {
+      grid-column: auto;
+      grid-row: 3;
+      margin-top: 16px;
+    }
+    .modules > div {
+      flex-direction: row;
+      align-items: center;
+    }
+    .findings > div {
+      gap: 8px;
+    }
+    th,
+    td {
+      padding: 8px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    thead th {
+      font-size: 13px;
+    }
+    table {
+      table-layout: fixed;
+    }
+    figure {
+      padding: 12px;
+    }
+    .foundation:before {
+      border: none;
+    }
+  }
+  @media (max-width: 480px) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    th,
+    td {
+      padding: 8px 4px;
+      font-size: 13px;
+    }
+  }
+}

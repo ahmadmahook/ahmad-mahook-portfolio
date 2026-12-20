@@ -47,13 +47,10 @@
   --mono: var(--study-label);
   accent-color: var(--study-accent);
 
-  dl {
-    border-color: var(--study-border);
-  }
   dt {
     color: var(--study-text);
   }
-  #back, section a {
+  section a {
     color: var(--study-action);
   }
   :focus-visible {

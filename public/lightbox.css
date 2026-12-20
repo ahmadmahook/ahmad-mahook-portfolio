@@ -1,0 +1,56 @@
+html:has(.lightbox[open]) { overflow:hidden }
+dialog.lightbox {
+  background:transparent;
+  color:white;
+  width:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  padding:68px clamp(12px,3vw,48px) 20px;
+  margin:0;
+  border:none;
+  overflow:hidden;
+}
+.lightbox::backdrop {background:rgb(10 10 10 / .93)}
+.lightbox > div:not(.viewer) {
+  height:100%;
+  display:grid;
+  place-items:center;
+  grid-template:100% / 100%;
+}
+.lightbox > div > img {
+  cursor:zoom-in;
+  max-width:100%;
+  max-height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:contain;
+}
+.lightbox.zoom > div {display:block;overflow:auto}
+.lightbox.zoom img {display:block;cursor:zoom-out;max-width:none;max-height:none;margin:auto}
+.lightbox [data-close] {
+  position:absolute;
+  right:16px;
+  top:12px;
+  height:44px;
+  width:44px;
+  border-radius:50%;
+  font:28px/1 Inter,sans-serif;
+  color:#171717;
+  background:white;
+  display:grid;
+  place-items:center;
+  padding:0;
+  z-index:1;
+}
+.lightbox [data-close]:hover {background:#e5e5e5}
+.lightbox [data-close]:focus-visible {outline:2px solid white;outline-offset:3px}
+.lightbox .frame-bar {color:white}
+.lightbox .frame-bar span:not(:empty) {color:#ddd}
+.lightbox .frame-bar button:not([data-close]) {background:#262626;color:white}
+@media (prefers-reduced-motion:no-preference) {
+  .lightbox[open],.lightbox[open]::backdrop {animation:preview-in .22s var(--ease-out)}
+  .lightbox.leaving,.lightbox.leaving::backdrop {animation:preview-out .16s ease-in forwards}
+}
+@keyframes preview-in {from {opacity:0}}
+@keyframes preview-out {to {opacity:0}}

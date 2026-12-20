@@ -22,6 +22,11 @@ fs.cpSync("public", "dist", { recursive: true });
 fs.copyFileSync("clarix/style.css", "dist/clarix.css");
 for (const name of fs.readdirSync("clarix/assets"))
   fs.copyFileSync("clarix/assets/" + name, "dist/clarix-" + name);
+for (const name of fs.readdirSync("relooq/assets"))
+  fs.copyFileSync("relooq/assets/" + name, "dist/rq-" + name);
+write("relooq.css", ["public/project-identities.css", "relooq/style.css", "relooq/showcase.css"]
+  .map(file => fs.readFileSync(file, "utf8")).join("\n"));
+fs.copyFileSync("relooq/showcase.js", "dist/relooq.js");
 const assets = {
   "inter.woff2":
     "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -35,10 +40,11 @@ for (const pkg of [
   "@fontsource-variable/inter",
   "@fontsource/ibm-plex-mono",
   "@tabler/icons",
+  "@carbon/icons",
 ])
   fs.copyFileSync(
     "node_modules/" + pkg + "/LICENSE",
-    "dist/" + pkg.split("/")[1] + "-license.txt",
+    "dist/" + (pkg === "@carbon/icons" ? "carbon-icons" : pkg.split("/")[1]) + "-license.txt",
   );
 write(
   "mark.svg",
@@ -61,7 +67,7 @@ const pages = {
     "<h1>Page not found.</h1>" + button("Home", "./"),
   ],
 };
-for (const p of projects) pages[p.id || p.visual] = [p.name, p.intro, study(p)];
+for (const p of projects) pages[p.id || p.visual] = [p.visual === "relooq" ? p.name + " — " + p.title : p.name, p.intro, study(p)];
 const urls = [];
 for (const [id, [label, desc, body]] of Object.entries(pages)) {
   const project = projects.find((p) => (p.id || p.visual) === id);
@@ -75,7 +81,7 @@ for (const [id, [label, desc, body]] of Object.entries(pages)) {
 <title>${title}</title><meta name="description" content="${desc}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 ${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image })}
 <link rel="icon" href="mark.svg"><script>document.documentElement.classList.add("js");try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${project?.galleries ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}<script defer src="app.js"></script></head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${project?.galleries || id === "relooq" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "index" ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
   );
 }
 write(

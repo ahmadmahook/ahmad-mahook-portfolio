@@ -1,0 +1,385 @@
+.study.relooq .chapter {
+  .rq-kit,
+  .rq-demo {
+    margin-top: 48px;
+  }
+  .rq-kit h3,
+  .rq-demo h3 {
+    font: 500 clamp(20px, 2.4vw, 26px)/1.25 var(--mono);
+    letter-spacing: -0.04em;
+  }
+  .inventory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+    margin-top: 24px;
+  }
+  .inventory table {
+    margin: 0;
+    table-layout: auto;
+  }
+  .inventory :is(td, th, caption),
+  .specimen span,
+  .specimen small {
+    font: 400 13px/1.45 var(--mono);
+    text-align: left;
+  }
+  .inventory :is(td, th) {
+    border: none;
+    border-bottom: var(--line);
+    padding: 6px 4px;
+    overflow-wrap: anywhere;
+  }
+  .inventory thead th {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .inventory caption {
+    padding-bottom: 10px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  caption span {
+    display: inline-block;
+    margin-left: 12px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sample:before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: var(--chip);
+    box-shadow: inset 0 0 0 1px #8886;
+  }
+  .specimen {
+    border-block: var(--line);
+    padding: 16px 0;
+  }
+  .specimen strong {
+    display: block;
+    font:
+      500 40px/1.4 Inter,
+      sans-serif;
+  }
+  .specimen + .specimen strong {
+    font-family: var(--mono);
+  }
+  .specimen small {
+    color: var(--text);
+    font-size: 12px;
+  }
+  .inventory table:last-child {
+    grid-column: 1/-1;
+  }
+  .rq-demo {
+    color-scheme: light;
+    &:has([value="Dark"]:checked) {
+      color-scheme: dark;
+    }
+    --edge-color: var(--rq-border-subtle);
+    --control: var(--rq-text-secondary);
+    --active: var(--rq-interactive);
+    --surface-demo: var(--rq-layer-01);
+    background: var(--rq-background);
+    color: var(--rq-text-primary);
+    border: 1px solid var(--edge-color);
+    font:
+      400 14px/20px Inter,
+      sans-serif;
+    accent-color: var(--active);
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .demo-head,
+    .demo-actions,
+    .modes,
+    .modes span,
+    label,
+    button,
+    .range-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-head,
+    .demo-actions {
+      padding: 16px 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .demo-head {
+      justify-content: space-between;
+    }
+    .modes {
+      gap: 0;
+      border: 1px solid var(--control);
+    }
+    .modes label {
+      position: relative;
+      cursor: pointer;
+    }
+    .modes input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+    .modes span {
+      padding: 10px 12px;
+      font: 500 13px/20px var(--mono);
+    }
+    .modes :checked + span {
+      background: var(--rq-text-primary);
+      color: var(--rq-background);
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      padding-block: 1px;
+      background: var(--edge-color);
+    }
+    .examples > div,
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      border: 0;
+      padding: 16px 24px;
+      background: var(--surface-demo);
+    }
+    legend,
+    .examples > div > span:first-child,
+    .examples > div > label:first-child,
+    .range-title {
+      display: flex;
+      padding: 0;
+      margin-bottom: 8px;
+      color: var(--control);
+      font: 500 13px/20px var(--mono);
+    }
+    legend {
+      float: left;
+      width: 100%;
+    }
+    fieldset label {
+      display: inline-flex;
+      margin-right: 20px;
+      min-height: 36px;
+    }
+    label:has(input),
+    input,
+    select {
+      cursor: pointer;
+    }
+    input {
+      margin: 0;
+    }
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 18px;
+      height: 18px;
+    }
+    select,
+    input[type="text"] {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--control);
+      padding: 10px 12px;
+      font: inherit;
+      background: var(--rq-background);
+      color: inherit;
+      border-radius: 0;
+    }
+    input[type="text"] {
+      cursor: text;
+    }
+    input::placeholder {
+      color: var(--control);
+    }
+    #name-error {
+      display: block;
+      font-size: 12px;
+      visibility: hidden;
+      color: light-dark(#b42318, #ffb4ad);
+    }
+    #survey-name:user-invalid {
+      border-color: light-dark(#b42318, #ffb4ad);
+    }
+    #survey-name:user-invalid + #name-error {
+      visibility: visible;
+    }
+    input[role="switch"] {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      border-radius: 16px;
+      background: var(--control);
+      padding: 4px;
+      margin-block: 6px;
+    }
+    input[role="switch"]:before {
+      display: block;
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-demo);
+      transition: transform var(--hover-time) var(--ease-out);
+    }
+    input[role="switch"]:checked {
+      background: var(--active);
+    }
+    input[role="switch"]:checked:before {
+      transform: translateX(20px);
+    }
+    .range-title {
+      margin-bottom: 4px;
+    }
+    output {
+      margin-left: auto;
+      color: var(--rq-text-primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 32px;
+    }
+    .hint {
+      position: relative;
+    }
+    .hint button {
+      padding: 3px;
+      background: transparent;
+      color: inherit;
+    }
+    [role="tooltip"] {
+      visibility: hidden;
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--rq-text-primary);
+      color: var(--rq-background);
+      padding: 8px 12px;
+      width: 180px;
+      font:
+        400 14px/20px Inter,
+        sans-serif;
+      box-shadow: 0 2px 6px #00000026;
+    }
+    .hint:not(.dismissed):is(:hover, :focus-within) [role="tooltip"] {
+      visibility: visible;
+    }
+    .demo-actions button {
+      justify-content: space-between;
+      gap: 20px;
+      border: 1px solid currentColor;
+      padding: 10px 16px;
+      background: transparent;
+      font-weight: 500;
+    }
+    .demo-actions button[type="submit"] {
+      background: var(--active);
+      border-color: var(--active);
+      color: var(--surface-demo);
+    }
+    .demo-actions button:disabled {
+      background: var(--edge-color);
+      border-color: transparent;
+      color: var(--control);
+      cursor: not-allowed;
+    }
+    [role="status"] {
+      font: 13px/20px var(--mono);
+      margin-left: auto;
+      min-height: 20px;
+    }
+    button,
+    input,
+    select,
+    .modes span {
+      transition:
+        background-color var(--hover-time) var(--ease-out),
+        filter var(--hover-time) var(--ease-out);
+    }
+    button:enabled:hover,
+    .modes input:hover + span,
+    input:hover,
+    select:hover {
+      filter: brightness(0.9);
+    }
+    button:enabled:active,
+    .modes input:active + span {
+      filter: brightness(0.75);
+      transition-duration: 100ms;
+    }
+    .hint button:hover {
+      color: var(--active);
+    }
+    .demo-actions button[type="reset"]:hover,
+    .modes input:not(:checked):hover + span {
+      background: var(--edge-color);
+    }
+    :focus-visible,
+    .modes input:focus-visible + span {
+      outline: 2px solid var(--active);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+  @media (max-width: 820px) {
+    .inventory {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .rq-demo :is(.demo-head, .demo-actions, .examples > div, fieldset) {
+      padding: 16px;
+    }
+    .rq-demo [role="status"] {
+      width: 100%;
+    }
+  }
+  @media (max-width: 620px) {
+    .rq-demo .examples {
+      grid-template-columns: 1fr;
+    }
+    .rq-demo .demo-actions button {
+      gap: 8px;
+      padding: 10px;
+    }
+  }
+  @media (max-width: 420px) {
+    .inventory :is(td, th) {
+      font-size: 12px;
+      padding: 6px 2px;
+    }
+    .sample {
+      gap: 3px;
+    }
+    .sample:before {
+      width: 10px;
+      height: 10px;
+    }
+    .rq-demo .demo-actions {
+      gap: 8px;
+    }
+    .rq-demo .demo-actions button {
+      font-size: 13px;
+      padding: 10px 6px;
+      gap: 4px;
+    }
+  }
+}
+html:not(.js) .study.relooq .rq-demo :is(output, button[type="submit"]) {
+  display: none;
+}

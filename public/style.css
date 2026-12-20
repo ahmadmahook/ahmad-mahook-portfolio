@@ -608,10 +608,24 @@ footer {
   align-items: center;
   gap: 6%;
 }
-.demo svg {
+.demo article > div:first-child {
   width: 100%;
-  display: block;
+  aspect-ratio: 4 / 3;
 }
+.demo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.js .demo [aria-live] { display: grid; }
+.js .demo article { grid-area: 1 / 1; }
+.js .demo article[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.js .demo img {
+  visibility: visible;
+  transition: opacity var(--hover-time) var(--ease-out);
+}
+.js .demo article[aria-hidden="true"] img { opacity: 0; }
 .demo strong {
   display: block;
   margin-top: 16px;
@@ -671,7 +685,7 @@ footer {
 .js .demo article > div + div {
   padding-top: 64px;
 }
-.js .demo article,
+.js .demo article[aria-hidden="false"] > div + div,
 .js .panel {
   animation: appear var(--change) var(--ease-out);
 }
@@ -884,6 +898,8 @@ footer {
   border-color: var(--alert-error-border);
   color: var(--alert-error-text);
 }
+.study #back { color: var(--ink); }
+main .study > dl:first-of-type { border-color: var(--rule); }
 .study h1 {
   margin-top: 72px;
 }
@@ -1276,7 +1292,7 @@ footer .signature {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .demo svg {
+  .demo article > div:first-child {
     max-width: 300px;
     margin: auto;
   }

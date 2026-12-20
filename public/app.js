@@ -76,18 +76,6 @@ if ($("#back") && document.referrer) {
   )
     $("#back").href = "./#work";
 }
-const picker = all(".picker button"),
-  scenes = all(".demo article");
-function select(i) {
-  $(".picker")?.style.setProperty("--choice", i);
-  picker.forEach((b, j) => {
-    b.ariaPressed = String(i === j);
-    scenes[j].hidden = i !== j;
-  });
-}
-picker.forEach((b, i) => (b.onclick = () => select(i)));
-select(0);
-$(".demo")?.classList.add("ready");
 for (const dismiss of all(".alert button")) {
   dismiss.hidden = false;
   dismiss.onclick = () => dismiss.closest(".alert").remove();
