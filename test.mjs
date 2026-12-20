@@ -154,7 +154,7 @@ async function verifyRefinements(p) {
 
 const review = process.env.REVIEW;
 const js =
-  fs.statSync("dist/app.js").size +
+  fs.statSync("dist/app.js").size + fs.statSync("dist/gallery.js").size +
   fs.readFileSync("dist/index.html", "utf8").match(/<script>(.*?)<\/script>/)[1]
     .length;
 let worst = 0,
@@ -238,7 +238,7 @@ try {
         if (file === "clarix.html") {
           assert.equal(await p.locator(".study h1").textContent(), "ClariX \u2014 Protecting Deep Work");
           assert.equal(await p.locator(".study dl div").count(), 5);
-          assert.equal(await p.locator(".cx-ui").innerText(), "UI");
+          assert.equal(await p.locator(".cx-ui > h2").innerText(), "UI");
           assert.equal(await p.locator(".cx-evidence article").count(), 6);
           assert.equal(await p.locator(".cx-scenes figure").count(), 5);
           assert.equal(await p.locator(".cx details article").count(), 18);
@@ -280,6 +280,7 @@ try {
             return img.decode();
           })));
           await p.screenshot({
+            timeout: 30000,
             animations: "disabled",
             path: file + width + colorScheme + ".test.png",
             fullPage: true,
@@ -431,6 +432,9 @@ try {
   assert(await plain.locator("nav").isVisible());
   await plain.goto(url + "about.html");
   assert.equal(await plain.locator(".panel:visible").count(), 9);
+  await plain.goto(url + "clarix.html");
+  assert.equal(await plain.locator(".gallery .frame").count(), 7);
+  assert.equal(await plain.locator(".thumbnails a").count(), 20);
   await plain.close();
   const deep = await browser.newPage({ viewport: { width: 320, height: 800 } });
   await deep.goto(url + "about.html#music");
@@ -459,6 +463,29 @@ try {
     );
   }
   await touch.locator('.project a[href="clarix.html"]').tap();
+  await touch.waitForURL("**/clarix.html");
+  const galleries = await touch.locator(".gallery").all();
+  assert.equal(galleries.length, 7);
+  for (const [i, gallery] of galleries.entries()) {
+    const total = [7, 3, 1, 4, 2, 2, 2][i];
+    const next = gallery.locator("[data-next]");
+    const prev = gallery.locator("[data-prev]");
+    if (total === 1) {
+      assert(!await next.isVisible());
+    } else {
+      assert(await prev.isDisabled());
+      await next.tap();
+      assert.equal(await gallery.locator(".frame-bar span").textContent(), "02 / 0" + total);
+      await gallery.locator(".thumbnails a").last().tap();
+      assert(await next.isDisabled());
+    }
+    await gallery.locator("[data-expand]").tap();
+    await gallery.locator("dialog[open]").waitFor();
+    await touch.keyboard.press("Home");
+    if (total > 1) assert(await prev.isDisabled());
+    await touch.keyboard.press("Escape");
+    await gallery.locator(":scope > .viewer").waitFor();
+  }
   await touch.locator('.related a[href="assembly.html"]').tap();
   await touch.waitForURL("**/assembly.html");
   await touch.close();

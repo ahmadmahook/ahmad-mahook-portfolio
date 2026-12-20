@@ -24,6 +24,7 @@ export const projects = [
   {
     visual: "clarix",
     customStudy: true,
+    galleries: true,
     metadata: clarix.metadata,
     stylesheet: "clarix.css",
     cover: { src: "clarix.svg", width: 249, height: 228, logo: true },
@@ -41,7 +42,7 @@ export const projects = [
       "Interaction Design",
       "Productivity & Wellbeing",
     ],
-    sections: [{ component: () => renderClariX(clarix) }],
+    sections: [{ component: (tool) => renderClariX(clarix, tool) }],
   },
   {
     visual: "relooq",

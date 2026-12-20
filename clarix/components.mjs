@@ -1,3 +1,5 @@
+import { galleries } from "../gallery.mjs";
+import { flows } from "./flows.mjs";
 import media from "./media.json" with { type: "json" };
 const list = (items, render) => items.map(render).join("");
 const esc = (s) =>
@@ -57,7 +59,7 @@ function matrix(ideas) {
     <details><summary>${ideas.axes.join(" × ")} · Read all concepts</summary>
     <div class="cx-pairs">${list(ideas.items, ([title, body, star]) => `<article class="cx-card"><h4>${esc(title)}${star ? ' <span aria-label="Starred">★</span>' : ""}</h4>${para(body)}</article>`)}</div></details>`;
 }
-export function renderClariX(c) {
+export function renderClariX(c, tool) {
   const {
     intro,
     discovery,
@@ -98,7 +100,7 @@ export function renderClariX(c) {
       <h3>${design.variants}</h3><div class="cx-variants">${list(design.labels, (label, i) => `<figure>${image("variant" + i)}<figcaption>${label}</figcaption></figure>`)}</div>`,
       "cx-identity",
     )}
-    <section class="cx-block cx-ui"><h2>${c.ui}</h2></section>
+    <section class="cx-block cx-ui"><h2>${c.ui}</h2>${galleries(flows, tool)}</section>
     ${section(c.impact)}
     ${section(c.takeaways, list(c.takeaways.more, para))}
   </div>`;

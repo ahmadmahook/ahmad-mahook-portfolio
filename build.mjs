@@ -75,7 +75,7 @@ for (const [id, [label, desc, body]] of Object.entries(pages)) {
 <title>${title}</title><meta name="description" content="${desc}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 ${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image })}
 <link rel="icon" href="mark.svg"><script>document.documentElement.classList.add("js");try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}<script defer src="app.js"></script></head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${project?.galleries ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}<script defer src="app.js"></script></head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
   );
 }
 write(

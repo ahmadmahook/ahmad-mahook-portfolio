@@ -99,7 +99,7 @@ export function study(p) {
 }
 export const sections = (rows) =>
   list(rows, ({ title, body, component }) =>
-    component ? component() : `<section><h2>${title}</h2><p>${body}</p></section>`,
+    component ? component(tool) : `<section><h2>${title}</h2><p>${body}</p></section>`,
   );
 
 function semanticReview() {

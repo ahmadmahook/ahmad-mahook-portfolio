@@ -170,7 +170,7 @@
   blockquote {
     margin: 0;
   }
-  .cx img {
+  .cx img:where(:not(.gallery img)) {
     display: block;
     max-width: 100%;
     height: auto;
@@ -554,13 +554,9 @@
     object-fit: contain;
     object-position: bottom;
   }
-  .cx-ui {
-    display: grid;
-    place-items: center;
-    min-height: clamp(320px, 47vw, 680px);
-  }
   .cx-ui h2:not(.cx-title) {
-    font: 400 clamp(80px, 9vw, 132px) var(--cx-serif);
+    font: 400 clamp(54px, 6vw, 88px) var(--cx-serif);
+    justify-content: center;
     margin: 0;
   }
   @media (max-width: 1100px) {
@@ -655,9 +651,6 @@
     }
     .cx-brand figcaption {
       font-size: 18px;
-    }
-    .cx-ui {
-      min-height: 260px;
     }
   }
 }

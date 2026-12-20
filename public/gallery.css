@@ -1,0 +1,148 @@
+.gallery {
+  margin-top: clamp(42px, 6vw, 88px);
+  --gallery-border: var(--cx-border, var(--edge));
+  --gallery-shadow: var(--cx-shadow, var(--tile));
+  --gallery-panel: var(--cx-panel, var(--raised));
+}
+.gallery .viewer {
+  margin-top: 28px;
+  background: var(--gallery-panel);
+  border: 1px solid var(--gallery-border);
+  border-radius: 16px;
+  box-shadow: var(--gallery-shadow);
+  padding: clamp(6px, 1.2vw, 16px);
+}
+.gallery .frame {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  background: var(--cx-soft, var(--surface));
+  border-radius: 10px;
+  cursor: zoom-in;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.gallery .frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  min-width: 0;
+}
+.gallery .failed::before {
+  content: "Screenshot unavailable";
+  color: var(--text);
+  font-size: 16px;
+}
+.gallery .frame.failed > img {
+  display: none;
+}
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 0;
+  color: var(--ink);
+  font-size: clamp(15px, 1.3vw, 19px);
+}
+.frame-bar > div {
+  flex: 1;
+  min-height: 3em;
+  align-content: center;
+}
+.frame-bar span:not(:empty) {
+  display: inline-block;
+  margin-right: 18px;
+  color: var(--text);
+  font: 500 14px/22px var(--mono);
+  white-space: nowrap;
+}
+.frame-bar .btn {
+  flex: none;
+}
+.thumbnails {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  margin: 12px -6px 0;
+  overflow-x: auto;
+}
+.thumbnails a {
+  display: grid;
+  place-items: center;
+  flex: 0 0 clamp(80px, 11%, 128px);
+  border: 2px solid var(--gallery-border);
+  border-radius: 10px;
+  aspect-ratio: 20/13;
+  padding: 3px;
+  font: 14px var(--mono);
+}
+.thumbnails a[aria-current="true"] {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 2px var(--blue-500);
+}
+.thumbnails img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.gallery dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+}
+html:has(.gallery dialog[open]) {
+  overflow: hidden;
+}
+.gallery dialog .viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.gallery dialog .frame {
+  flex: 1;
+  min-height: 0;
+  grid-template: 100% / 100%;
+}
+.gallery dialog .frame.zoom {
+  display: block;
+  overflow: auto;
+  cursor: zoom-out;
+  touch-action: auto;
+}
+.gallery dialog .frame.zoom img {
+  width: auto;
+  max-width: none;
+  height: auto;
+}
+@media (max-width: 620px) {
+  .frame-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .frame-bar > div {
+    flex-basis: 100%;
+    min-height: 5em;
+    text-align: center;
+  }
+  .frame-bar span:not(:empty) {
+    display: block;
+    margin: 0 0 4px;
+  }
+  .gallery .viewer {
+    border-radius: 12px;
+  }
+  .gallery dialog .frame-bar > div {
+    min-height: 5em;
+  }
+}

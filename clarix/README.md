@@ -1,6 +1,8 @@
 # ClariX case study
 
-The ClariX record in ../content.mjs selects this project's stylesheet and renderer. Update the copy and research in content.mjs here. The storyboard caption arrays alternate plain and emphasized runs. The Impact × Effort list transcribes the original matrix and preserves its stars. The UI section is reserved for the final designs.
+The ClariX record in ../content.mjs selects this project's stylesheet and renderer. Update the copy and research in content.mjs here. The storyboard caption arrays alternate plain and emphasized runs. The Impact × Effort list transcribes the original matrix and preserves its stars. The UI section renders the seven flows in flows.mjs. Each frame has a full-size lossless WebP and a caption. Multi-frame flows also have 200px thumbnails named with a -thumb suffix. The source PNGs were 2560 by 1664.
+
+For other projects enable galleries in the project record and pass the shared tool renderer from the section callback to galleries(flows, tool) in ../gallery.mjs. Set width and height per flow and use thumb to override the thumbnail URL. Keep the gallery script before app.js so the tooltip handlers attach to the controls.
 
 components.mjs produces static HTML. style.css is scoped to the study article so navigation and related projects keep the portfolio styles. The build copies assets to flat, prefixed URLs and loads the stylesheet on clarix.html only.
 
