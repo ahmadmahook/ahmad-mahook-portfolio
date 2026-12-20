@@ -100,7 +100,7 @@ export function renderClariX(c, tool) {
       <h3>${design.variants}</h3><div class="cx-variants">${list(design.labels, (label, i) => `<figure>${image("variant" + i)}<figcaption>${label}</figcaption></figure>`)}</div>`,
       "cx-identity",
     )}
-    <section class="cx-block cx-ui"><h2>${c.ui}</h2>${galleries(flows, tool)}</section>
+    <section class="cx-block cx-ui" aria-label="ClariX interface galleries">${galleries(flows, tool)}</section>
     ${section(c.impact)}
     ${section(c.takeaways, list(c.takeaways.more, para))}
   </div>`;

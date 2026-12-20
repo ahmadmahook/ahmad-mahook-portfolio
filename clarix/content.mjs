@@ -418,7 +418,6 @@ export const clarix = {
     variants: "Extension look and variants",
     labels: ["Extension", "Hovered", "Focus mode", "Notifications"],
   },
-  ui: "UI",
   impact: {
     label: "Impact",
     caption: "The outcome of the journey",

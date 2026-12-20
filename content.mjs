@@ -4,6 +4,7 @@ export const projects = [
   {
     visual: "assembly",
     nda: true,
+    stylesheet: "project-identities.css",
     selected: true,
     name: "Mobile Assembly Line",
     title: "From Physical to Digital",
@@ -47,6 +48,7 @@ export const projects = [
   {
     visual: "relooq",
     nda: true,
+    stylesheet: "project-identities.css",
     selected: true,
     name: "ReLOOQ",
     title: "Call Center Platform",

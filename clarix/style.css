@@ -554,10 +554,8 @@
     object-fit: contain;
     object-position: bottom;
   }
-  .cx-ui h2:not(.cx-title) {
-    font: 400 clamp(54px, 6vw, 88px) var(--cx-serif);
-    justify-content: center;
-    margin: 0;
+  .cx-ui .gallery:first-of-type {
+    margin-top: 0;
   }
   @media (max-width: 1100px) {
     .cx-evidence {

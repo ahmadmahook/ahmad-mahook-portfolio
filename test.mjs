@@ -235,10 +235,23 @@ try {
             assert.equal(await p.locator(`.related a[href="${file}"]`).count(), 0);
           }
         }
+        if (file === "assembly.html" || file === "relooq.html") {
+          const assembly = file === "assembly.html";
+          const identity = await p.locator(".study").evaluate((study) => [
+            getComputedStyle(study).getPropertyValue("--study-accent").trim(),
+            getComputedStyle(study).fontFamily.split(",")[0],
+            getComputedStyle(study.querySelector("dt")).fontFamily.split(",")[0],
+            getComputedStyle(study).backgroundColor === getComputedStyle(document.body).backgroundColor,
+          ]);
+          assert.deepEqual(identity, [
+            assembly ? "#7A5AF8" : "#EF6820", "Inter", assembly ? "Inter" : "Plex", true,
+          ]);
+        }
         if (file === "clarix.html") {
           assert.equal(await p.locator(".study h1").textContent(), "ClariX \u2014 Protecting Deep Work");
           assert.equal(await p.locator(".study dl div").count(), 5);
-          assert.equal(await p.locator(".cx-ui > h2").innerText(), "UI");
+          assert.equal(await p.locator(".cx-ui > h2").count(), 0);
+          assert.equal(await p.locator(".cx-ui > .gallery").count(), 7);
           assert.equal(await p.locator(".cx-evidence article").count(), 6);
           assert.equal(await p.locator(".cx-scenes figure").count(), 5);
           assert.equal(await p.locator(".cx details article").count(), 18);

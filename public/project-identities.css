@@ -1,0 +1,62 @@
+.study.relooq {
+  --orange-25: #FEFAF5;
+  --orange-50: #FEF6EE;
+  --orange-100: #FDEAD7;
+  --orange-200: #F9DBAF;
+  --orange-300: #F7B27A;
+  --orange-400: #F38744;
+  --orange-500: #EF6820;
+  --orange-600: #E04F16;
+  --orange-700: #B93815;
+  --orange-800: #932F19;
+  --orange-900: #772917;
+
+  --study-font: Inter, sans-serif;
+  --study-label: Plex, "Courier New", monospace;
+  --study-accent: var(--orange-500);
+  --study-text: light-dark(var(--orange-800), var(--orange-200));
+  --study-action: light-dark(var(--orange-700), var(--orange-300));
+  --study-border: light-dark(var(--orange-600), var(--orange-400));
+  --study-focus: light-dark(var(--orange-800), var(--orange-300));
+}
+
+.study.assembly {
+  --purple-25: #FAFAFF;
+  --purple-50: #F4F3FF;
+  --purple-100: #EBE9FE;
+  --purple-200: #D9D6FE;
+  --purple-300: #BDB4FE;
+  --purple-400: #9B8AFB;
+  --purple-500: #7A5AF8;
+  --purple-600: #6938EF;
+  --purple-700: #5925DC;
+  --purple-800: #4A1FB8;
+  --purple-900: #3E1C96;
+
+  --study-font: Inter, sans-serif;
+  --study-label: var(--study-font);
+  --study-accent: var(--purple-500);
+  --study-text: light-dark(var(--purple-800), var(--purple-200));
+  --study-action: light-dark(var(--purple-700), var(--purple-300));
+  --study-border: light-dark(var(--purple-600), var(--purple-400));
+  --study-focus: light-dark(var(--purple-800), var(--purple-300));
+}
+
+.study:is(.relooq, .assembly) {
+  font-family: var(--study-font);
+  --mono: var(--study-label);
+  accent-color: var(--study-accent);
+
+  dl {
+    border-color: var(--study-border);
+  }
+  dt {
+    color: var(--study-text);
+  }
+  #back, section a {
+    color: var(--study-action);
+  }
+  :focus-visible {
+    outline-color: var(--study-focus);
+  }
+}
