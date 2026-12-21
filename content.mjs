@@ -11,6 +11,7 @@ export const projects = [
     metadata: assembly.metadata,
     studyIntro: assembly.description,
     nda: true,
+    status: "In progress",
     stylesheet: "assembly.css",
     selected: true,
     name: "Mobile Assembly Line",
@@ -66,7 +67,7 @@ export const projects = [
     year: "2024",
     intro: "Enterprise UX & Design Systems",
     description:
-      "Established a cohesive design foundation across three enterprise applications and redesigned critical workflows within a complex call center platform.",
+      "Created a shared design system for a call center platform and redesigned how teams organize surveys and manage interview logic.",
     tags: [
       "Enterprise Product Design",
       "B2B",
@@ -186,6 +187,7 @@ export const nav = {
 export const copy = {
   name: "Ahmad Mahook",
   role: "Product Designer",
+  careerStart: "2023-10",
   logo: "m.",
   hello: "Hi, I'm Ahmad Mahook.",
   headline: "I make things happen.",

@@ -154,21 +154,6 @@ function publish() {
  <div class="end">${action("Publish survey", "send", "primary")}</div></div></main>`
   );
 }
-const services = [
-  ["Customer history", "recently-viewed", "Review previous service visits."],
-  ["Customer profiles", "user--profile", "Explore customer segments."],
-  ["Behavior analysis", "chart--scatter", "Compare patterns across visits."],
-  ["Satisfaction trends", "chart--line", "Track changes in feedback."],
-  ["Phone consultation", "headset", "Discuss findings with an advisor."],
-  ["Dissatisfaction drivers", "search", "Identify recurring concerns."],
-];
-function research() {
-  const card = ([name, i, desc]) =>
-    `<div class="service" style="grid-column:${services.findIndex((item) => item[0] === name) < 3 ? 1 : 3};grid-row:${(services.findIndex((item) => item[0] === name) % 3) + 1}">${icon(i)}<h3>${name}</h3><p>${desc}</p>${row("View details", "arrow--right")}</div>`;
-  return `<header>${row("Research Assistant", "chart--line")}<div class="end">${icon("notification")}${row("Dealership", "user--avatar")}</div></header>
- <main class="admin"><nav>${row("Dashboard", "home", "selected")}<label>Services</label>${services.map(([name, i]) => row(name, i)).join("")}<label>Information</label>${row("About", "information")}${row("Contact", "phone")}</nav>
- <article class="services">${services.slice(0, 3).map(card).join("")}<div class="profile">${icon("user--avatar")}<h2>Research services</h2><p>Customer insights for your dealership</p>${action("About us", "arrow--right")}</div>${services.slice(3).map(card).join("")}</article></main>`;
-}
 function operator() {
   const fields = [
     ["Customer", "Sample contact"],
@@ -198,7 +183,6 @@ export const screens = {
   groups: studio(true),
   logic: logic(),
   publish: publish(),
-  ra: research(),
   operator: operator(),
   admin: admin("admin"),
 };

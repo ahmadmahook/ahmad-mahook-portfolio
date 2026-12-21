@@ -1,3 +1,4 @@
+import { picker } from "./picker.mjs";
 import credits from "./photography.json" with { type: "json" };
 import { attribution, profiles } from "./content.mjs";
 
@@ -43,8 +44,16 @@ function design(t) {
 }
 function journey(t) {
   return `<ol class="pathway">${t.items.map(([period,label,body],i) => {
-    const art = ["","about-nature.avif","medals.webp","","about-design.avif","", "about-mahook.avif"][i];
-    return `<li><div><small>${period}</small><h3>${label}</h3><p>${body}</p></div>${art ? img(art,"",300,i===2?100:300) : ""}</li>`;
+    const [art, w, h] = [
+      ["journey-sprout.avif",243,310],
+      ["journey-airplane.avif",350,220],
+      ["medals.webp",756,252],
+      ["journey-scales.avif",350,308],
+      ["journey-sketchbook.avif",350,252],
+      ["about-design.avif",480,480],
+      ["journey-road.avif",350,218],
+    ][i];
+    return `<li><div><small>${period}</small><h3>${label}</h3><p>${body}</p></div>${img(art,"",w,h)}</li>`;
   }).join("")}</ol>`;
 }
 function sports(t) {
@@ -69,23 +78,21 @@ function mahook(t) {
     <small>20 m contours · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen terrain</a> · SRTM and GMTED2010 courtesy of the U.S. Geological Survey</small>`;
 }
 function nature() {
-  const traces = drawing("0 0 600 260",'<path d="M113 135C210 112 239 34 305 105S480 241 515 121M208 210Q356 178 372 30M80 50C60 212 490 -20 526 212" stroke-dasharray="2 6" stroke-linecap="round"/>');
+  const traces = drawing("0 0 600 260",'<path d="M106 102C211 43 235 146 272 146M310 128Q380 18 467 61M339 161C396 216 474 147 493 175" stroke-dasharray="2 6" stroke-linecap="round"/>');
   return `<section class="ideas"><h3>Where do ideas come from?</h3>
-    <fieldset><legend>Where do ideas come from?</legend>
-    <label><input type="radio" name="inspiration" checked>Looking at design</label>
-    <label><input type="radio" name="inspiration">Being in nature</label>
+    ${picker("Inspiration", ["Looking at design", "Being in nature"])}
     <div class="canvas"><div class="ordered" aria-hidden="true">${img("about-design.avif","A ceramic cup")}
     ${drawing("0 0 120 120",'<ellipse cx="60" cy="43" rx="46" ry="19"/><ellipse cx="60" cy="59" rx="41" ry="17"/><ellipse cx="60" cy="75" rx="36" ry="15"/>')}
     <i></i><small>Reference</small><small>Curves</small><small>Idea</small></div>
-    <div class="organic" aria-hidden="true">${traces}${img("leaf-small.avif","Backlit leaf veins")}${img("jasmine-small.avif","Jasmine petals")}${img("forest-small.avif","Forest canopy")}<i></i></div></div>
-    <p>I can usually trace the origins of an idea.</p><p>The idea arrives, but I cannot always explain how it found me.</p></fieldset></section>
+    <div class="organic" aria-hidden="true">${traces}${img("leaf-small.avif","Backlit leaf veins")}${img("ripples.avif","Overlapping ripples on water",310)}${img("branches.avif","Sunlight filtering through branches",310)}<i></i></div></div>
+    <p>I can usually trace the origins of an idea.</p><p>The idea arrives, but I cannot always explain how it found me.</p></section>
     <h3>Things I could look at for hours.</h3>${photos(plants)}
     <p class="garden">One day, I'd love to have a garden of my own.</p>
-    ${sources({...plants,forest:"Hyrcanian forests"},attribution.nature)}`;
+    ${sources({...plants,hills:"Tuscan hills",ripples:"Water ripples",branches:"Sunlight through trees"},attribution.nature)}`;
 }
 export const editorial = {
   design, journey, sports, cinema, nature, mahook,
   carpet: t => photos(rugs) + `<a href="${profiles.carpet}">${t.link} ↗</a>` +
     sources({weaver:rugs.weaver,knots:rugs.knots},"<small>The Seley Carpet and detail · The Metropolitan Museum of Art, public domain.</small>"),
 };
-export const landscape = img("forest-small.avif","A road winding through Iran’s Hyrcanian forests in autumn",920,634);
+export const landscape = img("hills.avif","A solitary cypress on the rolling hills of Tuscany",1400,636);

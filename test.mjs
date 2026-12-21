@@ -1,4 +1,4 @@
-import { study } from "./components.mjs";
+import { study, completedYears } from "./components.mjs";
 import { projects, profiles, copy } from "./content.mjs";
 import sharp from "sharp";
 import { chromium } from "playwright-core";
@@ -6,6 +6,9 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import lighthouse from "lighthouse";
 import { server } from "./server.mjs";
+assert.equal(completedYears(new Date("2026-09-30")), 2);
+assert.equal(completedYears(new Date("2026-10-01")), 3);
+assert.equal(completedYears(new Date("2027-10-01")), 4);
 assert(study({ ...projects[0], nda: true }).includes(copy.nda));
 assert(!study({ ...projects[0], nda: false }).includes(copy.nda));
 const browser = await chromium.launch({
@@ -148,7 +151,10 @@ async function verifyRefinements(p) {
   await verifyCards(p);
   await p.route("**/leaf-small.avif", (route) => route.abort());
   await p.goto(url + "about.html#nature");
-  await p.locator(".ideas label").last().click();
+  const organic = p.getByRole("button", { name: "Being in nature" });
+  await organic.focus();
+  await p.keyboard.press("Space");
+  assert.equal(await organic.getAttribute("aria-pressed"), "true");
   await p.waitForSelector("#nature img[hidden]", { state: "attached" });
   assert(await p.locator("#nature .organic svg").isVisible());
 }
@@ -225,6 +231,7 @@ try {
             for (const item of items) {
               const card = p.locator(".project").filter({ hasText: item.name });
               assert.equal(await card.locator(".art img").getAttribute("src"), item.cardArtwork);
+              assert.equal(await card.locator(".badge.warning").count(), item.status ? 1 : 0);
               assert.equal(await card.locator(".project-title .nda").count(), item.nda ? 1 : 0);
               assert.equal(await card.locator(".inside p").textContent(), item.description);
               assert.deepEqual(await card.locator(".tags span").allTextContents(), item.tags);
@@ -242,6 +249,9 @@ try {
             assert.equal(await p.locator(".related a").count(), projects.length - 1);
             for (const project of projects.filter(item => item !== current)) {
               const target = (project.id || project.visual) + ".html";
+              const recommendation = p.locator(`.related a[href="${target}"]`);
+              assert.equal(await recommendation.locator(".nda").count(), project.nda ? 1 : 0);
+              assert.equal(await recommendation.locator(".badge.warning").count(), project.status ? 1 : 0);
               assert.equal(await p.locator(`.related a[href="${target}"] .art img`).getAttribute("src"), project.cardArtwork);
             }
             assert.equal(await p.locator(`.related a[href="${file}"]`).count(), 0);
@@ -264,15 +274,16 @@ try {
           assert.equal(await p.locator(".study dl div").count(), 7);
           assert.equal(await p.locator(".study dl + .alert.warning + .landscape").count(), 1);
           assert.equal(await p.locator(".stages > li").count(), 5);
-          assert.equal(await p.locator(".carton-link li").first().textContent(), "Box B-042");
+          assert.equal(await p.locator(".stages + .interfaces .pair > div").count(), 2);
           assert.equal(await p.locator(".foundations").count(), 0);
           assert.deepEqual(await p.evaluate(() =>
             [".landscape figcaption", ".following h2", ".statement", ".stages h3"].map(selector =>
               getComputedStyle(document.querySelector(selector)).fontFamily.split(",")[0].replaceAll('"', ""))),
             ["Source Serif 4", "Source Serif 4", "Source Serif 4", "Inter"]);
-          assert.equal(await p.locator(".station li").count(), 6);
-          assert.deepEqual(await p.locator(".progress").evaluateAll(rows =>
-            rows.map(row => row.querySelectorAll(".filled").length)), [1, 2, 3]);
+          assert.equal(await p.locator(".interfaces li").count(), 8);
+          assert.equal(await p.locator(".branches h4").count(), 2);
+          assert.equal(await p.locator(".record,.setup,.station").count(), 0);
+          assert.equal(await p.locator(".study > .statuses .warning").textContent(), projects[0].status);
           assert.equal(await p.locator(".interfaces img").count(), 0);
           if (review && [375, 768, 1440].includes(width))
             await p.locator(".study img").evaluateAll(images => Promise.all(images.map(img => {
@@ -281,7 +292,7 @@ try {
             })));
         }
         if (file === "relooq.html") {
-          assert.equal(await p.locator(".apps h3").count(), 3);
+          assert.deepEqual(await p.locator(".apps h3").allTextContents(), ["Administration", "Operator"]);
           assert.equal(await p.locator(".apps img, .rq-detail, .study > .art").count(), 0);
           const scheme = () => p.locator(".rq-demo").evaluate(el => getComputedStyle(el).colorScheme);
           assert.equal(await scheme(), colorScheme);
@@ -316,6 +327,7 @@ try {
           assert.equal(await p.locator(".swatches span").count(), 33);
         }
         if (file === "index.html") {
+          assert.equal(await p.locator(".role-badges .badge").last().textContent(), completedYears() + "+ years");
           const options = await p
             .locator(".picker button")
             .evaluateAll((buttons) =>

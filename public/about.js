@@ -4,7 +4,6 @@ const grid = $(".topics"),
 let origin, position, flight;
 function bounds(image) {
   const { x, y, width, height } = image.getBoundingClientRect();
-  // Hidden lazy images may not have intrinsic dimensions yet.
   const scale = Math.min(width / image.getAttribute("width"), height / image.getAttribute("height"));
   return { x: x + width / 2, y: y + height / 2, scale };
 }
@@ -34,8 +33,7 @@ addEventListener("resize", () => flight?.());
 function topic() {
   flight?.();
   const current = tiles.find((a) => a.hash === location.hash);
-  const expanded = origin && $(".panel:not([hidden]) h2 img");
-  const source = current ? !origin && current.querySelector("img") : expanded;
+  const source = current ? !origin && current.querySelector("img") : origin && $(".panel:not([hidden]) h2 img");
   const from = source?.naturalWidth && !matchMedia("(prefers-reduced-motion: reduce)").matches
     ? bounds(source) : null;
   if (current && !origin) {
@@ -49,7 +47,6 @@ function topic() {
   });
   if (current) {
     const panel = $(current.hash);
-    // Align late native fragment scrolling with the topic controls.
     panel.style.scrollMarginTop = panel.offsetTop + "px";
     panel.focus({ preventScroll: true });
     grid.scrollIntoView({ behavior: "instant" });
@@ -57,7 +54,6 @@ function topic() {
   } else if (origin) {
     origin.focus({ preventScroll: true });
     scrollTo({ top: position, behavior: "instant" });
-    // Direct links have no previous tile position to return to.
     const rect = origin.getBoundingClientRect();
     if (rect.bottom <= 56 || rect.top >= innerHeight)
       origin.scrollIntoView({ block: "center", behavior: "instant" });
@@ -65,31 +61,23 @@ function topic() {
     origin = null;
   }
 }
-if (grid) {
-  for (const a of tiles)
-    a.onclick = (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      history[origin ? "replaceState" : "pushState"](null, "", a.hash);
-      topic();
-    };
-  close.onclick = () => {
-    history.replaceState(null, "", location.pathname + location.search);
+for (const a of tiles)
+  a.onclick = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    history[origin ? "replaceState" : "pushState"](null, "", a.hash);
     topic();
   };
-  addEventListener("hashchange", topic);
-  if (location.hash)
-    addEventListener(
-      "load",
-      () =>
-        requestAnimationFrame(() => {
-          if (origin) grid.scrollIntoView({ behavior: "instant" });
-        }),
-      { once: true },
-    );
+close.onclick = () => {
+  history.replaceState(null, "", location.pathname + location.search);
   topic();
-  grid.classList.add("ready");
-}
+};
+addEventListener("hashchange", topic);
+if (location.hash) addEventListener("load", () => requestAnimationFrame(() => {
+  if (origin) grid.scrollIntoView({ behavior: "instant" });
+}), { once: true });
+topic();
+grid.classList.add("ready");
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && origin && !e.defaultPrevented && !e.target.closest("dialog")) close.click();
 });
@@ -120,3 +108,10 @@ game.onkeydown = e => {
   }
 };
 showMove(0);
+
+new IntersectionObserver(([entry], observer) => {
+  if (entry.isIntersecting) {
+    entry.target.classList.add("ready");
+    observer.disconnect();
+  }
+}, { rootMargin: "400px" }).observe($(".nature .photos"));

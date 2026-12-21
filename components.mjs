@@ -1,3 +1,4 @@
+import { picker } from "./picker.mjs";
 import fs from "node:fs";
 import {
   copy as c,
@@ -59,13 +60,19 @@ export function work(home = false) {
 ${list(
   projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year),
   (p) =>
-    `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}${p.nda ? ` <span class="nda">${icon("lock")}NDA</span>` : ""}</${home ? "h3" : "h2"}></div>${button("Explore", projectId(p) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
+    `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}${badges(p)}</${home ? "h3" : "h2"}></div>${button("Explore", projectId(p) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
 )}</section>`;
 }
+function badges(p, includeNda = true) {
+  const nda = includeNda && p.nda ? `<span class="nda">${icon("lock")}NDA</span>` : "";
+  const status = p.status ? `<span class="badge warning">${esc(p.status)}</span>` : "";
+  return nda || status ? ` <span class="statuses">${nda}${status}</span>` : "";
+}
+
 function relatedCard(p) {
   return `<a class="related-card" href="${projectId(p)}.html">
     <div class="related-cover">${art(p)}</div>
-    <h3 class="related-title">${p.name}</h3><p>${p.title}</p>
+    <h3 class="related-title">${p.name}${badges(p)}</h3><p>${p.title}</p>
     <div class="row"><small>${p.year}</small><span>${icon("arrow-up-right")}</span></div>
   </a>`;
 }
@@ -93,7 +100,7 @@ export function study(p) {
   const title = p.customStudy ? `<span>${p.name}</span> &mdash; ${p.title}` : p.name;
   const metadata = { Year: p.year, ...(p.metadata || { Focus: p.title }) };
   const overview = p.customStudy ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
-  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}<h1>${title}</h1><p>${p.studyIntro ?? (p.visual === "relooq" ? p.description : p.intro)}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
+  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}${badges(p, false)}<h1>${title}</h1><p>${p.studyIntro ?? (p.visual === "relooq" ? p.description : p.intro)}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
     ${p.nda ? disclosure() : ""}${overview}
     ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}
     ${sections(extraSections[id] || [])}</article>`;
@@ -113,9 +120,14 @@ function semanticReview() {
     ${alert({ variant: "success", description: "Changes saved.", dismiss: true })}
     ${alert({ variant: "error", description: "Unable to save changes. Please try again." })}</section>`;
 }
+export function completedYears(date = new Date()) {
+  const [year, month] = c.careerStart.split("-").map(Number);
+  return date.getUTCFullYear() - year - Number(date.getUTCMonth() + 1 < month);
+}
+
 export function home() {
-  return `<section class="hero"><img fetchpriority="high" src="portrait.jpg" width="640" height="640" alt="${c.name}"><div><div class="hello"><span>${c.hello}</span> <span class="badge">${c.role}</span></div><h1>${c.headline}</h1><p>${c.intro}</p><div class="actions">${button("View projects", "#work", "large", "arrow-down-right")}${button("Download CV", c.pdf, "secondary large", "download", "download")}</div></div></section>
-<section class="thinking"><h2>${c.philosophy}</h2><p>${c.example}</p><div class="demo"><div class="picker" role="group" aria-label="Chair design">${list(chairs, ([name], i) => `<button type="button" aria-pressed="${i === 0}">${name}</button>`)}</div><div aria-live="polite">${list(chairs, ([name, title, body, end], i) => `<article><div>${chair(i)}</div><div><h3>${title}</h3><p>${body}</p><strong>${end}</strong></div></article>`)}</div></div><h3>${c.closing}</h3><p>${c.why}</p></section>${work(true)}`;
+  return `<section class="hero"><img fetchpriority="high" src="portrait.jpg" width="640" height="640" alt="${c.name}"><div><div class="hello"><span>${c.hello}</span> <span class="role-badges"><span class="badge">${c.role}</span><span class="badge">${completedYears()}+ years</span></span></div><h1>${c.headline}</h1><p>${c.intro}</p><div class="actions">${button("View projects", "#work", "large", "arrow-down-right")}${button("Download CV", c.pdf, "secondary large", "download", "download")}</div></div></section>
+<section class="thinking"><h2>${c.philosophy}</h2><p>${c.example}</p><div class="demo">${picker("Chair design", chairs.map(([name]) => name))}<div aria-live="polite">${list(chairs, ([name, title, body, end], i) => `<article><div>${chair(i)}</div><div><h3>${title}</h3><p>${body}</p><strong>${end}</strong></div></article>`)}</div></div><h3>${c.closing}</h3><p>${c.why}</p></section>${work(true)}`;
 }
 export function resume() {
   return `<article class="resume"><h1>${c.name}</h1><p>${c.role}</p><address>${email} · ${phone} · ${socials.LinkedIn}</address><div class="actions">${button("Print / Save as PDF", "", "secondary", "printer", 'id="print"')}${button("Email me", mail, "ghost", "arrow-up-right")}</div>

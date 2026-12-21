@@ -95,21 +95,16 @@ export const ideas = [
   ],
 ];
 
-export const applications = [
-  [
-    "chart--line",
-    "Research Assistant (RA)",
-    "We sold this B2B product to automotive dealerships. It provided customer research and analytics to help dealers understand satisfaction and buying behavior.",
-  ],
+export const experiences = [
   [
     "settings",
-    "CATI Admin",
-    "The company managed its business operations here, from HR and reporting to survey creation and call center administration.",
+    "Administration",
+    "Administrators manage surveys, operators, assignments and internal operations.",
   ],
   [
     "headset",
-    "CATI Operator",
-    "Call center operators used this dedicated interface to conduct telephone interviews and record responses.",
+    "Operator",
+    "Operators conduct telephone interviews and record survey responses.",
   ],
 ];
 export const scope = [
@@ -156,17 +151,17 @@ export const story = [
       quote:
         "“We will take the water gun from you and put you behind a machine gun.”",
     },
-    "I’d never had an internship or worked in the industry. Now I was the company’s first dedicated designer, responsible for bringing consistency and clarity to three applications. To understand a single screen, I often had to follow the work from one team to another.",
+    "I’d never had an internship or worked in the industry. Now I was the company’s first dedicated designer, responsible for making the call center platform easier to use. To understand a single screen, I often had to follow the work from one team to another.",
     {
       emphasis:
-        "I wasn't designing a single product. I was designing within an entire business.",
+        "A decision in the survey builder could change how an interview unfolded on the phone.",
     },
   ],
   [
     "diagram",
-    "Three Applications, One Foundation",
+    "One Platform, Two Experiences",
     "Product Ecosystem",
-    "Research Assistant was a separate commercial product. CATI Admin and CATI Operator were two sides of the same internal platform for computer-assisted telephone interviewing (CATI). What connected all three applications was the design foundation and UI kit I developed.",
+    "The call center used one platform for computer-assisted telephone interviewing (CATI). Administrators prepared surveys and assigned the work. Operators used those surveys during calls. The same questions and routing rules connected both experiences.",
     { diagram: "apps" },
   ],
   [
@@ -185,7 +180,7 @@ export const story = [
       rows: [
         [
           "Problem",
-          "Operators could start building a survey on their own, then get stuck configuring a branch or finding earlier work.",
+          "Survey authors could start building a survey on their own, then get stuck configuring a branch or finding earlier work.",
         ],
         [
           "Action",
@@ -193,7 +188,7 @@ export const story = [
         ],
         [
           "Result",
-          "Operators could configure logic directly in the interface. In testing, task success rose from 58% to 81%.",
+          "Survey authors could configure logic directly in the interface. In testing, task success rose from 58% to 81%.",
         ],
       ],
     },
@@ -202,8 +197,8 @@ export const story = [
     "building",
     "Everything You Need to Know Before We Begin",
     "Context",
-    "A market research firm ran much of its business through one internal platform. Alongside HR and call center operations sat a survey builder powerful enough to handle long interviews with many possible paths.",
-    "An operator had to decide which question came next for each answer. Even a small change meant reasoning through the rest of the interview. Finding the right survey to edit was a challenge in itself.",
+    "The Administration experience included a survey builder for long interviews with many possible paths. The rules set there guided operators through each call.",
+    "The person building the survey had to decide which question came next for each answer. Even a small change meant reasoning through the rest of the interview. Finding the right survey to edit was a challenge in itself.",
   ],
   [
     "document",
@@ -211,21 +206,21 @@ export const story = [
     "Existing Evidence",
     "The team already knew that a complex survey could take hours to prepare. What we needed to understand was where that time went. How much came from writing the questions, and how much came from working around the tool?",
     {
-      note: "In retrospect, reports on workplace software from Freshworks (2025) and TeamViewer (2026) describe a similar cost to everyday digital friction. Both appeared after this project. Our decisions in 2024 came from watching operators work.",
+      note: "In retrospect, reports on workplace software from Freshworks (2025) and TeamViewer (2026) describe a similar cost to everyday digital friction. Both appeared after this project. Our decisions in 2024 came from watching survey authors work.",
     },
   ],
   [
     "task",
     "The First Step",
     "Baseline Usability Test",
-    "Before changing the interface, I watched operators work through existing tasks. I paid particular attention to moments when someone had to leave the tool or ask a developer to step in.",
+    "Before changing the interface, I watched survey authors work through existing tasks. I paid particular attention to moments when someone had to leave the tool or ask a developer to step in.",
     {
       table: [
         ["Measure", "Baseline", "What I observed"],
         [
           "Task success",
           "58%",
-          "Some operators relied on workarounds or developer help.",
+          "Some survey authors relied on workarounds or developer help.",
         ],
         [
           "Completion time",
@@ -240,7 +235,7 @@ export const story = [
         [
           "Drop-off points",
           "2",
-          "Operators got stuck configuring logic and organizing folders.",
+          "Survey authors got stuck configuring logic and organizing folders.",
         ],
       ],
     },
@@ -249,17 +244,17 @@ export const story = [
     "list--checked",
     "Every Voice, Without Influence",
     "Survey",
-    "I sent a structured questionnaire to the entire operator team using the very survey builder we were about to redesign. I collected individual responses before the group discussion so everyone could answer without hearing a colleague’s opinion first.",
+    "I sent a structured questionnaire to the survey team using the very survey builder we were about to redesign. I collected individual responses before the group discussion so everyone could answer without hearing a colleague’s opinion first.",
     {
       rows: [
         ["Most cited difficulty", "Configuring survey logic."],
         [
           "Working independently",
-          "Operators described needing developer help to finish a branch.",
+          "Survey authors described needing developer help to finish a branch.",
         ],
         [
           "Finding work",
-          "Difficult folder navigation meant operators lost track of surveys.",
+          "Difficult folder navigation meant survey authors lost track of surveys.",
         ],
       ],
     },
@@ -268,10 +263,10 @@ export const story = [
     "chat",
     "Reading Between the Lines",
     "Focus Group",
-    "In a short, informal discussion, I asked operators to walk me through the points where they got stuck. The distinction between starting a task and finishing it mattered. People could begin setting up logic themselves, then hit a condition they couldn’t resolve.",
+    "In a short, informal discussion, I asked survey authors to walk me through the points where they got stuck. The distinction between starting a task and finishing it mattered. People could begin setting up logic themselves, then hit a condition they couldn’t resolve.",
     {
       emphasis:
-        "Operators were afraid that editing a live survey would break it.",
+        "Survey authors were afraid that editing a live survey would break it.",
     },
     "They couldn’t tell how to undo a mistake. Long surveys also made it hard to keep their place. Across hundreds of surveys, losing track of a file could mean doing the same work twice.",
   ],
@@ -279,7 +274,7 @@ export const story = [
     "user",
     "A Deliberate Skip",
     "Research Methodology",
-    "I skipped formal personas. The operators worked a few desks away and shared the same core tasks. When a question came up, I could sit beside someone and see how they handled it. That gave me a way to check assumptions throughout the project.",
+    "I skipped formal personas. The survey authors worked a few desks away and shared the same core tasks. When a question came up, I could sit beside someone and see how they handled it. That gave me a way to check assumptions throughout the project.",
   ],
   [
     "idea",
@@ -289,7 +284,7 @@ export const story = [
       rows: [
         [
           "Survey Logic",
-          "A decision about the next question had become a technical dependency. Operators needed to understand and change a branch without asking a developer to finish it.",
+          "A decision about the next question had become a technical dependency. Survey authors needed to understand and change a branch without asking a developer to finish it.",
         ],
         [
           "Survey Organization",
@@ -297,7 +292,7 @@ export const story = [
         ],
         [
           "Unified Design Language",
-          "Each application had developed its own visual conventions, components and interaction patterns. As the ecosystem grew, keeping them consistent became harder. We needed a shared foundation that could evolve with all three products.",
+          "The two experiences had developed different conventions for the same controls. We needed a shared visual language for familiar tasks, from recognizing a field to correcting an error.",
         ],
       ],
     },
@@ -306,7 +301,7 @@ export const story = [
     "search",
     "What the Market Already Solved",
     "Competitive Analysis",
-    "I looked for familiar patterns that could help operators answer two questions.",
+    "I looked for familiar patterns that could help survey authors answer two questions.",
     {
       rows: [
         [
@@ -324,12 +319,12 @@ export const story = [
     "grid",
     "A Common Language",
     "Design System",
-    "An interviewer and a dealership analyst had different tasks. Both needed to recognize a field, understand its state and know what an action would do.",
+    "An interviewer and a survey administrator had different tasks. Both needed to recognize a field, understand its state and know what an action would do.",
     {
       quote:
         "Consistency doesn't mean making everything look the same. It means making different things speak the same language.",
     },
-    "I used IBM Carbon as the basis for a product-specific UI kit. I brought visual foundations, reusable components and common interaction patterns together so developers and I could carry the same decisions across all three applications.",
+    "I used IBM Carbon as the basis for a product-specific UI kit. I brought visual foundations, reusable components and common interaction patterns together so developers and I could carry the same decisions across both experiences.",
     { showcase: true },
     { gallery: "kit" },
   ],
@@ -340,7 +335,7 @@ export const story = [
     "With a tight deadline, the product manager, technical lead and I met for one workshop. We evaluated each idea from three perspectives.",
     {
       rows: [
-        ["Desirability", "Could an operator finish the task independently?"],
+        ["Desirability", "Could a survey author finish the task independently?"],
         [
           "Feasibility",
           "Could we support the workflow within the existing platform?",
@@ -374,7 +369,7 @@ export const story = [
       rows: [
         [
           "Survey logic",
-          "Operators could set a rule inside a question, but there was no single place to see what they had already configured. They often had to run through the whole questionnaire to trace a branch. I brought those rules together in editable if/then cards. Each shows the question, answer and action. A warning marks any rule that ends the interview.",
+          "Survey authors could set a rule inside a question, but there was no single place to see what they had already configured. They often had to run through the whole questionnaire to trace a branch. I brought those rules together in editable if/then cards. Each shows the question, answer and action. A warning marks any rule that ends the interview.",
         ],
       ],
     },
@@ -383,11 +378,11 @@ export const story = [
       rows: [
         [
           "Survey organization",
-          "I reworked the folder hierarchy so operators could group related surveys and retrace the same path when they returned to edit one. The structure gave long-running work a predictable home.",
+          "I reworked the folder hierarchy so survey authors could group related surveys and retrace the same path when they returned to edit one. The structure gave long-running work a predictable home.",
         ],
         [
           "Within a questionnaire",
-          "The left list lets operators move between questions and reorder them. The right panel shows how questions fit into groups and nested folders. Operators can shuffle groups within a folder or questions within a group, keeping the rest in order.",
+          "The left list lets survey authors move between questions and reorder them. The right panel shows how questions fit into groups and nested folders. Survey authors can shuffle groups within a folder or questions within a group, keeping the rest in order.",
         ],
       ],
     },
@@ -396,7 +391,7 @@ export const story = [
       rows: [
         [
           "Publishing",
-          "Operators set dates and other prerequisites before creating the survey. They could review the questionnaire and its logic in the studio before publishing. Operator assignment stayed in administration.",
+          "Survey authors set dates and other prerequisites before creating the survey. They could review the questionnaire and its logic in the studio before publishing. Operator assignment stayed in administration.",
         ],
       ],
     },
@@ -406,7 +401,7 @@ export const story = [
     "checkmark--outline",
     "Does It Actually Work?",
     "Validation",
-    "I repeated the usability test against the original baseline. We also ran a preference test with alternative logic and folder designs to learn which felt most natural to operators.",
+    "I repeated the usability test against the original baseline. We also ran a preference test with alternative logic and folder designs to learn which felt most natural to survey authors.",
     {
       table: [
         ["Measure", "Baseline", "Redesign test"],
@@ -421,7 +416,7 @@ export const story = [
     "Impact",
     "I left before launch. The team later shared the results below. They reported the same improvements as the redesign test, this time drawing on post-launch usability testing and system logs.",
     { impact: true },
-    "The operational change I cared about most was easy to describe. An operator could finish setting up survey logic without opening the database or waiting for a developer.",
+    "The operational change I cared about most was easy to describe. A survey author could finish setting up the logic without waiting for a developer.",
   ],
   [
     "roadmap",

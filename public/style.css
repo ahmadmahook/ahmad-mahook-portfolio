@@ -745,7 +745,19 @@ footer {
   line-height: 1.22;
   letter-spacing: -0.035em;
 }
-.project-title .nda {
+.statuses, .role-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.badge.warning {
+  background: var(--alert-warning-bg);
+  color: var(--alert-warning-text);
+  border: 1px solid var(--alert-warning-border);
+}
+.statuses .nda {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -807,6 +819,15 @@ footer {
   --icon: 20px;
 }
 .related-card .icon { transition: none; }
+.related-card { container-type: inline-size; }
+@container (max-width: 440px) {
+  .related-title .statuses { display: flex; margin-top: 8px; }
+  .related-title .nda { margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .project-title .statuses { display: flex; margin-top: 8px; }
+  .project-title .nda { margin-left: 0; }
+}
 .related-title {
   font-size: 23px;
   line-height: 28px;
@@ -900,6 +921,8 @@ footer {
   color: var(--alert-error-text);
 }
 .study #back { color: var(--ink); }
+.study > .statuses { display: flex; margin-top: 32px; }
+.study > .statuses + h1 { margin-top: 16px; }
 main .study > dl:first-of-type { border-color: var(--rule); }
 .study h1 {
   margin-top: 72px;
@@ -1450,7 +1473,7 @@ footer .signature {
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero img,
-  .hello span,
+  .hello > span,
   .hero h1,
   .hero p,
   .hero .actions,
@@ -1461,7 +1484,7 @@ footer .signature {
   .hello span:first-child {
     --order: 1;
   }
-  .hello .badge {
+  .role-badges {
     --order: 2;
   }
   .hero h1 {

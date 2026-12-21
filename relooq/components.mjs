@@ -1,7 +1,7 @@
 import { showcase } from "./showcase.mjs";
 import fs from "node:fs";
 import {
-  applications,
+  experiences,
   ideas,
   scope,
   media,
@@ -32,7 +32,7 @@ function venn() {
 }
 function architecture(type) {
   if (type === "apps")
-    return `<div class="architecture"><div class="apps"><b>External product</b><b>Internal CATI platform</b>${applications.map(([i, title, body]) => `<div>${icon(i)}<h3>${title}</h3><p>${body}</p></div>`).join("")}</div>${foundation}</div>`;
+    return `<div class="architecture"><div class="apps">${experiences.map(([i, title, body]) => `<div>${icon(i)}<h3>${title}</h3><p>${body}</p></div>`).join("")}</div>${foundation}</div>`;
   return `<div class="architecture">${scope.map(([title, items]) => `<h3>${title}</h3><div class="modules">${items.map(([i, label]) => `<div class="${["Survey Logic", "Survey Organization"].includes(label) ? "featured" : ""}">${icon(i)}${label}</div>`).join("")}</div>`).join("")}${foundation}</div>`;
 }
 function block(item, tool) {

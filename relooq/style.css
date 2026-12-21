@@ -170,7 +170,6 @@
     margin: 32px 0;
   }
   .architecture > h3,
-  .apps b,
   figcaption,
   .foundation,
   thead th {
@@ -182,14 +181,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
-  .apps b {
-    border-bottom: var(--line);
-    padding-bottom: 8px;
-    text-align: center;
-  }
-  .apps b + b {
-    grid-column: span 2;
-  }
+  .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apps > div,
   .modules > div,
   .foundation {
@@ -345,11 +337,6 @@
     .impact,
     .findings > div {
       grid-template-columns: 1fr;
-    }
-    .apps b + b {
-      grid-column: auto;
-      grid-row: 3;
-      margin-top: 16px;
     }
     .modules > div {
       flex-direction: row;

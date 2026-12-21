@@ -39,11 +39,14 @@
 .terrain figcaption { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; color:var(--ink) }
 .nature > img { display:block; width:100%; height:auto; aspect-ratio:2.3; object-fit:cover; border-radius:16px; margin-top:36px }
 .ideas,.study-cup { text-align:center; background:var(--paper); padding:clamp(20px,4vw,48px) 12px; border-radius:16px }
-.ideas fieldset { border:none; margin:0; padding:0; min-width:0 }
-.ideas legend,.ideas input { position:absolute; clip-path:inset(50%); width:1px; height:1px }
-.ideas label { display:inline-block; padding:10px 16px; font:500 14px var(--mono); cursor:pointer; border-radius:24px }
-.ideas label:has(:checked) { background:var(--ink); color:var(--paper) }
-.ideas label:focus-within { outline:2px solid var(--ink); outline-offset:3px }
+.js .ideas .picker {
+  --segment-width: min(176px, calc(50% - 4px));
+  width: min(100%, 360px);
+  position: relative;
+  inset: auto;
+  margin: auto;
+}
+.ideas .picker button { width:50%; padding: 0 4px; line-height: 1.15; }
 .canvas { max-width:760px; aspect-ratio:2.3; position:relative; margin:24px auto }
 .canvas > div { position:absolute; inset:0; transition:transform .5s var(--ease-out),opacity .4s }
 .ordered { display:grid; grid-template-columns:repeat(3,1fr); isolation:isolate; grid-template-rows:80% 20%; justify-items:center; align-items:center }
@@ -51,15 +54,25 @@
 .ordered :is(img,svg) { width:64%; height:auto; background:var(--paper) }
 .canvas i { width:48%; aspect-ratio:1.3; border:2px solid var(--ink); background:var(--surface); border-radius:50%; box-shadow:0 6px var(--paper),0 8px var(--ink),0 14px var(--paper),0 16px var(--ink) }
 .organic > * { position:absolute }
-.organic svg { inset:0; width:100%; opacity:.85 }
+.organic svg { inset:0; width:100%; opacity:.55 }
 .organic img { object-fit:cover; border-radius:50% }
-.organic img:nth-child(2) { left:5%; top:22%; width:25%; height:63%; transform:rotate(24deg); border-radius:80% 10% }
-.organic img:nth-child(3) { right:7%; top:39%; width:18%; height:42% }
-.organic img:nth-child(4) { left:50%; top:0; width:16%; height:35%; border-radius:50% 20% }
-.organic i { left:40%; top:49%; width:13%; transform:rotate(-18deg); border-radius:30% 70% 40% 60% }
-.ideas fieldset:has(label:first-of-type :checked) .organic,.ideas fieldset:has(label:last-of-type :checked) .ordered { opacity:0; transform:translateY(10px) scale(.93); pointer-events:none }
-.ideas fieldset:has(label:first-of-type :checked) p:last-child,.ideas fieldset:has(label:last-of-type :checked) p:first-of-type { display:none }
+.organic img:nth-child(2) { left:6%; top:13%; width:24%; height:64%; transform:rotate(21deg); border-radius:80% 10% }
+.organic img:nth-child(3) { right:13%; bottom:0; width:20%; height:46% }
+.organic img:nth-child(4) { left:53%; top:0; width:22%; height:40%; border-radius:50% 30% 50% 32% }
+.organic i { left:42%; top:48%; width:13%; transform:rotate(-18deg); border-radius:30% 70% 40% 60% }
+.js .picker:has(button:first-child[aria-pressed=true]) ~ .canvas .organic,
+.js .picker:has(button:last-child[aria-pressed=true]) ~ .canvas .ordered {
+  opacity:0;
+  transform:translateY(10px) scale(.93);
+  pointer-events:none;
+}
+.js .picker:has(button:first-child[aria-pressed=true]) ~ p:last-child,
+.js .picker:has(button:last-child[aria-pressed=true]) ~ p:first-of-type { display:none }
+html:not(.js) .canvas { aspect-ratio:auto }
+html:not(.js) .canvas > div { position:relative; aspect-ratio:2.3 }
 .ideas p,.study-cup p,.panel .garden { margin-inline:auto; text-align:center }
+.js .nature .photos:not(.ready) img { display:none }
+.nature .photos span { grid-row:2 }
 .nature .photos { margin-top:0; grid-template-columns:repeat(6,1fr); grid-auto-rows:clamp(180px,23vw,300px) }
 .nature .photos a { grid-column:span 2 }
 .nature .photos a:nth-child(2),.nature .photos a:nth-child(3) { grid-column:span 4 }
@@ -91,7 +104,7 @@
 .pathway li:nth-child(odd) { flex-direction:row-reverse }
 .pathway li > div { width:42% }
 .pathway li:nth-child(even) div { text-align:right }
-.pathway li img { width:25%; height:auto; max-height:122px; object-fit:contain; margin-inline:auto }
+.pathway li img { width:26%; height:132px; object-fit:contain; margin-inline:auto }
 .pathway li:before,.pathway li:after { content:""; position:absolute; left:50%; transform:translateX(-50%) }
 .pathway li:before { top:-1px; bottom:0; width:calc(2 * var(--bend)); border-right:2px solid var(--edge); border-radius:0 100% 100% 0 / 0 50% 50% 0 }
 .pathway li:nth-child(even):before { transform:translateX(-50%) scaleX(-1) }
@@ -100,6 +113,10 @@
 .pathway li:nth-child(even):after { margin-left:calc(-1 * var(--bend)) }
 .panel .pathway h3 { margin:6px 0; font-size:clamp(23px,2.4vw,32px) }
 .pathway p { margin:0 }
+.pathway li:first-child img { height:110px }
+.pathway li:nth-child(2) img { width:21% }
+.pathway li:nth-child(4) img { height:124px }
+.pathway li:nth-child(6) img { height:118px }
 @supports(animation-timeline:view()) {
   .pathway li > *, .pathway li:before { animation:unfold linear both; animation-timeline:view(); animation-range:entry 0% entry 75% }
   @keyframes unfold { from { opacity:.15; translate:0 14px } }
@@ -127,14 +144,14 @@
   .pathway li { --bend:12px; padding:26px 0 26px 52px; flex-direction:column!important; align-items:flex-start }
   .pathway li > div { width:100%; text-align:left!important }
   .pathway li:before,.pathway li:after { left:16px }
-  .pathway li img { margin:0; width:100px; height:auto }
+  .pathway li:nth-child(n) img { margin:0; width:120px; height:88px }
   .carpet .photos,.nature .photos { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:220px }
   .panel .photos a:nth-child(n) { grid-column:auto; grid-row:auto }
   .carpet .photos a:first-child { grid-row:span 2; padding:4px }
   .carpet .photos a:last-child,.nature .photos a:nth-child(2) { grid-column:span 2 }
   .nature .photos a:first-child { grid-column:span 2 }
   .nature .photos a:last-child { grid-column:span 2 }
-  .ideas label { padding:10px 6px; font-size:12px }
+  .ideas .picker button { font-size:12px }
   .canvas small,.photos span,.posters small { font-size:11px }
   .notes small { font-size:12px }
   .porcelain img { margin:64px 0 }
