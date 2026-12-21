@@ -1,3 +1,11 @@
+// Native lazy loading fetches the kit during the initial tablet render.
+const kit = $(".study .kit");
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  kit.replaceChildren(kit.querySelector("template").content);
+  observer.disconnect();
+}, { rootMargin: "480px" }).observe(kit);
+
 for (const range of all(".mal input[type=range]")) {
   range.oninput = () => range.style.setProperty("--fill", (range.value - range.min) / (range.max - range.min) * 100 + "%");
   range.oninput();

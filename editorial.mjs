@@ -80,20 +80,21 @@ function mahook(t) {
 function nature() {
   return `<section class="ideas"><h3>Where do ideas come from?</h3>
     ${picker("Inspiration", ["Looking at design", "Being in nature"])}
+    <p>I can usually trace the origins of an idea.</p><p>The idea arrives, but I cannot always explain how it found me.</p>
     <div class="canvas" aria-hidden="true">
       <div class="ordered">
-        ${drawing("0 0 600 320", `<g stroke-width="2">
-          <path opacity=".5" d="M163 56C277 56 220 160 343 160M163 160H343M163 264C277 264 220 160 343 160"/>
-          <g fill="var(--raised)"><rect x="22" y="18" width="141" height="76" rx="12"/><rect x="22" y="122" width="141" height="76" rx="12"/><rect x="22" y="226" width="141" height="76" rx="12"/><rect x="343" y="59" width="234" height="202" rx="20"/></g>
-          <g stroke-width="7" stroke-linecap="round"><path d="M80 49H139M80 64H112M411 96H525M411 111H467"/><path opacity=".5" d="M45 161H139M370 165H548"/></g>
-          <g fill="var(--blue-500)" stroke="none"><circle cx="54" cy="56" r="15"/><circle cx="383" cy="103" r="15"/><rect x="43" y="249" width="99" height="30" rx="15"/><rect x="369" y="199" width="182" height="36" rx="18"/></g>
+        ${drawing("0 0 600 320", `<g stroke="var(--text)" stroke-width="2">
+          <path opacity=".4" d="M163 56C277 56 220 160 343 160M163 160H343M163 264C277 264 220 160 343 160"/>
+          <g fill="var(--raised)" stroke="var(--rule)"><rect x="22" y="18" width="141" height="76" rx="12"/><rect x="22" y="122" width="141" height="76" rx="12"/><rect x="22" y="226" width="141" height="76" rx="12"/><rect x="343" y="59" width="234" height="202" rx="20"/></g>
+          <g opacity=".55" stroke-width="7" stroke-linecap="round"><path d="M80 49H139M80 64H112M411 96H525M411 111H467"/><path opacity=".5" d="M45 161H139M370 165H548"/></g>
+          <g fill="var(--text)" fill-opacity=".55" stroke="none"><circle cx="54" cy="56" r="15"/><circle fill="var(--blue-500)" fill-opacity=".8" cx="383" cy="103" r="15"/><rect x="43" y="249" width="99" height="30" rx="15"/><rect fill="var(--blue-500)" fill-opacity=".8" x="369" y="199" width="182" height="36" rx="18"/></g>
           <g fill="var(--raised)"><circle cx="104" cy="161" r="10"/><circle cx="482" cy="165" r="10"/></g>
           <path stroke="white" stroke-width="4" stroke-linecap="round" d="M74 264H111M431 217H489"/>
         </g>`)}
       </div>
       <div class="organic">${img("forest.webp","Autumn in the Hyrcanian forest",1000,689)}<i>✦</i><i>✦</i><i>✦</i></div>
     </div>
-    <p>I can usually trace the origins of an idea.</p><p>The idea arrives, but I cannot always explain how it found me.</p></section>
+  </section>
     <h3>Things I could look at for hours.</h3>${photos(plants)}
     <p class="garden">One day, I'd love to have a garden of my own.</p>
     ${sources({...plants,hills:"Tuscan hills",forest:"Hyrcanian forest"},attribution.nature)}`;

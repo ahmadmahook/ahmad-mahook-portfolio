@@ -1,9 +1,6 @@
 .study.relooq {
   --line: 1px solid var(--rule);
   --tint: color-mix(in srgb, var(--study-accent) 8%, var(--paper));
-  h1 {
-    max-width: 22ch;
-  }
   --study-text: var(--text);
   --study-border: var(--rule);
   .heading small,
@@ -11,20 +8,11 @@
   .impact strong {
     color: var(--study-action);
   }
-  dd,
   tbody th,
   tbody td:nth-child(2),
   .chapter:has(figure) td,
   .modules > div {
     font: 500 14px/1.5 var(--mono);
-  }
-  dd {
-    margin-inline: 0;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
   }
   .chapter {
     margin: clamp(64px, 8vw, 112px) auto 0;
@@ -307,9 +295,6 @@
     letter-spacing: -0.05em;
   }
   @media (max-width: 900px) {
-    dl {
-      grid-template-columns: 1fr 1fr;
-    }
     .modules > div {
       flex-direction: column;
       align-items: start;
@@ -365,10 +350,6 @@
     }
   }
   @media (max-width: 480px) {
-    dl {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
     th,
     td {
       padding: 8px 4px;

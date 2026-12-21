@@ -1,8 +1,9 @@
 export const clarix = {
   metadata: {
+    Role: "Designer",
     Focus: "Product Design, Service Design",
     Team: "3 Designers, 1 Product Manager",
-    Timeframe: "6 weeks",
+    Timeline: "6 weeks",
     "Project type": "Mentored Project",
   },
   discovery: {

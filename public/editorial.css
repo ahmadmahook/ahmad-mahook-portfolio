@@ -61,7 +61,7 @@
 
   pointer-events:none;
 }
-.js .picker:has(button:first-child[aria-pressed=true]) ~ p:last-child,
+.js .picker:has(button:first-child[aria-pressed=true]) ~ p:last-of-type,
 .js .picker:has(button:last-child[aria-pressed=true]) ~ p:first-of-type { display:none }
 html:not(.js) .canvas { aspect-ratio:auto }
 html:not(.js) .canvas > div { position:relative; aspect-ratio:2.3 }

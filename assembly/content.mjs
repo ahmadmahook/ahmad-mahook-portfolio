@@ -44,7 +44,9 @@ const images = {
 
 function picture(key) {
   const [width, height, alt] = images[key];
-  return `<img src="assembly-${key}.${key === "cover" ? "avif" : "webp"}" width="${width}" height="${height}" alt="${alt}" ${key === "cover" ? "" : 'loading="lazy" decoding="async"'}>`;
+  const image = `<img src="assembly-${key}.${key === "cover" ? "avif" : "webp"}" width="${width}" height="${height}" alt="${alt}" ${key === "cover" ? "" : 'loading="lazy" decoding="async"'}>`;
+  if (key !== "kit") return image;
+  return `<div class="kit" style="aspect-ratio:${width}/${height}"><template>${image}</template><noscript>${image}</noscript></div>`;
 }
 
 const stages = [
@@ -97,7 +99,7 @@ export const assembly = {
     Role: "Sole Product Designer & Associate Product Manager",
     Focus: "Service Design & Enterprise UX",
     Team: "Product Manager, Designer, Developers",
-    Timeframe: "Approximately one year",
+    Timeline: "Approximately one year",
     "Project type": "Internal Enterprise Product",
     Platforms: "Desktop & Tablet",
   },

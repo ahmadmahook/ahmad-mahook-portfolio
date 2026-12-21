@@ -9,18 +9,11 @@
   --line: 1px solid var(--rule);
   --wash: color-mix(in srgb, var(--study-accent) 6%, var(--paper));
   --gap: clamp(24px, 4vw, 56px);
-  h1 { max-width: 22ch; }
   figcaption, h2, .statement {
     font-family: "Source Serif 4", Georgia, serif;
     font-weight: 500;
     letter-spacing: -.035em;
   }
-  dl {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-  }
-  dd { margin: 4px 0 0; }
   .landscape {
     position: relative;
     margin: 40px 0 0;
@@ -220,7 +213,6 @@
     }
   }
   @media (max-width: 1000px) {
-    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 700px) {
     .branches { grid-template-columns: 1fr; gap: 12px; padding: 16px 0 0 20px; text-align: left; }
@@ -228,7 +220,6 @@
     .branches::after { display: none; }
     .branches > div { position: relative; }
     .branches > div::before { content: ""; position: absolute; width: 20px; left: -21px; top: 32px; border-top: 1px solid var(--edge); }
-    dl { gap: 16px; font-size: 14px; }
     .split, .pair, .manual, .insights {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -245,9 +236,6 @@
     figcaption span { font-size: max(14px, 3.6cqw); }
   }
   @media (max-width: 480px) {
-    dl { grid-template-columns: 1fr; }
-    dl > div { display: grid; grid-template-columns: 30% 1fr; gap: 12px; }
-    dd { margin: 0; }
   }
 }
 

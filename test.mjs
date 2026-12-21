@@ -248,7 +248,7 @@ try {
               assert.equal(cols, width <= 820 ? 1 : 2);
             }
           } else {
-            assert.equal(await p.locator(".study dl + .alert.warning + .art").count(), current.nda && !current.customStudy ? 1 : 0);
+            assert.deepEqual(await p.locator(".case-header dt").allTextContents(), ["Year", "Role", "Team", "Timeline", "Focus"]);
             assert.equal(await p.locator(".brief[open] .brief-grid > div").count(), 4);
             assert.equal(await p.locator(".brief a").getAttribute("href"), "#story");
             assert.equal(await p.locator("#story").count(), 1);
@@ -275,13 +275,13 @@ try {
             getComputedStyle(study).backgroundColor === getComputedStyle(document.body).backgroundColor,
           ]);
           assert.deepEqual(identity, [
-            assembly ? "#7A5AF8" : "#EF6820", "Inter", assembly ? "Inter" : "Plex", true,
+            assembly ? "#7A5AF8" : "#EF6820", "Inter", "Plex", true,
           ]);
         }
         if (file === "assembly.html") {
-          assert.equal(await p.locator(".study h1").textContent(), "Mobile Assembly Line — From Physical to Digital");
-          assert.equal(await p.locator(".study dl div").count(), 7);
-          assert.equal(await p.locator(".study dl + .alert.warning + .brief[open] + .landscape").count(), 1);
+          assert.equal(await p.locator(".study h1").textContent(), "Mobile Assembly Line: From Physical to Digital");
+          assert.equal(await p.locator(".study dl div").count(), 5);
+          assert.equal(await p.locator(".case-header:has(dl + .alert.warning + .brief[open]) + .landscape").count(), 1);
           assert.equal(await p.locator(".stages > li").count(), 5);
           assert.equal(await p.locator(".stages + .interfaces .pair > div").count(), 2);
           assert.equal(await p.locator(".foundations .pair > div").count(), 2);
@@ -346,7 +346,7 @@ try {
           assert.equal(await p.locator(".compare-frame img:visible").count(), 6);
         }
         if (file === "clarix.html") {
-          assert.equal(await p.locator(".study h1").textContent(), "ClariX \u2014 Protecting Deep Work");
+          assert.equal(await p.locator(".study h1").textContent(), "ClariX: Protecting Deep Work");
           assert.equal(await p.locator(".study dl div").count(), 5);
           assert.equal(await p.locator(".cx-ui > h2").count(), 0);
           assert.equal(await p.locator(".cx-ui > .gallery").count(), 7);
@@ -563,7 +563,7 @@ try {
   assert.equal(await plain.locator(".inventory table:visible").count(), 5);
   assert.equal(await plain.locator(".compare-bar a:visible").count(), 6);
   assert.equal(await plain.locator(".rq-demo input:visible").count(), 9);
-  assert.equal(await plain.locator(".study h1").textContent(), "ReLOOQ — Bringing Order to Complexity");
+  assert.equal(await plain.locator(".study h1").textContent(), "ReLOOQ: Bringing Order to Complexity");
   await plain.close();
   const deep = await browser.newPage({ viewport: { width: 320, height: 800 } });
   await deep.goto(url + "about.html#music");

@@ -1,4 +1,5 @@
 .study.relooq {
+  --case-color: light-dark(#89543d, #deb398);
   --orange-25: #FEFAF5;
   --orange-50: #FEF6EE;
   --orange-100: #FDEAD7;
@@ -21,6 +22,7 @@
 }
 
 .study.assembly {
+  --case-color: light-dark(#635688, #c2b9e2);
   --purple-25: #FAFAFF;
   --purple-50: #F4F3FF;
   --purple-100: #EBE9FE;
@@ -47,9 +49,6 @@
   --mono: var(--study-label);
   accent-color: var(--study-accent);
 
-  dt {
-    color: var(--study-text);
-  }
   section a {
     color: var(--study-action);
   }

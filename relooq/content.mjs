@@ -2,7 +2,7 @@ export const metadata = {
   Role: "Sole Product Designer",
   Focus: "Enterprise UX & Design Systems",
   Team: "5 Developers, 1 Product Manager, 1 Designer",
-  Timeframe: "8 months, January–August 2024",
+  Timeline: "8 months, January–August 2024",
   "Project type": "Internal B2B Product",
 };
 

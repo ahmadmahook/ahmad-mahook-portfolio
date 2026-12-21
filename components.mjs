@@ -110,13 +110,21 @@ function projectSummary({ summary: items, summaryLead, summaryHeadlines }) {
   </details>`;
 }
 
+function caseStudyHeader(p) {
+  const { Role, Team, Timeline, Focus, "Project type": type, Platforms } = p.metadata;
+  const fields = { Year: p.year, Role, Team, Timeline, Focus: [Focus, type, Platforms].filter(Boolean).join(" · ") };
+  return `<div class="case-header">
+    ${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}
+    <h1><span>${esc(p.name)}</span>: ${esc(p.title)}</h1>
+    <p>${p.studyIntro ?? (p.visual === "relooq" ? p.description : p.intro)}</p>
+    <dl>${list(Object.entries(fields), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
+    ${p.nda ? disclosure() : ""}${projectSummary(p)}
+  </div>`;
+}
+
 export function study(p) {
   const id = projectId(p);
-  const title = p.customStudy ? `<span>${p.name}</span> &mdash; ${p.title}` : p.name;
-  const metadata = { Year: p.year, ...(p.metadata || { Focus: p.title }) };
-  const overview = p.customStudy ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
-  return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}${badges(p, false)}<h1>${title}</h1><p>${p.studyIntro ?? (p.visual === "relooq" ? p.description : p.intro)}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
-    ${p.nda ? disclosure() : ""}${overview}${p.summary ? projectSummary(p) : ""}
+  return `<article class="study ${id}">${caseStudyHeader(p)}
     ${p.sections.length ? sections(p.sections).replace(">", ' id="story" tabindex="-1">') : `<p>${c.progress}</p>`}
     ${sections(extraSections[id] || [])}</article>`;
 }

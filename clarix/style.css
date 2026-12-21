@@ -24,38 +24,12 @@
   --cx-panel: var(--project-surface);
   --cx-border: var(--rule);
   --cx-accent: light-dark(#426596, #9cbbe2);
-  --cx-grid: var(--project-pattern);
   --cx-shadow: 0 3px 4px #00000008, 0 12px 16px -6px #0000001a;
   --cx-serif: Fraunces, Georgia, serif;
   --cx-sans: Satoshi, Arial, sans-serif;
   --cx-space: clamp(28px, 4vw, 56px);
   font: 400 clamp(18px, 1.65vw, 24px)/1.5 var(--cx-sans);
   color: var(--cx-ink);
-  background: transparent;
-  isolation: isolate;
-  position: relative;
-  &::before,
-  .cx-block::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-      linear-gradient(to right, var(--cx-grid) 1px, transparent 1px),
-      linear-gradient(var(--cx-grid) 1px, transparent 1px);
-    background-size: clamp(36px, 4.2vw, 60px) clamp(36px, 4.2vw, 60px);
-    mask-image: radial-gradient(
-      ellipse 52% 460px at left top,
-      black,
-      transparent
-    );
-  }
-  &::before {
-    height: 560px;
-    mask-image: radial-gradient(ellipse at 50% 0, black, transparent 77%);
-  }
-  h1,
   h3,
   .cx-title,
   .cx-pairs h4 {
@@ -66,18 +40,9 @@
     max-width: none;
     text-wrap: pretty;
   }
-  h1 {
-    font-size: clamp(32px, 3.95vw, 54px);
-    line-height: 1.4;
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    margin: var(--cx-space) 0 24px;
-  }
-  h1 span,
   .cx-brand h4 {
     font: 700 1em var(--cx-sans);
   }
-  h1 span,
   em,
   .cx-journey strong {
     color: var(--cx-accent);
@@ -90,28 +55,6 @@
     margin: 1em 0 0;
     text-wrap: pretty;
   }
-  .cx-identity::before {
-    content: none;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: auto 1fr 1fr auto auto;
-    gap: 16px clamp(16px, 2.4vw, 40px);
-    @media (max-width: 1100px) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    @media (max-width: 760px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    @media (max-width: 440px) {
-      grid-template-columns: 1fr;
-    }
-
-    margin: 1.6em 0 0;
-    border-color: var(--cx-border);
-    font-size: 0.92em;
-  }
-  dt,
   small {
     font: inherit;
     color: var(--cx-muted);
