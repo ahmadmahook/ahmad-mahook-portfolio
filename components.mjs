@@ -1,4 +1,4 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import {
   copy as c,
   mail,
@@ -12,11 +12,12 @@ import {
   phone,
   topics,
   profiles,
-  attribution,
+
 } from "./content.mjs";
 import { art, chair, illustration } from "./art.mjs";
+import { editorial, landscape } from "./editorial.mjs";
 import { activity } from "./activity.mjs";
-import albums from "./albums.json" with { type: "json" };
+import tracks from "./albums.json" with { type: "json" };
 const list = (items, render) => items.map(render).join("");
 const esc = (s) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -120,43 +121,64 @@ export function resume() {
   return `<article class="resume"><h1>${c.name}</h1><p>${c.role}</p><address>${email} · ${phone} · ${socials.LinkedIn}</address><div class="actions">${button("Print / Save as PDF", "", "secondary", "printer", 'id="print"')}${button("Email me", mail, "ghost", "arrow-up-right")}</div>
 ${list(Object.entries(cv), ([heading, items]) => `<section><h2>${heading}</h2>${Array.isArray(items[0]) ? list(items, ([org, role, date, body]) => `<div><h3>${org}</h3>${role}<small>${date}</small>${body ? `<p>${body}</p>` : ""}</div>`) : tags(items)}</section>`)}</article>`;
 }
-function details({ id, items, link }) {
-  let result = attribution[id] || "";
-  if (id === "journey")
-    result = `<ol>${list(items, (t) => `<li>${t}</li>`)}</ol>`;
-  if (["cinema", "music"].includes(id)) {
-    const music = id === "music";
-    result = `<div class="covers">${list(items, (item, i) => {
-      const img = `<img loading="lazy" width="180" height="${music ? 180 : 270}" src="${music ? "album" : "film"}${i}.webp" alt="">`;
-      return music
-        ? `<a href="${esc(albums[i].url)}">${img}${item}<small>${esc(albums[i].artist)}</small></a>`
-        : `<div>${img}${item}</div>`;
-    })}</div>`;
-  }
-  if (["cinema", "chess"].includes(id))
-    result += `<p class="stat">${esc(activity(id))}</p>`;
-  return (
-    result +
-    (link && profiles[id]
-      ? button(
-          link,
-          profiles[id],
-          id === "music" ? "ghost" : "secondary",
-          "arrow-up-right",
-        )
-      : "")
-  );
-}
 function topicCover({ id, artwork }) {
   if (!artwork) return illustration(id);
   const [width, height] = artwork;
   return `<img class="topic-cover" src="about-${id}.avif" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">`;
 }
 
+function profile({ id, link, play }) {
+  const platform = { music: "Spotify", chess: "Chess.com", cinema: "Letterboxd" }[id];
+  return `<aside class="profile" aria-label="${platform} profile">
+    <img src="pic.webp" alt="" width="560" height="560" loading="lazy">
+    <strong>${c.name}</strong><small>${id === "cinema" ? "ahmadmahook" : platform}</small>
+    ${id === "chess" ? `<p>${esc(activity()).replace(" \u00b7 ", "<br>")}</p>` : ""}
+    ${button(link, profiles[id], "platform", "arrow-up-right")}
+    ${play ? button("Play a game", play, "secondary", "arrow-up-right") : ""}
+  </aside>`;
+}
+
+function collection() {
+  return `<section class="repeat"><svg width="0" height="0" style="position:absolute" aria-hidden="true">${icon("arrow-up-right").replace("<svg ", '<symbol id="outward" ').replace("</svg>", "</symbol>")}</svg><h3>On repeat.</h3>${list(tracks, ({ id, title, artist }) =>
+    `<a href="https://open.spotify.com/track/${id}">
+      <span class="album"><img loading="lazy" width="112" height="112" src="track-${id}.webp" alt=""></span>
+      <span>${esc(title)}<small>${esc(artist)}</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#outward"/></svg>
+    </a>`
+  ) || "<p>No tracks available.</p>"}</section>`;
+}
+
+function gambit() {
+  const files = [..."abcdefgh"];
+  const back = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"];
+  const pieces = list([8, 7, 2, 1], rank => list(files, (file, i) => {
+    const piece = rank === 1 || rank === 8 ? back[i] : "pawn";
+    return `<svg id="${file}${rank}" class="${rank > 4 ? "black" : "white"}" style="grid-area:${9-rank}/${i+1}" viewBox="0 0 24 24"><use href="pieces.svg#${piece}"/></svg>`;
+  }));
+  return `<section class="gambit" aria-label="Queen's Gambit">
+    <h3>Queen's Gambit</h3><p>1. d4 d5 2. c4</p>
+    <div class="board" aria-hidden="true">${pieces}
+      ${list(files, (file,i) => `<span style="grid-area:8/${i+1}">${file}</span><b style="grid-area:${i+1}/1">${8-i}</b>`)}
+    </div>
+    <div class="moves" hidden>${tool("Reset position","rotate-2")}${tool("Previous move","chevron-left")}<output>Starting position</output>${tool("Next move","chevron-right")}</div>
+  </section>`;
+}
+
+function panel(t) {
+  const heading = `<h2 id="${t.id}-title">${topicCover(t)}${t.title}</h2>`;
+  const copy = heading + list(t.body.split("\n"), p => `<p>${p}</p>`);
+  const social = ["music", "chess"].includes(t.id);
+  const intro = `<div class="essay">${copy}</div>`;
+  const body = social
+    ? `<div>${copy}${t.id === "music" ? collection() : gambit()}</div>${profile(t)}`
+    : (t.id === "cinema" ? `<div class="screen">${intro}${profile(t)}</div>` : intro) +
+      (t.id === "nature" ? landscape : "") + editorial[t.id](t);
+  return `<article tabindex="-1" aria-labelledby="${t.id}-title" id="${t.id}" class="panel ${t.id}">${body}</article>`;
+}
+
 export function about() {
   return `<h1>${c.about}</h1><p>${c.stage}</p><div class="topics"><div class="tiles">${list(topics, (t) => `<a href="#${t.id}" class="${t.id}" aria-controls="${t.id}"><span class="picture">${topicCover(t)}</span><span>${t.name}${icon("arrows-maximize")}</span></a>`)}</div>
 ${tool("Minimize topic", "arrows-minimize", "", 'id="close"')}
-${list(topics, (t) => `<article tabindex="-1" id="${t.id}" class="panel ${t.id}"><div class="picture">${illustration(t.id, true)}</div><div><h2>${t.title}</h2>${list(t.body.split("\n"), (p) => `<p>${p}</p>`)}</div><div class="extra">${details(t)}</div></article>`)}</div>`;
+${list(topics, panel)}</div>`;
 }
 export function preview() {
   return `<h1>Components</h1>${list(["small", "", "large"], (size) => `<div class="actions">${list(["primary", "secondary", "accent", "ghost"], (kind) => button(kind, "", kind + " " + size, "arrow-up-right"))}${button("", "", "ghost only " + size, "sun", 'aria-label="Sun"')}</div>`)}<div class="actions">${button("Disabled", "", "", "", "disabled")}${button("Loading", "", "", "loader", 'disabled aria-busy="true"')}<span class="badge">Neutral</span><span class="badge blue">Blue</span></div>${tags(projects[0].tags)}${semanticReview()}<hr>${work(true)}`;

@@ -44,6 +44,7 @@ for (const box of document.querySelectorAll(".comparison")) {
   main.oninput = bar.oninput = (event) => update(event.target.value);
   for (const slider of [main, bar])
     slider.onkeydown = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (
         ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)
       ) {

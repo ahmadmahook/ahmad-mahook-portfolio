@@ -1,5 +1,5 @@
 const images = {
-  cover: [1344, 756, "A lavender road connects a miniature city to a warehouse and its loading dock."],
+  cover: [1672, 941, "A lavender delivery truck at the loading dock of a compact warehouse."],
   card: [720, 540, "A completed retail box with its own barcode."],
   kit: [840, 473, "An open retail box with a phone, charger and accessories laid out beside it."],
   dock: [600, 400, "A delivery truck at the receiving dock."],

@@ -44,7 +44,7 @@ dialog.lightbox {
   z-index:1;
 }
 .lightbox [data-close]:hover {background:#e5e5e5}
-.lightbox [data-close]:focus-visible {outline:2px solid white;outline-offset:3px}
+.lightbox :focus-visible {outline:2px solid var(--neutral-white);outline-offset:3px}
 .lightbox .frame-bar {color:white}
 .lightbox .frame-bar span:not(:empty) {color:#ddd}
 .lightbox .frame-bar button:not([data-close]) {background:#262626;color:white}

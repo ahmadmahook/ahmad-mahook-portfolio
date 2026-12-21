@@ -146,10 +146,11 @@ async function verifyRefinements(p) {
     "0.85s",
   );
   await verifyCards(p);
-  await p.route("**/leaf.webp", (route) => route.abort());
+  await p.route("**/leaf-small.avif", (route) => route.abort());
   await p.goto(url + "about.html#nature");
+  await p.locator(".ideas label").last().click();
   await p.waitForSelector("#nature img[hidden]", { state: "attached" });
-  assert(await p.locator("#nature svg").isVisible());
+  assert(await p.locator("#nature .organic svg").isVisible());
 }
 
 const review = process.env.REVIEW;
@@ -347,7 +348,7 @@ try {
         if (file === "about.html") {
           assert.equal(await p.locator(".tiles .topic-cover").count(), 9);
           assert.equal(await p.locator(".tiles .mahook img").getAttribute("src"), "about-mahook.avif");
-          assert.equal(await p.locator("#mahook .picture img").getAttribute("src"), "iran.svg");
+          assert.equal(await p.locator("#mahook .terrain [role=img]").count(), 1);
           await p.locator(".tiles .topic-cover").evaluateAll(images =>
             Promise.all(images.map(image => image.decode())));
           await p.locator(".tiles a").first().focus();
@@ -496,6 +497,9 @@ try {
   assert(await plain.locator("nav").isVisible());
   await plain.goto(url + "about.html");
   assert.equal(await plain.locator(".panel:visible").count(), 9);
+  assert.equal(await plain.locator(".repeat a").count(), 13);
+  assert.equal(await plain.locator(".board svg").count(), 32);
+  assert.equal(await plain.locator(".moves").isVisible(), false);
   await plain.goto(url + "clarix.html");
   assert.equal(await plain.locator(".gallery .frame").count(), 7);
   assert.equal(await plain.locator(".thumbnails a").count(), 20);
@@ -519,6 +523,27 @@ try {
         .getAttribute("href"),
       profiles.music,
     );
+  await deep.emulateMedia({ reducedMotion: "reduce" });
+  await deep.keyboard.press("Escape");
+  assert(await deep.locator(".tiles .music:focus").count());
+  const musicCard = await deep.locator(".tiles .music").boundingBox();
+  assert(musicCard.y < 800 && musicCard.y + musicCard.height > 56);
+  await deep.locator(".tiles .chess").focus();
+  await deep.keyboard.press("Enter");
+  assert.equal(await deep.locator(".flying").count(), 0);
+  await deep.getByRole("button", { name: "Next move" }).focus();
+  for (const [key, position] of [
+    ["Enter", "1. d4"],
+    ["Space", "1. d4 d5"],
+    ["ArrowRight", "1. d4 d5 2. c4"],
+    ["ArrowRight", "1. d4 d5 2. c4"],
+    ["ArrowLeft", "1. d4 d5"],
+  ]) {
+    await deep.keyboard.press(key);
+    assert.equal(await deep.locator(".moves output").textContent(), position);
+  }
+  await deep.getByRole("button", { name: "Reset position" }).click();
+  assert.equal(await deep.locator(".moves output").textContent(), "Starting position");
   await deep.close();
   const touch = await browser.newPage({
     hasTouch: true,

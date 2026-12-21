@@ -1,23 +1,17 @@
-﻿const $ = (s) => document.querySelector(s),
+const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
-const root = document.documentElement,
-  system = matchMedia("(prefers-color-scheme:dark)");
-
-function theme(dark) {
-  root.dataset.theme = dark ? "dark" : "light";
-  $("#theme").ariaLabel = "Switch to " + (dark ? "light" : "dark") + " mode";
+function updateTheme(t) {
+  syncTheme(t);
+  $("#theme").ariaLabel = "Switch to " + (root.dataset.theme === "dark" ? "light" : "dark") + " mode";
 }
-let manual = !!root.dataset.theme;
-theme(manual ? root.dataset.theme === "dark" : system.matches);
-system.onchange = () => {
-  if (!manual) theme(system.matches);
-};
+const restore = () => updateTheme();
+system.onchange = restore;
+addEventListener("pageshow", restore);
+addEventListener("storage", restore);
+restore();
 $("#theme").onclick = () => {
-  manual = true;
-  theme(root.dataset.theme === "light");
-  try {
-    localStorage.theme = root.dataset.theme;
-  } catch {}
+  updateTheme(root.dataset.theme === "light" ? "dark" : "light");
+  try { localStorage.theme = root.dataset.theme; } catch {}
   tip.hidden = true;
 };
 const menu = $("#menu"),
@@ -32,7 +26,7 @@ document.addEventListener("click", (e) => {
   if (!menu.contains(e.target)) toggle(false);
 });
 document.addEventListener("focusin", (e) => {
-  if (!e.target.closest("header")) toggle(false);
+  if (!links.contains(e.target) && e.target !== menu) toggle(false);
 });
 const tip = document.createElement("span");
 tip.id = "tip";
@@ -80,70 +74,19 @@ for (const dismiss of all(".alert button")) {
   dismiss.hidden = false;
   dismiss.onclick = () => dismiss.closest(".alert").remove();
 }
-const grid = $(".topics"),
-  tiles = all(".tiles a"),
-  close = $("#close");
-let origin, position;
-function topic() {
-  const current = tiles.find((a) => a.hash === location.hash);
-  if (current && !origin) {
-    origin = current;
-    position = scrollY;
-  }
-  grid.classList.toggle("open", !!current);
-  tiles.forEach((a) => {
-    a.ariaExpanded = String(a === current);
-    $(a.hash).hidden = a !== current;
-  });
-  if (current) {
-    const panel = $(current.hash);
-    // Native fragment scrolling can run after focus and font layout.
-    // Align its target with the top of the topic controls too.
-    panel.style.scrollMarginTop = panel.offsetTop + "px";
-    panel.focus({ preventScroll: true });
-    grid.scrollIntoView({ behavior: "instant" });
-  } else if (origin) {
-    origin.focus({ preventScroll: true });
-    scrollTo({ top: position, behavior: "instant" });
-    origin = null;
-  }
-}
-if (grid) {
-  for (const a of tiles)
-    a.onclick = (e) => {
-      if (e.ctrlKey || e.metaKey) return;
-      e.preventDefault();
-      history[origin ? "replaceState" : "pushState"](null, "", a.hash);
-      topic();
-    };
-  close.onclick = () => {
-    history.replaceState(null, "", location.pathname);
-    topic();
-  };
-  addEventListener("hashchange", topic);
-  if (location.hash)
-    addEventListener(
-      "load",
-      () =>
-        requestAnimationFrame(() => {
-          if (origin) grid.scrollIntoView({ behavior: "instant" });
-        }),
-      { once: true },
-    );
-  topic();
-}
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
+  if (e.key === "Escape" && !e.target.closest("dialog")) {
     tip.hidden = true;
     if (links.classList.contains("shown")) {
       toggle(false);
       menu.focus();
-    } else if (origin) close.click();
+      e.preventDefault();
+    }
   }
 });
 
-// Preserve the underlying illustration and the topic text on media errors.
-for (const image of all(".picture img")) {
+// Keep the underlying illustration on media errors.
+for (const image of all(".picture img, .panel img")) {
   const fallback = () => (image.hidden = true);
   image.addEventListener("error", fallback);
   if (image.complete && !image.naturalWidth) fallback();

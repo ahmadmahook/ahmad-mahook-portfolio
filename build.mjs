@@ -1,4 +1,4 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import { renderShare, metadata } from "./share.mjs";
 import { site, copy as c, nav, projects, extraSections } from "./content.mjs";
 import {
@@ -52,7 +52,13 @@ write(
   "mark.svg",
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#171717"/><text x="5" y="33" font-family="Arial,sans-serif" font-weight="700" font-size="33" fill="white">${c.logo}</text></svg>`,
 );
-const image = base + (await renderShare());
+const pieces = ["pawn", "rook", "knight", "bishop", "queen", "king"].map(piece => {
+  const name = piece === "pawn" ? "chess" : "chess-" + piece;
+  const svg = fs.readFileSync("node_modules/@tabler/icons/icons/filled/" + name + ".svg", "utf8");
+  return svg.replace(/<svg[^>]*>/, '<symbol id="' + piece + '" viewBox="0 0 24 24">').replace("</svg>", "</symbol>");
+});
+write("pieces.svg", '<svg xmlns="http://www.w3.org/2000/svg">' + pieces.join("") + '</svg>');
+const previews = await renderShare();
 const pages = {
   index: [c.role, c.intro, home()],
   projects: [nav.projects, c.projects, work()],
@@ -76,14 +82,23 @@ for (const [id, [label, desc, body]] of Object.entries(pages)) {
   const url = base + (id === "index" ? "" : id + ".html"),
     title = c.name + " — " + label;
   const hide = ["404", "components"].includes(id);
+  const { file, alt } = previews[id] ?? previews.index;
   if (!hide) urls.push(url);
   write(
     id + ".html",
     `<!doctype html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${id === "404" ? `<base href="${base}">` : ""}
 <title>${title}</title><meta name="description" content="${desc}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image })}
-<link rel="icon" href="mark.svg"><script>document.documentElement.classList.add("js");try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${project?.galleries || id === "relooq" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "index" ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
+${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image: base + file, alt })}
+<link rel="icon" href="mark.svg"><script>
+const root = document.documentElement, system = matchMedia("(prefers-color-scheme:dark)");
+root.classList.add("js");
+function syncTheme(t) {
+  if (!t) try { t = localStorage.theme } catch {}
+  root.dataset.theme = /^(dark|light)$/.test(t) ? t : system.matches ? "dark" : "light";
+}
+syncTheme();
+</script>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${project?.galleries || id === "relooq" || id === "about" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "about" ? '<link rel="stylesheet" href="about.css"><link rel="stylesheet" href="editorial.css"><script defer src="about.js"></script>' : ""}${id === "index" ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
   );
 }
 write(

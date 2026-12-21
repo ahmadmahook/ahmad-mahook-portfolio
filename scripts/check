@@ -9,10 +9,22 @@ const base =
 if (!process.argv.includes("--live-only")) {
   run(process.execPath, ["build.mjs"], { stdio: "inherit" });
   fs.accessSync("dist/index.html");
+  const previews = new Set();
   for (const file of fs
     .readdirSync("dist")
     .filter((f) => f.endsWith(".html"))) {
     const html = fs.readFileSync("dist/" + file, "utf8");
+    if (!html.includes('content="noindex"')) {
+      const url = base + (file === "index.html" ? "" : file);
+      const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+      if (!image?.startsWith(base + "share-") || previews.has(image) ||
+          !html.includes('name="twitter:image" content="' + image + '"') ||
+          !html.includes('property="og:url" content="' + url + '"') ||
+          !html.includes('rel="canonical" href="' + url + '"'))
+        throw Error("Invalid preview metadata in " + file);
+      fs.accessSync("dist/" + image.slice(base.length));
+      previews.add(image);
+    }
     for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const url = new URL(ref, base);
       if (ref.startsWith("#")) continue;

@@ -29,8 +29,11 @@
   img { display: block; width: 100%; height: auto; }
   figcaption {
     position: absolute;
-    bottom: 8%;
+    top: 50%;
+    transform: translateY(-50%);
     left: 3%;
+    max-width: 37%;
+    text-wrap: balance;
     font-size: 4.4cqw;
     line-height: 1.08;
   }
@@ -240,13 +243,14 @@
     .manual, .manual li { gap: 8px; }
     .manual li { flex-direction: column; align-items: start; }
     .manual .icon { transform: rotate(90deg); }
-    figcaption { font-size: 5.2cqw; max-width: 52%; bottom: 4%; }
+    .landscape { display: flex; flex-direction: column-reverse; overflow: hidden; }
+    .landscape img { width: 155%; align-self: flex-end; }
+    figcaption { position: static; transform: none; max-width: none; font-size: 6.4cqw; text-align: center; }
     figcaption span { font-size: max(14px, 3.6cqw); }
   }
   @media (max-width: 480px) {
     dl { grid-template-columns: 1fr; }
     dl > div { display: grid; grid-template-columns: 30% 1fr; gap: 12px; }
     dd { margin: 0; }
-    figcaption { font-size: max(16px, 5.2cqw); bottom: 5%; text-wrap: balance; }
   }
 }

@@ -1,0 +1,68 @@
+{
+  "cypress": [
+    "https://commons.wikimedia.org/wiki/File:Cypress_of_Abar-Kuh_2024.jpg",
+    "SJabberwocky",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0"
+  ],
+  "plane": [
+    "https://commons.wikimedia.org/wiki/File:Plane_tree_Grove_Tsav_River.jpg",
+    "uncredited",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  "willow": [
+    "https://commons.wikimedia.org/wiki/File:Willow_Salix_babylonica.jpg",
+    "Alvesgaspar",
+    "CC BY 2.5",
+    "https://creativecommons.org/licenses/by/2.5"
+  ],
+  "pomegranate": [
+    "https://commons.wikimedia.org/wiki/File:Pomegranate_Fruit_Setting.jpg",
+    "Sanjay Acharya",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  "jasmine": [
+    "https://commons.wikimedia.org/wiki/File:Jasminum_officinale.JPG",
+    "B.traeger",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0"
+  ],
+  "rose": [
+    "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_19.jpg",
+    "Mostafameraji",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  "narcissus": [
+    "https://commons.wikimedia.org/wiki/File:Narcissus-tazetta-0006a.jpg",
+    "Zachi Evenor",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0"
+  ],
+  "drogba": [
+    "https://commons.wikimedia.org/wiki/File:Didier_Drogba_Champions_League_Winner_2012.jpg",
+    "rayand",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0"
+  ],
+  "weaver": [
+    "https://commons.wikimedia.org/wiki/File:Following_the_Pattern,_Weaver,_Esfahan,_Iran_(14451927066).jpg",
+    "Julia Maudlin from Lake Oswego, Oregon, USA",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0"
+  ],
+  "forest": [
+    "https://commons.wikimedia.org/wiki/File:3615554_%D8%AA%D8%B5%D8%A7%D9%88%DB%8C%D8%B1_%D9%87%D9%88%D8%A7%DB%8C%DB%8C_%D8%AC%D8%A7%D8%AF%D9%87_%D9%87%D8%A7%DB%8C_%D9%BE%D8%A7%DB%8C%DB%8C%D8%B2%DB%8C_%D8%AC%D9%86%DA%AF%D9%84_%D9%87%D8%A7%DB%8C_%D9%87%DB%8C%D8%B1%DA%A9%D8%A7%D9%86%DB%8C.jpg",
+    "Mahsa Safari",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0"
+  ],
+  "knots": [
+    "https://commons.wikimedia.org/wiki/File:Carpet_weaving,_Mahan,_Iran_(1248461911).jpg",
+    "Fulvio Spada from Torino, Italy",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0"
+  ]
+}

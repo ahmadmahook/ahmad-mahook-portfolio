@@ -1,34 +1,22 @@
-﻿import { execFileSync } from "node:child_process";
-import { profiles } from "./content.mjs";
-const sources = {
-  chess: "https://api.chess.com/pub/player/ahmadmahook/stats",
-  cinema: profiles.cinema + "rss/",
-};
-export function activity(id) {
-  if (process.env.REFRESH)
+import { execFileSync } from "node:child_process";
+
+// Chess.com chess_rapid.last, retained for offline builds and API failures.
+const snapshot = { rating: 1274, date: 1797798817 };
+export function activity() {
+  let last = snapshot;
+  if (process.env.REFRESH) {
     try {
-      const data = execFileSync(
-        "curl",
-        ["-A", "Portfolio/1.0", "-fsSL", "--max-time", "8", sources[id]],
-        { encoding: "utf8" },
-      );
-      if (id === "chess") {
-        const { rating, date } = JSON.parse(data).chess_rapid.last;
-        if (Number.isInteger(rating))
-          return `Rapid · ${rating} · ${new Date(date * 1000).toISOString().slice(0, 10)}`;
-      } else {
-        const item = data
-          .split("<item>")
-          .find((row) => row.includes("<letterboxd:watchedDate>"));
-        const title = item.match(/<letterboxd:filmTitle>([^<]+)/)[1],
-          date = item.match(/<letterboxd:watchedDate>([\d-]+)/)[1];
-        return `Watched ${date} · ${title}`;
-      }
+      const data = execFileSync("curl", [
+        "-A", "Portfolio/1.0", "-fsSL", "--max-time", "8",
+        "https://api.chess.com/pub/player/ahmadmahook/stats",
+      ], { encoding: "utf8" });
+      const { rating, date } = JSON.parse(data).chess_rapid.last;
+      if (Number.isInteger(rating) && rating > 0 && Number.isInteger(date) &&
+          date >= last.date && date <= Date.now() / 1000)
+        last = { rating, date };
     } catch {
-      console.warn("Using dated snapshot for", id);
+      console.warn("Using dated Chess.com snapshot");
     }
-  return {
-    chess: "Rapid · 1281 · 2026-12-19",
-    cinema: "Watched 2026-12-15 · Crazy, Stupid, Love.",
-  }[id];
+  }
+  return `Rapid ${last.rating} · Updated ${new Date(last.date * 1000).toISOString().slice(0, 10)}`;
 }

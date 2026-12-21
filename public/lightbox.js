@@ -19,8 +19,9 @@ function showPreview(dialog, opener, restore) {
   };
 }
 
-for (const link of document.querySelectorAll(".study a[href$='.webp']:not(.gallery *)")) {
+for (const link of document.querySelectorAll(".study a[href$='.webp']:not(.gallery *), .photos a")) {
   link.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
     const d = document.createElement("dialog");
     const img = new Image();
@@ -39,6 +40,19 @@ for (const link of document.querySelectorAll(".study a[href$='.webp']:not(.galle
       if (["Enter"," "].includes(e.key)) { e.preventDefault(); img.click(); }
     };
     (document.fullscreenElement || document.body).append(d);
+    if (link.closest(".photos")) {
+      const items = [...link.parentElement.children];
+      let i = items.indexOf(link);
+      d.onkeydown = e => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !["ArrowLeft","ArrowRight"].includes(e.key)) return;
+        e.preventDefault();
+        i = (i + (e.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+        d.classList.remove("zoom");
+        img.ariaPressed = "false";
+        img.src = items[i].href;
+        d.ariaLabel = img.alt = items[i].firstChild.alt;
+      };
+    }
     showPreview(d, link, () => d.remove());
   };
 }

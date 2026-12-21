@@ -214,7 +214,7 @@ export const copy = {
 };
 export const profiles = {
   music:
-    "https://open.spotify.com/user/1l3jvujgze5gvfge5nykmiic2?si=bae1a3a248354ec0",
+    "https://open.spotify.com/user/1l3jvujgze5gvfge5nykmiic2",
   chess: "https://www.chess.com/member/ahmadmahook",
   cinema: "https://letterboxd.com/ahmadmahook/",
   mahook: "https://maps.google.com/?q=33.178444,59.375917",
@@ -225,55 +225,124 @@ export const topics = [
     id: "design",
     artwork: [480, 480],
     name: "Design philosophy",
-    title: "Invisibility is what I strive for.",
-    body:
-      "Japanese minimalism and MUJI taught me to pay attention to everyday objects. Cinema taught me when to stop. When the editing feels natural, I forget there was ever a cut.\nI try to keep my attention on the problem, even when I’m tempted to think about how solving it will make me look. " +
-      copy.closing,
+    title: "Invisibility by intention.",
+    body: "I want to design things that people don't even notice have been designed.\nI first encountered this idea through art, particularly cinema. Beautiful cinematography or editing doesn't always draw attention to itself. Sometimes, its greatest achievement is allowing us to become completely immersed in the story.\nI see a similar quality in Japanese design, particularly in the quiet simplicity of brands like MUJI. Objects that fulfill their purpose without demanding our attention.\nI try to carry this philosophy into my work and my life. To focus less on the picture I'm creating of myself, and more on the problem in front of me.\nInvisibility is something I strive for.",
+    items: [
+      [
+        "A cup",
+        "Something that simply feels natural to hold."
+      ],
+      [
+        "A door handle",
+        "An object that quietly communicates how to use it."
+      ],
+      [
+        "A pencil",
+        "A tool that disappears into the act of creating."
+      ],
+      [
+        "A lamp",
+        "Something we experience through the light it gives."
+      ]
+    ],
   },
   {
     id: "journey",
     artwork: [500, 500],
     name: "My journey",
-    title: "From the track to design.",
-    body: "I studied law because I loved it. Design eventually became the work I wanted to do every day. My MBA is a way to understand the business decisions that shape what we design.",
+    title: "The long way here.",
+    body: "I've always been a dreamer, drawn to many different things. Growing up, I never imagined that my path would eventually lead me to design.\nFrom competitive running to studying law, each chapter introduced me to a different way of looking at the world. Although design has become the most important part of my professional life, I never really stopped being curious about everything else.\nAnd I'm still figuring things out.",
     items: [
-      "Monday, January 17, 2000 · Born at 5 a.m.",
-      "Childhood · Curious and full of stories",
-      "2015–2016 · National junior running medals",
-      "2018 · Started studying law",
-      "2023 · Graduated in law",
-      "2024 · Started working in product design",
-      "2025 · Began my MBA",
-      "Today · Designing, learning and exploring",
+      [
+        "January 2000",
+        "The beginning",
+        "I was born on a Monday morning, January 17, 2000."
+      ],
+      [
+        "Childhood",
+        "A little dreamer",
+        "Growing up between the city and the village, imagining possibilities and discovering the world around me."
+      ],
+      [
+        "2015–2016",
+        "Life on the track",
+        "Competing in middle-distance running and earning one gold and three silver medals."
+      ],
+      [
+        "University",
+        "Studying law",
+        "Following one of my many interests and exploring a different way of thinking."
+      ],
+      [
+        "Career transition",
+        "Finding design",
+        "Discovering a field that brought my curiosity, creativity and desire to solve problems together."
+      ],
+      [
+        "Present",
+        "Thinking beyond design",
+        "Learning more about business and how design contributes to it."
+      ],
+      [
+        "Future",
+        "Still becoming",
+        "There is much more I want to learn, experience and create."
+      ]
     ],
   },
   {
     id: "sports",
     artwork: [520, 520],
     name: "Sports",
-    title: "Blue since seven.",
-    body: "I’ve supported Chelsea since I was seven. Didier Drogba is my favorite player. Even now I remember the 2009 Champions League semifinal and the disappointment of that night.\nOn the track I ran the 800 m and 1,500 m. In 2015 and 2016 I won four national junior medals, one gold and three silver. It’s been a while since I ran regularly. I want to get back to it.",
+    title: "Life on the track.",
+    body: "Running was a big part of my teenage years. I competed in the 800 and 1500 metres, earning four medals in national junior competitions.\nI loved the simplicity of running. There was a starting line, a finishing line, and everything in between depended on what you were willing to give.\nI haven't run competitively for a long time, but I'd love to find my way back to the track someday.",
+    football: [
+      "I've supported Chelsea since I was seven. Over the years, football has given me countless moments of joy, disappointment, and everything in between.",
+      "Didier Drogba remains my favorite player, and one of my most memorable Chelsea matches is the 2009 Champions League semi-final against Barcelona. Not because of how it ended, but because of the performance itself.",
+      "Some attachments stay with you for life."
+    ],
   },
   {
     id: "chess",
     artwork: [490, 490],
     name: "Chess",
-    title: "Every move makes you think.",
-    body: "I discovered chess at 23. I love the hesitation before a move, when I’m trying to imagine all the ways it could play out.\nI play Rapid on Chess.com. My favorite opening is the Queen’s Gambit.",
-    link: "Chess.com · ahmadmahook",
+    title: "The art of thinking ahead.",
+    body: "I discovered chess at 23, a little later than most, and quickly fell in love with it. What draws me in is how a game with such simple rules can offer so much depth.\nChess makes me pause, question my assumptions, and reconsider what seems obvious. There is something beautiful about a game in which every decision changes the possibilities ahead.\nI mostly play rapid games, and the Queen's Gambit is my favorite opening. I'm still learning, which is perhaps what I enjoy most about it.",
+    link: "View my profile",
+    play: "https://www.chess.com/play",
   },
   {
     id: "cinema",
     artwork: [460, 460],
     name: "Cinema",
-    title: "A seat for everyone.",
-    body: "I love character-driven films. My favorite director is Billy Wilder. I admire a film that draws in someone who rarely goes to the movies and still rewards a lifetime of studying cinema. I want that same depth and accessibility in my work.",
-    link: "Letterboxd",
+    title: "The many lives we get to live.",
+    body: "What I love most about cinema is its ability to make us experience lives other than our own. For a couple of hours, we can see the world through someone else's eyes.\nI'm particularly drawn to character-driven films. To me, the best films are those that can be enjoyed by someone who rarely watches movies, while offering just as much to someone who has spent a lifetime studying cinema.\nBilly Wilder is my favorite director for precisely this reason. His films are intelligent, deeply human, and remarkably accessible. There is a quiet mastery in making something so sophisticated feel so effortless.",
+    link: "View my Letterboxd",
     items: [
-      "8½ — Federico Fellini",
-      "Some Like It Hot — Billy Wilder",
-      "The Godfather — Francis Ford Coppola",
-      "Inglourious Basterds — Quentin Tarantino",
+      [
+        "8½",
+        "Federico Fellini",
+        1963,
+        "8-half"
+      ],
+      [
+        "Some Like It Hot",
+        "Billy Wilder",
+        1959,
+        "some-like-it-hot"
+      ],
+      [
+        "The Godfather",
+        "Francis Ford Coppola",
+        1972,
+        "the-godfather"
+      ],
+      [
+        "Inglourious Basterds",
+        "Quentin Tarantino",
+        2009,
+        "inglourious-basterds"
+      ]
     ],
   },
   {
@@ -281,43 +350,35 @@ export const topics = [
     artwork: [520, 475],
     link: "Find me on Spotify",
     name: "Music",
-    title: "Rock for walking.",
-    body: "Jazz helps me focus or unwind. I listen to classical music while I work, too. I keep coming back to Shostakovich and Madrugada. For The Snowstorm, I prefer Vladimir Fedoseyev.\nClassical covers show example recordings.",
-    items: [
-      "Ode to the Mets — The Strokes",
-      "Piano Concerto No. 2, I. Moderato — Sergei Rachmaninoff",
-      "The Gadfly Suite — Dmitri Shostakovich",
-      "The Snowstorm — Georgy Sviridov",
-    ],
+    title: "Life sounds better with music.",
+    body: "Music is one of those things that makes life feel richer. I love how a collection of sounds can express something that words sometimes cannot, change the way we experience an ordinary moment, or bring us back to a place we had almost forgotten.\nI love classical music for its depth, rock for its energy, and jazz for its freedom. I listen to rock when I walk, jazz when I need to focus, and classical music when I work or simply want to slow down.\nSome pieces stay with me for years. I keep coming back to them, and somehow, there is always something new to discover.",
   },
   {
     id: "carpet",
     artwork: [480, 480],
     name: "Art & Iranian carpets",
-    title: "Just look at them.",
-    body: "Some of the most beautiful things on Earth are Iranian carpets. Their patterns, colors, craftsmanship, and astonishing complexity fascinate me.\nArt, in all its forms, is something I'm endlessly curious about.",
+    title: "Some things are beautiful beyond words.",
+    body: "Art has always been something I'm drawn to. There is something extraordinary about the human ability to create beauty, whether through a painting, a piece of architecture, or something as familiar as a carpet.\nIranian carpets are particularly beautiful to me. I love the colors, the intricate patterns, the patience behind every knot — thousands of small details come together in a single piece.\nSometimes, I think the best way to appreciate art is simply to stop trying to explain it and look at it.",
     link: "The Seley Carpet · The Met",
   },
   {
     id: "mahook",
     artwork: [500, 500],
     name: "Mahook",
-    title: "A little moon.",
-    body: "Mahook means little moon. It is also the name of the village where my father was born, and it became part of my family name.\nI've visited the village myself, and its natural surroundings are something I particularly appreciate.",
-    link: "33.178444° N, 59.375917° E",
+    title: "A piece of home.",
+    body: "Mahook is the name of the village where my father was born, and it means “little moon.” I've visited the village myself, and its name has become a small but meaningful part of my identity.",
+    link: "Explore location",
   },
   {
     id: "nature",
     artwork: [470, 470],
     name: "Nature",
     title: "Nature is a miracle.",
-    body: "I can find inspiration in another designer's work or discover an interesting idea on a website. But nature inspires me differently.\nWhen I spend time in nature, ideas emerge in ways I cannot trace. Sometimes I stop and look at the details of a leaf, the shape of a tree, the sky, or the mountains.\nThere is something deeply fascinating about finding inspiration without deliberately searching for it.",
+    body: "I grew up between the city and the village, so nature has been part of my life for as long as I can remember.\nI love watching mountains and the sea, touching the leaves of plants, sitting beneath a tree, and walking through gardens. Something as ordinary as a flower can make me stop and look at it for a surprisingly long time. There is so much life in these seemingly small things.\nNature also influences the way I design. When I look for inspiration in other people's work, I can usually trace where an idea came from. But when I spend time in nature, ideas emerge in ways I cannot explain. I find something particularly beautiful about that.",
   },
 ];
 
 export const attribution = {
-  mahook:
-    '<small>Mahook, South Khorasan Province, Iran · Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>',
   nature:
     '<small><a href="https://commons.wikimedia.org/wiki/File:Taro_leaf_underside,_backlit_by_sun.jpg">Taro leaf underside, backlit by sun</a> by Avenue · Resized WebP · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>',
 };

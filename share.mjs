@@ -1,7 +1,7 @@
 ﻿import { chromium } from "playwright-core";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
-import { copy } from "./content.mjs";
+import { copy, projects, nav } from "./content.mjs";
 import { identity } from "./components.mjs";
 
 const width = 1200,
@@ -51,13 +51,54 @@ h1{font-size:92px;line-height: .99;letter-spacing:-.055em;text-wrap:initial}
     fs.writeFileSync("dist/" + file, data);
     // Older social caches still request the original unversioned URL.
     fs.writeFileSync("dist/share.jpg", data);
-    return file;
+    const previews = {
+      index: { file, alt: `${copy.name}, ${copy.role}. ${copy.headline}` },
+    };
+    const cards = projects.map(p => p.cardArtwork);
+    const objects = ["chess", "music", "cinema"].map(id => "about-" + id + ".avif");
+    const layouts = [
+      ["projects", nav.projects, cards, "Purple phone box, blue focus toggle and terracotta folder"],
+      ["about", "About Me", objects, "Chess, music and cinema"],
+      ["cv", copy.name, [], copy.role],
+      ...projects.map(p => [p.visual, p.name, [p.cardArtwork], {
+        clarix: "Blue focus toggle",
+        relooq: "Terracotta folder",
+        assembly: "Purple phone box",
+      }[p.visual]]),
+    ];
+    for (const [id, title, images, caption] of layouts) {
+      const art = images.map(src =>
+        `<img src="${asset(src, "image/" + src.split(".").pop())}" alt="">`
+      ).join("");
+      await page.setContent(`<!doctype html><meta charset="utf-8"><style>
+${css}
+body{height:630px;display:grid;align-content:center;justify-items:center;gap:24px}
+h1{font-size:68px;line-height:1.04;letter-spacing:-.05em;margin:0}
+p{font:500 24px Plex;color:var(--text);margin:0}
+figure{margin:0;display:flex;align-items:center;justify-content:center}
+img{width:350px;height:290px;object-fit:contain}
+img:only-child{width:540px;height:370px}
+.cv h1{font-size:104px}
+.cv p{font-size:32px}
+</style><body class="${id}">${art ? "<figure>" + art + "</figure>" : ""}
+<h1>${title}</h1><p>${art ? copy.name + " \u00b7 " : ""}${copy.role}</p></body>`);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all([...document.images].map(img => img.decode()));
+      });
+      const jpeg = await page.screenshot({ type: "jpeg", quality: 90 });
+      const hash = createHash("sha256").update(jpeg).digest("hex").slice(0, 12);
+      const filename = `share-${id}-${hash}.jpg`;
+      fs.writeFileSync("dist/" + filename, jpeg);
+      previews[id] = { file: filename, alt: title + " \u2014 " + caption };
+    }
+    return previews;
   } finally {
     await browser.close();
   }
 }
 
-export function metadata({ title, description, url, image }) {
+export function metadata({ title, description, url, image, alt }) {
   const properties = {
     "og:title": title,
     "og:type": "website",
@@ -68,12 +109,12 @@ export function metadata({ title, description, url, image }) {
     "og:image:width": width,
     "og:image:height": height,
     "og:image:type": "image/jpeg",
-    "og:image:alt": `${copy.name}, ${copy.role}. ${copy.headline}`,
+    "og:image:alt": alt,
     "twitter:card": "summary_large_image",
     "twitter:title": title,
     "twitter:description": description,
     "twitter:image": image,
-    "twitter:image:alt": `${copy.name}, ${copy.role}. ${copy.headline}`,
+    "twitter:image:alt": alt,
   };
   return Object.entries(properties)
     .map(

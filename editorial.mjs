@@ -1,0 +1,91 @@
+import credits from "./photography.json" with { type: "json" };
+import { attribution, profiles } from "./content.mjs";
+
+const plants = {
+  cypress: "Persian cypress",
+  plane: "Oriental plane tree (Chenar)",
+  willow: "Weeping willow",
+  pomegranate: "Pomegranate",
+  jasmine: "Jasmine",
+  rose: "Damask rose",
+  narcissus: "Narcissus",
+};
+const rugs = {
+  seley: "The Seley Carpet, Iran",
+  pattern: "Floral motifs around the central medallion",
+  knots: "Knotted wool and warp threads in Mahan",
+  weaver: "A weaver following a pattern in Isfahan",
+};
+const img = (src, alt = "", w = 600, h = w) =>
+  `<img loading="lazy" decoding="async" src="${src}" width="${w}" height="${h}" alt="${alt}">`;
+const photos = set => `<div class="photos">${Object.entries(set).map(([id,label]) =>
+  `<a href="${id}.webp">${img(id+"-small.avif",label)}<span aria-hidden="true">${label}</span></a>`
+).join("")}</div>`;
+function sources(set, extra = "") {
+  return `<details class="credits"><summary>Photography credits</summary><small>Resized and cropped for this page.</small>${Object.entries(set).map(([key,title]) => {
+    const [url,author,license,terms] = credits[key];
+    return `<small><a href="${url}">${title}</a> · ${author} · <a href="${terms}">${license}</a></small>`;
+  }).join("")}${extra}</details>`;
+}
+const drawing = (view, paths) => `<svg aria-hidden="true" viewBox="${view}" fill="none" stroke="currentColor">${paths}</svg>`;
+
+function design(t) {
+  const files = ["about-design.avif","lever.webp","pencil.webp","lamp.webp"];
+  return `<h3>Beautifully ordinary things.</h3><div class="ordinary">${t.items.map(([label,desc],i) =>
+    `<figure>${img(files[i])}<figcaption>${label}<small>${desc}</small></figcaption></figure>`).join("")}</div>
+    <section class="study-cup"><h3>What you notice. What you don't.</h3>
+    <p>You pick it up, drink your tea and put it down.</p>
+    <div class="porcelain">${img(files[0],"Ivory ceramic cup")}
+    <details><summary class="btn secondary"><span>Look a little closer</span><span>Hide details</span></summary>
+    <div class="notes">${drawing("0 0 600 320",'<path d="M248 83L194 54H140M350 129L400 75H455M238 170L184 222H138M337 252L403 270H455"/>')}
+    <div>The rim<small>Comfort when drinking.</small></div><div>The material<small>Texture and warmth.</small></div>
+    <div>The proportions<small>Ease of holding.</small></div><div>The base<small>Stability on a surface.</small></div></div></details></div></section>`;
+}
+function journey(t) {
+  return `<ol class="pathway">${t.items.map(([period,label,body],i) => {
+    const art = ["","about-nature.avif","medals.webp","","about-design.avif","", "about-mahook.avif"][i];
+    return `<li><div><small>${period}</small><h3>${label}</h3><p>${body}</p></div>${art ? img(art,"",300,i===2?100:300) : ""}</li>`;
+  }).join("")}</ol>`;
+}
+function sports(t) {
+  const track = drawing("0 0 500 260",Array.from({length:7},(_,i)=>
+    `<rect x="${10+i*8}" y="${10+i*8}" width="${480-i*16}" height="${240-i*16}" rx="${120-i*8}"/>`).join("")+
+    '<path d="M365 10V58M365 202V250M346 10V58"/><circle cx="365" cy="230" r="7" fill="currentColor"/>');
+  return `<section class="race"><div>${track}<strong>800 m · 1500 m</strong></div>
+    <div>${img("medals.webp","Illustration of one gold and three silver medals",756,252)}
+    <h3>1 gold · 3 silver</h3><small>National junior competitions<br>2015–2016</small></div></section>
+    <section class="football"><div><h3>${img("chelsea.webp","Chelsea FC",44)}Blue since seven.</h3>
+    ${t.football.map(p=>`<p>${p}</p>`).join("")}</div>
+    <figure>${img("drogba-small.webp","Didier Drogba carrying the Champions League trophy",450,614)}
+    <figcaption>Didier Drogba, 2012</figcaption></figure></section>${sources({drogba:"Didier Drogba"})}`;
+}
+function cinema(t) {
+  return `<h3>Four films I always come back to.</h3><div class="posters">${t.items.map(([name,director,year,slug],i)=>
+    `<a href="https://letterboxd.com/film/${slug}/">${img("film"+i+".webp","",240,360)}${name}<small>${director}<br>${year}</small></a>`).join("")}</div>`;
+}
+function mahook(t) {
+  return `<figure class="terrain"><div role="img" aria-label="Topography around Mahook in South Khorasan, Iran. The central marker is at approximately 1,970 metres above sea level."></div>
+    <figcaption>33.178444° N · 59.375917° E <a href="${profiles.mahook}">${t.link} ↗</a></figcaption></figure>
+    <small>20 m contours · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen terrain</a> · SRTM and GMTED2010 courtesy of the U.S. Geological Survey</small>`;
+}
+function nature() {
+  const traces = drawing("0 0 600 260",'<path d="M113 135C210 112 239 34 305 105S480 241 515 121M208 210Q356 178 372 30M80 50C60 212 490 -20 526 212" stroke-dasharray="2 6" stroke-linecap="round"/>');
+  return `<section class="ideas"><h3>Where do ideas come from?</h3>
+    <fieldset><legend>Where do ideas come from?</legend>
+    <label><input type="radio" name="inspiration" checked>Looking at design</label>
+    <label><input type="radio" name="inspiration">Being in nature</label>
+    <div class="canvas"><div class="ordered" aria-hidden="true">${img("about-design.avif","A ceramic cup")}
+    ${drawing("0 0 120 120",'<ellipse cx="60" cy="43" rx="46" ry="19"/><ellipse cx="60" cy="59" rx="41" ry="17"/><ellipse cx="60" cy="75" rx="36" ry="15"/>')}
+    <i></i><small>Reference</small><small>Curves</small><small>Idea</small></div>
+    <div class="organic" aria-hidden="true">${traces}${img("leaf-small.avif","Backlit leaf veins")}${img("jasmine-small.avif","Jasmine petals")}${img("forest-small.avif","Forest canopy")}<i></i></div></div>
+    <p>I can usually trace the origins of an idea.</p><p>The idea arrives, but I cannot always explain how it found me.</p></fieldset></section>
+    <h3>Things I could look at for hours.</h3>${photos(plants)}
+    <p class="garden">One day, I'd love to have a garden of my own.</p>
+    ${sources({...plants,forest:"Hyrcanian forests"},attribution.nature)}`;
+}
+export const editorial = {
+  design, journey, sports, cinema, nature, mahook,
+  carpet: t => photos(rugs) + `<a href="${profiles.carpet}">${t.link} ↗</a>` +
+    sources({weaver:rugs.weaver,knots:rugs.knots},"<small>The Seley Carpet and detail · The Metropolitan Museum of Art, public domain.</small>"),
+};
+export const landscape = img("forest-small.avif","A road winding through Iran’s Hyrcanian forests in autumn",920,634);

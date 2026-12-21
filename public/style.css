@@ -213,6 +213,7 @@ button {
   font: inherit;
 }
 :focus-visible {
+  scroll-margin-block: 72px;
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--edge);

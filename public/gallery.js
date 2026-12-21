@@ -49,6 +49,7 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   next.onclick = () => update(index + 1);
   thumbs.forEach((a, i) => {
     a.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       update(i);
     };
@@ -66,6 +67,7 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   update(0);
 
   gallery.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const i = {
       ArrowLeft: index - 1,
       ArrowRight: index + 1,
@@ -90,6 +92,7 @@ for (const gallery of document.querySelectorAll(".gallery")) {
     }
   };
   expand.onclick = frame.onclick = (e) => {
+    if (e.currentTarget === frame && (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)) return;
     e.preventDefault();
     if (dialog.open) return frame.classList.toggle("zoom");
     const opener = e.currentTarget;
