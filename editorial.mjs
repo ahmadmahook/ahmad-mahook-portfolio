@@ -38,7 +38,7 @@ function design(t) {
     <p>You pick it up, drink your tea and put it down.</p>
     <div class="porcelain">${img(files[0],"Ivory ceramic cup")}
     <details><summary class="btn secondary"><span>Look a little closer</span><span>Hide details</span></summary>
-    <div class="notes">${drawing("0 0 600 320",'<path d="M248 83L194 54H140M350 129L400 75H455M238 170L184 222H138M337 252L403 270H455"/>')}
+    <div class="notes">${drawing("0 0 600 320",'<path pathLength="1" d="M248 83L194 54H140"/><path pathLength="1" d="M350 129L400 75H455"/><path pathLength="1" d="M238 170L184 222H138"/><path pathLength="1" d="M337 252L403 270H455"/>')}
     <div>The rim<small>Comfort when drinking.</small></div><div>The material<small>Texture and warmth.</small></div>
     <div>The proportions<small>Ease of holding.</small></div><div>The base<small>Stability on a surface.</small></div></div></details></div></section>`;
 }
@@ -78,17 +78,25 @@ function mahook(t) {
     <small>20 m contours · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen terrain</a> · SRTM and GMTED2010 courtesy of the U.S. Geological Survey</small>`;
 }
 function nature() {
-  const traces = drawing("0 0 600 260",'<path d="M106 102C211 43 235 146 272 146M310 128Q380 18 467 61M339 161C396 216 474 147 493 175" stroke-dasharray="2 6" stroke-linecap="round"/>');
   return `<section class="ideas"><h3>Where do ideas come from?</h3>
     ${picker("Inspiration", ["Looking at design", "Being in nature"])}
-    <div class="canvas"><div class="ordered" aria-hidden="true">${img("about-design.avif","A ceramic cup")}
-    ${drawing("0 0 120 120",'<ellipse cx="60" cy="43" rx="46" ry="19"/><ellipse cx="60" cy="59" rx="41" ry="17"/><ellipse cx="60" cy="75" rx="36" ry="15"/>')}
-    <i></i><small>Reference</small><small>Curves</small><small>Idea</small></div>
-    <div class="organic" aria-hidden="true">${traces}${img("leaf-small.avif","Backlit leaf veins")}${img("ripples.avif","Overlapping ripples on water",310)}${img("branches.avif","Sunlight filtering through branches",310)}<i></i></div></div>
+    <div class="canvas" aria-hidden="true">
+      <div class="ordered">
+        ${drawing("0 0 600 320", `<g stroke-width="2">
+          <path opacity=".5" d="M163 56C277 56 220 160 343 160M163 160H343M163 264C277 264 220 160 343 160"/>
+          <g fill="var(--raised)"><rect x="22" y="18" width="141" height="76" rx="12"/><rect x="22" y="122" width="141" height="76" rx="12"/><rect x="22" y="226" width="141" height="76" rx="12"/><rect x="343" y="59" width="234" height="202" rx="20"/></g>
+          <g stroke-width="7" stroke-linecap="round"><path d="M80 49H139M80 64H112M411 96H525M411 111H467"/><path opacity=".5" d="M45 161H139M370 165H548"/></g>
+          <g fill="var(--blue-500)" stroke="none"><circle cx="54" cy="56" r="15"/><circle cx="383" cy="103" r="15"/><rect x="43" y="249" width="99" height="30" rx="15"/><rect x="369" y="199" width="182" height="36" rx="18"/></g>
+          <g fill="var(--raised)"><circle cx="104" cy="161" r="10"/><circle cx="482" cy="165" r="10"/></g>
+          <path stroke="white" stroke-width="4" stroke-linecap="round" d="M74 264H111M431 217H489"/>
+        </g>`)}
+      </div>
+      <div class="organic">${img("forest.webp","Autumn in the Hyrcanian forest",1000,689)}<i>✦</i><i>✦</i><i>✦</i></div>
+    </div>
     <p>I can usually trace the origins of an idea.</p><p>The idea arrives, but I cannot always explain how it found me.</p></section>
     <h3>Things I could look at for hours.</h3>${photos(plants)}
     <p class="garden">One day, I'd love to have a garden of my own.</p>
-    ${sources({...plants,hills:"Tuscan hills",ripples:"Water ripples",branches:"Sunlight through trees"},attribution.nature)}`;
+    ${sources({...plants,hills:"Tuscan hills",forest:"Hyrcanian forest"},attribution.nature)}`;
 }
 export const editorial = {
   design, journey, sports, cinema, nature, mahook,

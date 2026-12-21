@@ -1,0 +1,50 @@
+.study #story { scroll-margin-top: 84px }
+.study .brief {
+  --mono: Plex, monospace;
+  margin: 32px 0;
+  padding: clamp(16px,3vw,36px);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--tile);
+  font: 400 16px/1.6 Inter,sans-serif;
+  interpolate-size: allow-keywords;
+}
+.study .brief::details-content {
+  overflow: clip;
+  transition: height .48s var(--ease-out), opacity .36s, content-visibility .48s allow-discrete;
+}
+.study .brief:not([open])::details-content { height:0; opacity:0 }
+.study .brief summary,.brief b,.brief summary span,.brief-end {
+  display:flex; align-items:center; gap:10px;
+}
+.study .brief summary { cursor:pointer; flex-wrap:wrap }
+.brief summary::-webkit-details-marker { display:none }
+.brief strong { font:600 clamp(21px,2.4vw,30px)/1.2 Inter,sans-serif; letter-spacing:-.04em }
+.brief summary span { font:500 12px var(--mono); background:var(--raised); border:1px solid var(--rule); padding:4px 8px; border-radius:24px; gap:6px }
+.brief summary span svg { width:16px; height:16px }
+.brief summary > svg { margin-left:auto; transition:transform .4s var(--ease-out) }
+.brief[open] summary > svg { transform:rotate(180deg) }
+.study .brief p { margin:8px 0 0; color:var(--text); font:inherit; max-width:none; letter-spacing:normal }
+.brief-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px 36px; margin:28px 0 }
+.brief b { font:500 15px var(--mono) }
+.brief b svg { color:var(--study-action,var(--cx-accent)); width:22px }
+.brief-end { border-top:1px solid var(--rule); padding-top:20px; justify-content:space-between; flex-wrap:wrap }
+.study .brief-end p { margin:0 }
+@media(max-width:700px) {
+  .brief-grid { grid-template-columns:1fr; gap:20px }
+  .brief summary span { order:1; margin-right:50% }
+}
+
+.study .brief h2.brief-lead {
+  margin-top:24px;
+  max-width:42ch;
+  font:550 clamp(21px,2.2vw,30px)/1.28 Inter,sans-serif;
+  letter-spacing:-.035em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.study .brief .brief-grid h3 { font:600 18px/1.35 Inter,sans-serif; margin:12px 0 0; color:var(--ink); letter-spacing:-.025em }
+.brief b { font-size:13px; color:var(--text) }
+.brief b svg { width:20px; height:20px }

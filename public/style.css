@@ -1241,11 +1241,6 @@ footer .signature {
 .covers small {
   margin-top: 8px;
 }
-.journey li {
-  border-left: 2px solid var(--line);
-  padding: 12px 20px;
-  list-style: circle;
-}
 @media (max-width: 1000px) {
   :root {
     --width: 92%;
@@ -1545,7 +1540,8 @@ footer .signature {
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  details::details-content {
     transition: none !important;
     animation: none !important;
   }

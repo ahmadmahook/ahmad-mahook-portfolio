@@ -6,12 +6,20 @@ import { renderClariX } from "./clarix/components.mjs";
 export const projects = [
   {
     visual: "assembly",
+    summaryLead: "I connected shift planning, station assignments and barcode scans so teams could trace a phone from its parts to its shipping carton.",
+    summaryHeadlines: ["Paper records split across stations","Mapping the handoffs","One record for each box","Traceability on the line"],
+    galleries: true,
+    summary: [
+      "Operators packed phones by hand. Tracing a missing part meant searching paper records across stations.",
+      "As sole designer and associate product manager, I interviewed managers and operators and mapped each handoff.",
+      "Managers configure one component per station. A tablet shows what to scan next and confirms a match without an extra tap.",
+      "Teams used the system in production to trace individual boxes and see who was assigned to each station.",
+    ],
     cardArtwork: "assembly-card.webp",
     customStudy: true,
     metadata: assembly.metadata,
     studyIntro: assembly.description,
     nda: true,
-    status: "In progress",
     stylesheet: "assembly.css",
     selected: true,
     name: "Mobile Assembly Line",
@@ -32,6 +40,14 @@ export const projects = [
   },
   {
     visual: "clarix",
+    summaryLead: "We designed a browser extension to protect focus when messages and shifting priorities compete for attention.",
+    summaryHeadlines: ["Interruptions broke concentration","Listening across roles","A quieter way to work","A concept ready to test"],
+    summary: [
+      "Messages and changing priorities pulled people away from work before they could settle into it.",
+      "I worked with two other designers and a product manager to understand interruptions through a survey and focus group.",
+      "We designed a browser extension that brings tasks together, filters notifications and lets people set aside time to focus.",
+      "We turned more than 100 ideas into a focused set of interface flows. The effect on burnout remains untested.",
+    ],
     cardArtwork: "clarix-card.webp",
     customStudy: true,
     galleries: true,
@@ -51,10 +67,18 @@ export const projects = [
       "Interaction Design",
       "Productivity & Wellbeing",
     ],
-    sections: [{ component: (tool) => renderClariX(clarix, tool) }],
+    sections: [{ component: (tool, icon) => renderClariX(clarix, tool, icon) }],
   },
   {
     visual: "relooq",
+    summaryLead: "I redesigned how survey authors decide which question an interviewer should ask next.",
+    summaryHeadlines: ["A branch could stall a survey","Watching authors work","Rules authors could edit","More tasks completed independently"],
+    summary: [
+      "Survey authors lost track of files and needed developers to finish branching rules for phone interviews.",
+      "As the first dedicated designer, I watched authors build surveys and asked where they got stuck.",
+      "I designed a shared UI kit, a visual rule builder and a folder hierarchy for finding and organizing surveys.",
+      "Task success in usability testing rose from 58% to 81%. Authors could edit branching rules directly.",
+    ],
     cardArtwork: "relooq-card.webp",
     customStudy: true,
     metadata,
@@ -376,7 +400,7 @@ export const topics = [
     artwork: [470, 470],
     name: "Nature",
     title: "Nature is a miracle.",
-    body: "I grew up between the city and the village, so nature has been part of my life for as long as I can remember.\nI love watching mountains and the sea, touching the leaves of plants, sitting beneath a tree, and walking through gardens. Something as ordinary as a flower can make me stop and look at it for a surprisingly long time. There is so much life in these seemingly small things.\nNature also influences the way I design. When I look for inspiration in other people's work, I can usually trace where an idea came from. But when I spend time in nature, ideas emerge in ways I cannot explain. I find something particularly beautiful about that.",
+    body: "I grew up between the city and the village, so nature has been part of my life for as long as I can remember.\nI love watching mountains and the sea, touching the leaves of plants, sitting beneath a tree, and walking through gardens. Something as ordinary as a flower can make me stop and look at it for a surprisingly long time. There is so much life in these seemingly small things.\nWhen I'm designing a digital product, I often look at other products, explore different interfaces, and collect inspiration. When an idea takes shape, I can usually trace it back to something I've seen.\nNature is different. I might spend an afternoon walking among trees, looking at the mountains, or simply sitting somewhere quiet. Ideas begin to appear, but I can't always tell where they came from. It isn't necessarily something I saw. Perhaps it's something I felt.\nThat is one of the things I love most about nature.",
   },
 ];
 

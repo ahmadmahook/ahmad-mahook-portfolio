@@ -95,14 +95,29 @@ export function alert({ variant = "information", title, description, action, dis
     </div>${dismiss ? `<button type="button" hidden aria-label="Dismiss">${icon("x")}</button>` : ""}</div>`;
 }
 const disclosure = () => alert({ variant: "warning", description: c.nda });
+function projectSummary({ summary: items, summaryLead, summaryHeadlines }) {
+  const title = "Short on time?";
+  const intro = "Here's the short version of what I worked on, how I approached it, and what came out of it.";
+  const end = "If you'd like to know more, here's the full story.";
+  const labels = ["The challenge", "My contribution", "The solution", "The outcome"];
+  const icons = ["target", "user", "layout", "flag"];
+  const words = [title, summaryLead, ...summaryHeadlines, intro, ...labels, ...items, end].join(" ").split(/\s+/).length;
+  return `<details class="brief" open>
+    <summary><strong>${title}</strong><span>${icon("clock")}${Math.ceil(words / 200)} min read</span>${icon("chevron-down")}</summary>
+    <div><h2 class="brief-lead">${esc(summaryLead)}</h2><p>${intro}</p>
+    <div class="brief-grid">${list(items, (item,i) => `<div><b>${icon(icons[i])}${labels[i]}</b><h3>${esc(summaryHeadlines[i])}</h3><p>${esc(item)}</p></div>`)}</div>
+    <div class="brief-end"><p>${end}</p>${button("Continue reading", "#story", "secondary", "arrow-down")}</div></div>
+  </details>`;
+}
+
 export function study(p) {
   const id = projectId(p);
   const title = p.customStudy ? `<span>${p.name}</span> &mdash; ${p.title}` : p.name;
   const metadata = { Year: p.year, ...(p.metadata || { Focus: p.title }) };
   const overview = p.customStudy ? "" : `${art(p)}<p>${p.description}</p>${tags(p.tags)}`;
   return `<article class="study ${id}">${tool("Back to projects", "arrow-left", "projects.html", 'id="back"')}${badges(p, false)}<h1>${title}</h1><p>${p.studyIntro ?? (p.visual === "relooq" ? p.description : p.intro)}</p><dl>${list(Object.entries(metadata), ([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`)}</dl>
-    ${p.nda ? disclosure() : ""}${overview}
-    ${p.sections.length ? sections(p.sections) : `<p>${c.progress}</p>`}
+    ${p.nda ? disclosure() : ""}${overview}${p.summary ? projectSummary(p) : ""}
+    ${p.sections.length ? sections(p.sections).replace(">", ' id="story" tabindex="-1">') : `<p>${c.progress}</p>`}
     ${sections(extraSections[id] || [])}</article>`;
 }
 export const sections = (rows) =>

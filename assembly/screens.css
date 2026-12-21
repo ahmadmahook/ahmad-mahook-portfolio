@@ -1,0 +1,67 @@
+body { background:#f2f4f7 }
+.study.assembly .mal {
+  width:100vw; max-width:none; height:100vh; box-shadow:none; border-radius:0;
+  .rail { display:flex; flex-direction:column; padding:24px 16px }
+  .rail .bottom { margin-top:auto }
+  .rail button svg:last-child:not(:first-child) { width:16px; margin-left:auto }
+  .rail .nested { padding-left:44px }
+  .rail button svg:nth-child(2) { margin-left:auto; width:16px }
+  .rail .rail-size { font-size:18px; font-weight:650; color:var(--primary) }
+  .head,.property,.assign,.component-line,.topline,.progress,.op-heading { display:flex; align-items:center; gap:16px }
+  .head,.progress { justify-content:space-between }
+  .head h4 { font-size:28px; margin-bottom:4px }
+  small,p { color:var(--muted); font:400 15px/1.5 Inter; margin:0 }
+  .search { max-width:380px; margin-right:auto }
+  .sheet,.stats { padding:24px; border:1px solid var(--soft); border-radius:12px; box-shadow:var(--lift) }
+  h5 { margin:0 0 16px; font:600 18px Inter }
+  .stats,.fields,.parts { display:flex; gap:24px }
+  .stats > div,.fields > *,.assign label,.parts > div { flex:1 }
+  .stats svg { vertical-align:middle; margin-right:12px; color:var(--primary) }
+  .stats b { display:block; font-size:32px; margin-top:12px }
+  .bars { height:168px; display:flex; gap:36px; align-items:end; margin:36px 0 32px; background:repeating-linear-gradient(white 0 41px,#eaecf0 41px 42px) }
+  .bars div { flex:1; background:var(--purple-400); position:relative; border-radius:6px 6px 0 0; text-align:center }
+  .bars div:last-child { background:var(--primary) }
+  .bars b,.bars small { position:absolute; width:100%; left:0; top:-24px }
+  .bars small { top:calc(100% + 8px) }
+  .sheet label,.login label { display:grid; gap:8px; font-weight:500; color:var(--text) }
+  .fields { display:grid; grid-template-columns:1fr 1fr }
+  .component-line,.property,.assign { padding:14px 0; border-top:1px solid var(--soft); font-weight:500 }
+  .component-line span,.property span,.op-heading span { margin-left:auto; color:var(--muted); font-weight:400 }
+  .component-line svg,.property svg,.empty-state svg { color:var(--primary) }
+  .assign { padding:10px 0 }
+  .assign b { width:160px }
+  .sheet p { margin:16px 0 }
+  .parts > div { display:grid; text-align:center; justify-items:center; align-content:center; gap:16px; padding:24px 4px; background:#f9fafb; border-radius:12px; color:var(--muted); font-weight:550 }
+  .parts svg { width:40px; height:40px }
+  .picker { position:relative; inset:auto; align-self:start; --segment-width:200px }
+  .picker button { width:200px; height:36px }
+  .empty-state,.wait { margin:auto; text-align:center; color:var(--muted) }
+  .empty-state svg,.wait svg,.login > svg { width:88px; height:88px; margin-bottom:20px; color:var(--primary) }
+  .row-edit { visibility:hidden }
+  &:has(.stats) .row-edit { display:none }
+  &:has(.stats) .sheet { padding-block:16px }
+  tbody tr:nth-child(2) td { background:var(--purple-25) }
+  tbody tr:nth-child(2) .row-edit { visibility:visible; opacity:1 }
+  td[data-label=Status] span,td[data-label=Account] span { color:var(--success-700); background:var(--success-50); border-color:var(--success-200) }
+  &.tablet { max-width:none; display:flex; flex-direction:column; padding:0 40px 40px; gap:28px; font-size:20px }
+  .op-heading { padding:24px 0; letter-spacing:-.02em }
+  .op-heading span { font-size:18px }
+  .topline { color:var(--primary); font-weight:600 }
+  .topline b { color:var(--ink); font-size:32px }
+  .login { width:452px; margin:auto; display:grid; gap:20px }
+  .login > svg,.login h4 { margin:0 auto }
+  .wait svg { width:180px; height:156px; padding:24px; background:var(--purple-50); border-radius:24px }
+  .wait p,.response p { font-size:22px; margin-top:12px }
+  .progress { font-size:24px }
+  .track { height:12px; border-radius:8px; background:var(--soft); overflow:hidden; margin-top:-12px }
+  .track div { background:var(--success-600); height:100% }
+  &.tablet .parts { gap:12px }
+  &.tablet .parts > div { height:196px; font-size:18px }
+  .response { display:flex; gap:24px; padding:32px; align-items:center; flex:1; border-radius:12px }
+  .response svg { width:64px; height:64px }
+  .response h4 { font-size:36px }
+  .parts .active,.active { background:var(--purple-50); color:var(--purple-700); box-shadow:inset 0 0 0 2px var(--primary) }
+  .parts .done,.done { background:var(--success-50); color:var(--success-800) }
+  .wrong { color:var(--error-700); background:var(--error-50) }
+  .parts small,.response p { color:inherit }
+}

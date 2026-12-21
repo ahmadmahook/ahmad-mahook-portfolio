@@ -149,14 +149,20 @@ async function verifyRefinements(p) {
     "0.85s",
   );
   await verifyCards(p);
-  await p.route("**/leaf-small.avif", (route) => route.abort());
+  await p.goto(url + "about.html#journey");
+  assert.equal(await p.locator(".pathway li").count(), 7);
+  assert.deepEqual(await p.locator(".pathway li").first().evaluate(el => [
+    getComputedStyle(el).borderLeftWidth, getComputedStyle(el, "::before").borderRightWidth
+  ]), ["0px","2px"]);
+  await p.route("**/forest.webp", (route) => route.abort());
   await p.goto(url + "about.html#nature");
   const organic = p.getByRole("button", { name: "Being in nature" });
   await organic.focus();
   await p.keyboard.press("Space");
   assert.equal(await organic.getAttribute("aria-pressed"), "true");
   await p.waitForSelector("#nature img[hidden]", { state: "attached" });
-  assert(await p.locator("#nature .organic svg").isVisible());
+  assert.equal(await p.locator("#nature .organic svg").count(), 0);
+  assert(await p.locator("#nature .organic i").first().isVisible());
 }
 
 const review = process.env.REVIEW;
@@ -243,6 +249,9 @@ try {
             }
           } else {
             assert.equal(await p.locator(".study dl + .alert.warning + .art").count(), current.nda && !current.customStudy ? 1 : 0);
+            assert.equal(await p.locator(".brief[open] .brief-grid > div").count(), 4);
+            assert.equal(await p.locator(".brief a").getAttribute("href"), "#story");
+            assert.equal(await p.locator("#story").count(), 1);
             const cols = await p.locator(".related .project-grid").evaluate((el) =>
               getComputedStyle(el).gridTemplateColumns.split(" ").length);
             assert.equal(cols, width < 600 ? 1 : 2);
@@ -272,10 +281,42 @@ try {
         if (file === "assembly.html") {
           assert.equal(await p.locator(".study h1").textContent(), "Mobile Assembly Line — From Physical to Digital");
           assert.equal(await p.locator(".study dl div").count(), 7);
-          assert.equal(await p.locator(".study dl + .alert.warning + .landscape").count(), 1);
+          assert.equal(await p.locator(".study dl + .alert.warning + .brief[open] + .landscape").count(), 1);
           assert.equal(await p.locator(".stages > li").count(), 5);
           assert.equal(await p.locator(".stages + .interfaces .pair > div").count(), 2);
-          assert.equal(await p.locator(".foundations").count(), 0);
+          assert.equal(await p.locator(".foundations .pair > div").count(), 2);
+          assert.equal(await p.locator(".data-grid tbody tr").count(), 24);
+          assert.equal(await p.locator(".flow-group .gallery:visible").count(), 2);
+          assert(await p.locator(".data-grid").evaluate(el =>
+            el.scrollHeight > el.clientHeight && el.scrollWidth === el.clientWidth));
+          if (width === 375 || width === 1440) {
+            await p.locator(".rail-size").press("Enter");
+            await p.locator("[data-view=Paused]").press("Enter");
+            assert.equal(await p.locator("tbody tr:visible").count(), 5);
+            await p.locator('[data-view=""]').press("Enter");
+            await p.locator(".search input").fill("03");
+            assert.equal(await p.locator("tbody tr:visible").count(), 1);
+            await p.locator(".search input").fill("");
+            await p.locator("[data-sort]").first().press("Enter");
+            assert.equal(await p.locator("tbody td").first().innerText(), "Station 24");
+            await p.locator(".filter-anchor button").press("Enter");
+            await p.keyboard.press("ArrowDown");
+            await p.keyboard.press("Escape");
+            assert.equal(await p.locator("tbody tr:visible").count(), 8);
+            const add = p.locator("[data-add]");
+            await add.press("Enter");
+            await p.keyboard.press("Escape");
+            assert(await add.evaluate(el => document.activeElement === el));
+            await add.press("Enter");
+            await p.locator("[name=station]").fill("Test station");
+            await p.locator("[name=station]").press("Enter");
+            assert.equal(await p.locator("tbody tr:visible").count(), 9);
+            assert.equal(await p.locator(".mal-toast b").textContent(), "Station added");
+            assert.equal(await p.locator(".mal-toast > div > div").textContent(), "Test station");
+            await p.locator("[name=scan]").last().press("Space");
+            assert.equal(await p.locator(".scan-state:visible h4").innerText(), "Component mismatch");
+            await p.reload();
+          }
           assert.deepEqual(await p.evaluate(() =>
             [".landscape figcaption", ".following h2", ".statement", ".stages h3"].map(selector =>
               getComputedStyle(document.querySelector(selector)).fontFamily.split(",")[0].replaceAll('"', ""))),
@@ -283,7 +324,7 @@ try {
           assert.equal(await p.locator(".interfaces li").count(), 8);
           assert.equal(await p.locator(".branches h4").count(), 2);
           assert.equal(await p.locator(".record,.setup,.station").count(), 0);
-          assert.equal(await p.locator(".study > .statuses .warning").textContent(), projects[0].status);
+          assert.equal(await p.locator(".study > .statuses .warning").count(), 0);
           assert.equal(await p.locator(".interfaces img").count(), 0);
           if (review && [375, 768, 1440].includes(width))
             await p.locator(".study img").evaluateAll(images => Promise.all(images.map(img => {
@@ -310,9 +351,9 @@ try {
           assert.equal(await p.locator(".cx-ui > h2").count(), 0);
           assert.equal(await p.locator(".cx-ui > .gallery").count(), 7);
           assert.equal(await p.locator(".cx-evidence article").count(), 6);
-          assert.equal(await p.locator(".cx-scenes figure").count(), 5);
+          assert.equal(await p.locator(".cx-journey li").count(), 6);
           assert.equal(await p.locator(".cx details article").count(), 18);
-          assert.equal(await p.locator(".cx > section").count(), 14);
+          assert.equal(await p.locator(".cx-bar").count(), 7);
           assert(await p.evaluate(() =>
             ["Fraunces", "Satoshi"].every((name) =>
               [...document.fonts].some((font) => font.family === name && font.status === "loaded"))));
@@ -516,7 +557,7 @@ try {
   assert.equal(await plain.locator(".gallery .frame").count(), 7);
   assert.equal(await plain.locator(".thumbnails a").count(), 20);
   await plain.goto(url + "relooq.html");
-  assert.equal(await plain.locator(".chapter h2:visible").count(), 18);
+  assert.equal(await plain.locator(".chapter h2:visible").count(), 11);
   assert.equal(await plain.locator(".modules .featured").count(), 2);
   assert.equal(await plain.locator(".impact strong").count(), 4);
   assert.equal(await plain.locator(".inventory table:visible").count(), 5);
@@ -587,7 +628,16 @@ try {
     assert(await opener.evaluate(el => el === document.activeElement));
     assert(Math.abs(y - await touch.evaluate(() => scrollY)) <= 1);
   }
-  await checkPreview(".cx-matrix", () => touch.touchscreen.tap(4, 4));
+  const toggle = touch.locator(".brief summary");
+  await toggle.press("Enter");
+  assert.equal(await toggle.evaluate(el => el.parentNode.open), false);
+  await toggle.press("Space");
+  await touch.locator(".brief a").press("Enter");
+  await touch.waitForURL("**/clarix.html#story");
+  assert.equal(await touch.locator(".cx-stats figure").count(), 4);
+  await touch.locator(".cx-concepts summary").press("Enter");
+  assert.equal(await touch.locator(".cx-concepts article:visible").count(), 18);
+  await touch.locator(".cx-concepts summary").press("Enter");
   const galleries = await touch.locator(".gallery").all();
   assert.equal(galleries.length, 7);
   for (const [i, gallery] of galleries.entries()) {

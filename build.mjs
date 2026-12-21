@@ -21,15 +21,18 @@ for (const file of fs.readdirSync("dist")) fs.unlinkSync("dist/" + file);
 fs.cpSync("public", "dist", { recursive: true });
 for (const file of ["app.js", "about.js", "chairs.js"])
   write(file, fs.readFileSync("public/" + file, "utf8").replace(/^ +/gm, ""));
-fs.copyFileSync("clarix/style.css", "dist/clarix.css");
+write("clarix.css", fs.readFileSync("public/brief.css", "utf8") + "\n" + fs.readFileSync("clarix/style.css", "utf8"));
 for (const name of fs.readdirSync("clarix/assets"))
   fs.copyFileSync("clarix/assets/" + name, "dist/clarix-" + name);
 for (const name of fs.readdirSync("relooq/assets"))
   fs.copyFileSync("relooq/assets/" + name, "dist/rq-" + name);
-write("assembly.css", ["public/project-identities.css", "assembly/style.css"]
+write("assembly.css", ["public/brief.css", "public/project-identities.css", "assembly/style.css", "assembly/components.css"]
   .map(file => fs.readFileSync(file, "utf8")).join("\n"));
-write("relooq.css", ["public/project-identities.css", "relooq/style.css", "relooq/showcase.css"]
+write("relooq.css", ["public/brief.css", "public/project-identities.css", "relooq/style.css", "relooq/showcase.css"]
   .map(file => fs.readFileSync(file, "utf8")).join("\n"));
+fs.cpSync("assembly/assets", "dist", { recursive:true });
+write("assembly.js", fs.readFileSync("assembly/components.js","utf8").replace(/^ +/gm, ""));
+write("assembly-viewer.js", ["public/lightbox.js","public/gallery.js"].map(file => fs.readFileSync(file,"utf8")).join("\n"));
 fs.copyFileSync("relooq/showcase.js", "dist/relooq.js");
 const assets = {
   "inter.woff2":
@@ -100,7 +103,7 @@ function syncTheme(t) {
 }
 syncTheme();
 </script>
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${project?.galleries || id === "relooq" || id === "about" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "about" ? '<link rel="stylesheet" href="about.css"><link rel="stylesheet" href="editorial.css"><script defer src="about.js"></script>' : ""}${["index","about"].includes(id) ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${id === "assembly" ? '<link rel="stylesheet" href="lightbox.css"><link rel="stylesheet" href="gallery.css">' : project?.galleries || id === "relooq" || id === "about" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries && id !== "assembly" ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "assembly" ? '<script defer src="assembly.js"></script>' : ""}${id === "about" ? '<link rel="stylesheet" href="about.css"><link rel="stylesheet" href="editorial.css"><script defer src="about.js"></script>' : ""}${["index","about"].includes(id) ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
   );
 }
 write(

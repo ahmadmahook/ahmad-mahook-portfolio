@@ -146,207 +146,64 @@ export const story = [
     "flag",
     "The Starting Line",
     "Introduction",
-    "On my first day as a product designer, my manager told me something I still remember.",
+    "I still remember my manager’s welcome on my first day as the company’s first dedicated designer.",
     {
       quote:
         "“We will take the water gun from you and put you behind a machine gun.”",
     },
-    "I’d never had an internship or worked in the industry. Now I was the company’s first dedicated designer, responsible for making the call center platform easier to use. To understand a single screen, I often had to follow the work from one team to another.",
-    {
-      emphasis:
-        "A decision in the survey builder could change how an interview unfolded on the phone.",
-    },
+    "I had never worked in the industry. My first challenge was understanding how a decision in the survey builder changed the course of a phone call.",
   ],
   [
     "diagram",
-    "One Platform, Two Experiences",
-    "Product Ecosystem",
-    "The call center used one platform for computer-assisted telephone interviewing (CATI). Administrators prepared surveys and assigned the work. Operators used those surveys during calls. The same questions and routing rules connected both experiences.",
+    "One platform, two experiences",
+    "Product ecosystem",
+    "ReLOOQ supported computer-assisted telephone interviewing. The rules an administrator set for each answer determined which question an operator asked next.",
     { diagram: "apps" },
-  ],
-  [
-    "tree-view",
-    "Understanding the Scale",
-    "Scope of Contribution",
-    "My work ranged from the tools people used to build a survey to the permissions that determined who could change it. Error recovery and the operator experience cut across those workflows.",
+    "My work spanned nine areas. The two highlighted below were where survey authors most often needed help.",
     { diagram: "scope" },
-    "I’ll focus on three contributions here. The unified UI kit gave us a common starting point. Survey logic and survey organization show how that foundation translated into daily work.",
-  ],
-  [
-    "list",
-    "The Story at a Glance",
-    "Summary",
-    {
-      rows: [
-        [
-          "Problem",
-          "Survey authors could start building a survey on their own, then get stuck configuring a branch or finding earlier work.",
-        ],
-        [
-          "Action",
-          "I redesigned the logic flow and folder hierarchy using a shared set of components and interaction patterns.",
-        ],
-        [
-          "Result",
-          "Survey authors could configure logic directly in the interface. In testing, task success rose from 58% to 81%.",
-        ],
-      ],
-    },
-  ],
-  [
-    "building",
-    "Everything You Need to Know Before We Begin",
-    "Context",
-    "The Administration experience included a survey builder for long interviews with many possible paths. The rules set there guided operators through each call.",
-    "The person building the survey had to decide which question came next for each answer. Even a small change meant reasoning through the rest of the interview. Finding the right survey to edit was a challenge in itself.",
-  ],
-  [
-    "document",
-    "What We Already Know",
-    "Existing Evidence",
-    "The team already knew that a complex survey could take hours to prepare. What we needed to understand was where that time went. How much came from writing the questions, and how much came from working around the tool?",
-    {
-      note: "In retrospect, reports on workplace software from Freshworks (2025) and TeamViewer (2026) describe a similar cost to everyday digital friction. Both appeared after this project. Our decisions in 2024 came from watching survey authors work.",
-    },
   ],
   [
     "task",
-    "The First Step",
-    "Baseline Usability Test",
-    "Before changing the interface, I watched survey authors work through existing tasks. I paid particular attention to moments when someone had to leave the tool or ask a developer to step in.",
-    {
-      table: [
-        ["Measure", "Baseline", "What I observed"],
-        [
-          "Task success",
-          "58%",
-          "Some survey authors relied on workarounds or developer help.",
-        ],
-        [
-          "Completion time",
-          "Hours",
-          "Complex surveys demanded sustained work.",
-        ],
-        [
-          "Critical errors",
-          "3–4 per session",
-          "Recovery required intervention in the database.",
-        ],
-        [
-          "Drop-off points",
-          "2",
-          "Survey authors got stuck configuring logic and organizing folders.",
-        ],
-      ],
-    },
-  ],
-  [
-    "list--checked",
-    "Every Voice, Without Influence",
-    "Survey",
-    "I sent a structured questionnaire to the survey team using the very survey builder we were about to redesign. I collected individual responses before the group discussion so everyone could answer without hearing a colleague’s opinion first.",
-    {
-      rows: [
-        ["Most cited difficulty", "Configuring survey logic."],
-        [
-          "Working independently",
-          "Survey authors described needing developer help to finish a branch.",
-        ],
-        [
-          "Finding work",
-          "Difficult folder navigation meant survey authors lost track of surveys.",
-        ],
-      ],
-    },
-  ],
-  [
-    "chat",
-    "Reading Between the Lines",
-    "Focus Group",
-    "In a short, informal discussion, I asked survey authors to walk me through the points where they got stuck. The distinction between starting a task and finishing it mattered. People could begin setting up logic themselves, then hit a condition they couldn’t resolve.",
-    {
-      emphasis:
-        "Survey authors were afraid that editing a live survey would break it.",
-    },
-    "They couldn’t tell how to undo a mistake. Long surveys also made it hard to keep their place. Across hundreds of surveys, losing track of a file could mean doing the same work twice.",
-  ],
-  [
-    "user",
-    "A Deliberate Skip",
-    "Research Methodology",
-    "I skipped formal personas. The survey authors worked a few desks away and shared the same core tasks. When a question came up, I could sit beside someone and see how they handled it. That gave me a way to check assumptions throughout the project.",
+    "Where authors got stuck",
+    "Research",
+    "I watched survey authors use the existing builder, then sent a questionnaire through ReLOOQ itself. Collecting answers before our group discussion let people describe problems independently.",
+    { table: [
+      ["Measure", "Baseline", "What I observed"],
+      ["Task success", "58%", "Authors needed workarounds or developer help."],
+      ["Completion time", "Hours", "Long questionnaires made it easy to lose your place."],
+      ["Critical errors", "3–4 per session", "Some mistakes required a database fix."],
+    ] },
+    "In the discussion, authors explained why they hesitated to edit a live survey. They couldn’t predict which questions a change would affect or how to undo it.",
   ],
   [
     "idea",
-    "Where All Roads Led",
-    "Key Insights",
-    {
-      rows: [
-        [
-          "Survey Logic",
-          "A decision about the next question had become a technical dependency. Survey authors needed to understand and change a branch without asking a developer to finish it.",
-        ],
-        [
-          "Survey Organization",
-          "The cost of a confusing folder structure showed up as duplicate work. People needed a predictable place to put a survey and a reliable way back to it.",
-        ],
-        [
-          "Unified Design Language",
-          "The two experiences had developed different conventions for the same controls. We needed a shared visual language for familiar tasks, from recognizing a field to correcting an error.",
-        ],
-      ],
-    },
+    "Three priorities for the redesign",
+    "Key insights",
+    { rows: [
+      ["Survey logic", "Authors could start a branch but needed a developer to finish it. They needed to see the condition and destination together."],
+      ["Survey organization", "Losing a survey among hundreds of files could mean rebuilding it. Authors needed a predictable folder structure and a reliable way back."],
+      ["Unified design language", "Controls behaved differently across the platform. Both teams needed to recognize field states and recover from errors the same way."],
+    ] },
   ],
   [
     "search",
-    "What the Market Already Solved",
-    "Competitive Analysis",
-    "I looked for familiar patterns that could help survey authors answer two questions.",
-    {
-      rows: [
-        [
-          "Where does this answer lead?",
-          "Typeform and SurveyMonkey showed how visual if/then rules could express a branch in the same terms an interviewer would use.",
-        ],
-        [
-          "Where did I put that survey?",
-          "In Notion, Airtable, Qualtrics and Confluence, I looked at how workspaces, folders and search work together as collections grow.",
-        ],
-      ],
-    },
+    "Patterns worth borrowing",
+    "Competitive analysis",
+    "Typeform and SurveyMonkey showed how to express a branch as a visual if/then rule. I studied how Notion, Airtable, Qualtrics and Confluence paired folder navigation with search as collections grew.",
   ],
   [
     "grid",
     "A Common Language",
     "Design System",
-    "An interviewer and a survey administrator had different tasks. Both needed to recognize a field, understand its state and know what an action would do.",
-    {
-      quote:
-        "Consistency doesn't mean making everything look the same. It means making different things speak the same language.",
-    },
-    "I used IBM Carbon as the basis for a product-specific UI kit. I brought visual foundations, reusable components and common interaction patterns together so developers and I could carry the same decisions across both experiences.",
+    "I used IBM Carbon as the starting point for a shared UI kit. Defining tokens, components and interaction states with developers gave us a consistent way to implement both experiences.",
     { showcase: true },
     { gallery: "kit" },
   ],
   [
     "group",
-    "One Room, Three Lenses, One Shot",
+    "What could authors do on their own?",
     "Ideation",
-    "With a tight deadline, the product manager, technical lead and I met for one workshop. We evaluated each idea from three perspectives.",
-    {
-      rows: [
-        ["Desirability", "Could a survey author finish the task independently?"],
-        [
-          "Feasibility",
-          "Could we support the workflow within the existing platform?",
-        ],
-        [
-          "Viability",
-          "Would the change reduce the operational burden on the business?",
-        ],
-      ],
-    },
-    { venn: true },
+    "In one workshop, the product manager, technical lead and I weighed each idea against three questions. Could authors complete the task independently? Could the platform support it? Would it reduce the need for intervention?",
     { ideas: true },
   ],
   [

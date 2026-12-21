@@ -1,3 +1,36 @@
+import { ProjectVisualSurface, controlSamples, scanner, stationExample } from "./components.mjs";
+import { galleries } from "../gallery.mjs";
+import { administration, operator } from "./flows.mjs";
+
+function presentation(tool) {
+  const group = (name, intro, items) => `<div class="flow-group" id="${name.toLowerCase()}">
+    <h3>${name}</h3><p>${intro}</p>
+    <div class="chips" role="group" aria-label="${name} flows">${items.map(({title}, i) =>
+      `<button type="button" class="btn small secondary" aria-pressed="${i===0}">${title}</button>`).join("")}</div>
+    ${ProjectVisualSurface(galleries(items, tool))}</div>`;
+  return `<section class="flow-picker" id="interfaces">
+    ${heading("Interface reconstructions", "One system. Many moving parts.")}
+    <p>These reconstructed screens use fictional records and credentials. Where historical details are unavailable, the layouts and access examples are illustrative.</p>
+    ${group("Administration","Set up the line, manage accounts and trace a packed box back to its components.",administration)}
+    ${emphasis("Every unnecessary interaction slows down the production line.")}
+    ${group("Operator","After a successful scan, the operator can pack the part and pass the box along. The tablet returns to the next box automatically, with no confirmation to tap.",operator)}
+  </section>`;
+}
+
+function systems(icon) {
+  const layers = [
+    ["adjustments","System configuration","Infrequent changes","Production halls, shifts, roles, permissions and shared reference data"],
+    ["users","Operational management","Regular changes","Operator records, device models, lines, stations and assignments"],
+    ["barcode","Production execution","Continuous activities","Tablet scans, component registrations and production records"],
+  ];
+  return `${heading("Systems thinking","How a setting reaches the line")}
+    <p>I separated decisions by how often they change. Defining a hall or shift once supplies the choices in line setup. A manager can then assign an operator to a station without retyping shared information.</p>
+    ${ProjectVisualSurface(`<ol class="layers">${layers.map(([glyph,title,pace,description],i) =>
+      `<li>${icon(glyph)}<div><h3>${title}</h3><small>${pace}</small></div><p>${description}</p>${i<2?icon("arrow-down"):""}</li>`).join("")}</ol>`)}
+    <h2>One system. Different responsibilities.</h2>
+    <p>People shared an interface. Their role determined which destinations appeared, which records they could see and which actions they could take.</p>
+    ${ProjectVisualSurface(`<div class="access">${[["layout-sidebar","Navigation","Which modules appear?"],["eye","Visibility","Which records are shown?"],["lock","Permissions","Can I view or also edit?"]].map(([glyph,title,body])=>`<div>${icon(glyph)}<h3>${title}</h3><p>${body}</p></div>`).join("")}</div>`,true)}`;
+}
 const images = {
   cover: [1672, 941, "A lavender delivery truck at the loading dock of a compact warehouse."],
   card: [720, 540, "A completed retail box with its own barcode."],
@@ -47,19 +80,19 @@ const chapter = (style, render) => ({
 function blueprint(icon) {
   return `${heading("Service blueprint", "Following the box.")}
     ${emphasis("As the box moves forward, its digital identity becomes more complete.")}
-    <ol class="stages" aria-label="Physical workflow">${stages.map(([image, title, action], i) => `
+    <ol class="stages visual-surface" aria-label="Physical workflow">${stages.map(([image, title, action], i) => `
       <li><div class="stage-index">Physical · 0${i + 1}${i < stages.length - 1 ? icon("arrow-right") : ""}</div>
         ${picture(image)}
         <div><h3>${title}</h3><p>${action}</p></div>
       </li>`).join("")}</ol>
-    <div class="interfaces"><span class="kicker">Digital system</span>
+    <div class="interfaces visual-surface"><span class="kicker">Digital system</span>
       <div class="pair">${roles.map(([symbol, title, tasks]) => `
         <div>${icon(symbol)}<h3>${title}</h3><ul>${list(tasks)}</ul></div>`).join("")}</div>
     </div>`;
 }
 
 export const assembly = {
-  description: "Digitizing production coordination, component tracking and packaging operations within a mobile phone assembly facility.",
+  description: "Tracking phones and accessories from the receiving dock to the shipping carton.",
   metadata: {
     Role: "Sole Product Designer & Associate Product Manager",
     Focus: "Service Design & Enterprise UX",
@@ -69,39 +102,28 @@ export const assembly = {
     Platforms: "Desktop & Tablet",
   },
   sections: [
-    { component: () => `<figure class="landscape">${picture("cover")}<figcaption>From Physical to Digital.<span>A story of a box.</span></figcaption></figure>` },
+    { component: () => `<figure class="landscape visual-surface">${picture("cover")}<figcaption>From Physical to Digital.<span>A story of a box.</span></figcaption></figure>` },
     chapter("split", () => `<div><h2>Every box has a story.</h2>
       <p>A phone and its accessories arrive at the factory separately. At specialized stations, operators place them into a retail box. By the time the box is ready to ship, its record needs to tell us exactly what went inside.</p>
       <p>Teams relied on paper records and spoken instructions. Our job was to connect that physical work to a digital record that could be traced back to a single box.</p>
-      <p class="scope">This release covered production coordination, tracking and packaging. Internal phone hardware assembly and quality assurance were outside its scope.</p></div>${picture("kit")}`),
+      <p class="scope">This release covered production coordination, tracking and packaging. Internal phone hardware assembly and quality assurance were outside its scope.</p></div>${ProjectVisualSurface(picture("kit"))}`),
     chapter("reading", () => `${heading("Context and research", "Understanding the Work Before Designing the Tool")}
-      <p>Over approximately a year, we delivered the product in several versions. I was the sole product designer and associate product manager, working alongside a product manager and developers.</p>
-      <p>I spent much of discovery talking with stakeholders, primarily company managers. Interviews with staff and operators helped me understand how people carried out the work on the line.</p>
-      ${emphasis("Before designing the software, we had to understand the factory.")}`),
+      <p>I interviewed managers about scheduling and traceability. Staff and operators walked me through how they registered parts, packed boxes and handled errors. I used those handoffs to map what each station needed to know.</p>`),
     chapter("paper", icon => `${heading("Existing service", "A Process Held Together by Paper")}
-      <ol class="manual">${["Managers gave assignments verbally", "Operators recorded work on paper", "Staff searched records by hand"].map((item, i) => `<li>${item}${i < 2 ? icon("arrow-right") : ""}</li>`).join("")}</ol>
-      ${emphasis("The production line was physical. Its information was fragmented.")}
-      <div class="insights">${[
-        ["files", "Fragmented information", "Production details were spread across handwritten records."],
-        ["messages", "Manual coordination", "Operators relied on verbal instructions to know where to work and what to do."],
-        ["barcode", "Limited traceability", "Finding the details of an individual product meant piecing together its history."],
-      ].map(([symbol, title, body]) => `<div>${icon(symbol)}<h3>${title}</h3><p>${body}</p></div>`).join("")}</div>`),
-    chapter("redesign", () => `${heading("Service redesign", "Connecting Two Worlds")}
-      <p>We weren't changing how phones were assembled. We were changing how the process was managed, coordinated and recorded.</p>
-      <div class="pair">
-        <div><h3>Physical production</h3><p>Operators still handle the parts, pack the boxes and pass them between stations. They record each component as they work.</p></div>
-        <div><h3>Digital coordination</h3><p>A shared record connects each box to its components as it moves down the line.</p></div>
-      </div>`),
+      <ol class="manual visual-surface violet">${["Managers gave assignments verbally", "Operators recorded work on paper", "Staff searched records by hand"].map((item, i) => `<li>${item}${i < 2 ? icon("arrow-right") : ""}</li>`).join("")}</ol>
+      <p>To trace one phone, staff had to match handwritten entries across stations. Verbal assignments left no shared record of who worked at each station.</p>`),
+    chapter("redesign", () => `${heading("Service redesign", "A record that travels with the box")}
+      <p>We kept the packing sequence intact. Managers assigned operators digitally, and operators scanned each part as they packed it. Each scan added to the same box record.</p>`),
     chapter("following", blueprint),
     chapter("split hierarchy", icon => `<div>${heading("Barcode hierarchy", "Giving Every Box an Identity")}
       <p>Each phone box has its own barcode. Scanning it brings up the product model and the components registered to that box.</p>
       <p>Several finished boxes go into a shipping carton. Its barcode and labels link it to the boxes inside, so an administrator can retrieve the whole group with one lookup.</p>
-      <div class="tree"><span class="kicker">Illustrative carton record</span>
+      <div class="tree visual-surface"><span class="kicker">Illustrative carton record</span>
         <h3>${icon("barcode")} Carton C-018</h3>
         <ul>${list(["Box B-042 · Model A", "Box B-043 · Model A", "Box B-044 · Model A"])}</ul>
-      </div></div>${picture("carton")}`),
+      </div></div>${ProjectVisualSurface(picture("carton"))}`),
     chapter("exceptions", icon => `${heading("Exception handling", "When things don't go as planned")}
-      <div class="decision">
+      <div class="decision visual-surface">
         <h3>Scan component</h3>${icon("arrow-down")}
         <p>Does the component match the expected component?</p>
         <div class="branches">
@@ -109,6 +131,26 @@ export const assembly = {
           <div>${icon("alert-circle")}<h4>No</h4><p>Display a mismatch error. The operator consults the line manager.</p></div>
         </div>
       </div>`),
+    chapter("systems", systems),
+    chapter("foundations", icon => `${heading("Design foundations", "Two working environments")}
+      ${emphasis("The interface had to adapt to the pace of the production line, not the other way around.")}
+      <div class="pair visual-surface violet">
+        <div>${icon("device-desktop")}<h3>Administration — Desktop</h3><p>Managers needed to compare many records at once. Compact tables kept shifts, assignments and errors in view, with precise controls for configuring stations and monitoring production.</p></div>
+        <div>${icon("device-tablet")}<h3>Operator — Tablet</h3><p>Operators had only a glance between scans. Oversized touch targets and large type made the next step easy to find. Immediate, recognizable feedback told them whether to pass the box along or stop for help.</p></div>
+      </div>`),
+    chapter("table-showcase", icon => `${heading("Administration · Component study", "Keeping the list in view")}
+      <p>When checking stations along a line, managers needed to move between nearby records without losing their place. One scrolling list keeps every record available and the column labels in sight.</p>
+      ${ProjectVisualSurface(stationExample(icon))}
+      <p class="demo-note">Fictional records and provisional navigation. Changes last until you reload the page.</p>
+      ${controlSamples()}`),
+    chapter("scanner-showcase", icon => `${heading("Operator · Tablet", "A glance between scans")}
+      <p>On a moving line, the operator needs to know whether to keep packing or ask for help. Large type, a distinct symbol and a short instruction make each state recognizable.</p>
+      ${ProjectVisualSurface(scanner(icon, [
+        ["Ready", "scan", "Ready to scan", "Scan the assigned component.", "ready"],
+        ["Success", "circle-check", "Component registered", "Place it in the box and pass the box to the next station.", "success"],
+        ["Mismatch", "alert-triangle", "Component mismatch", "Stop and check with the line manager.", "error"],
+      ]), true)}`),
+    { component: presentation },
     chapter("impact", () => `${heading("Impact", "What changed on the line")}
       <p>We developed and deployed the product, and teams used it in production.</p>
       <ul>${list([

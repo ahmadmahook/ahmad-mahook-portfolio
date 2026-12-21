@@ -22,14 +22,6 @@ function preview(asset) {
     `<a class="${cls}" href="${src}"><img width="1280" height="800" loading="lazy" decoding="async" src="${src}" alt="${asset.alt}"><span>View full size ↗</span></a>`;
   return `<div class="rq-preview">${variant(asset.src, "plate-day")}${variant(asset.dark, "plate-night")}</div>`;
 }
-function venn() {
-  return `<svg class="venn" role="img" aria-label="The selected ideas combined desirability, feasibility and viability." viewBox="0 0 450 370">
- <defs><clipPath id="need"><circle cx="225" cy="114" r="108"/></clipPath><clipPath id="fit"><circle cx="150" cy="244" r="108"/></clipPath></defs>
- <g stroke="currentColor" fill="currentColor" fill-opacity=".035">
- <circle cx="225" cy="114" r="108"/><circle cx="150" cy="244" r="108"/><circle cx="300" cy="244" r="108"/></g>
- <g clip-path="url(#need)"><g clip-path="url(#fit)"><circle cx="300" cy="244" r="108" fill="var(--study-accent)"/></g></g>
- <g text-anchor="middle" fill="currentColor"><text x="225" y="100">Desirability</text><text x="125" y="270">Feasibility</text><text x="325" y="270">Viability</text></g></svg>`;
-}
 function architecture(type) {
   if (type === "apps")
     return `<div class="architecture"><div class="apps">${experiences.map(([i, title, body]) => `<div>${icon(i)}<h3>${title}</h3><p>${body}</p></div>`).join("")}</div>${foundation}</div>`;
@@ -38,7 +30,6 @@ function architecture(type) {
 function block(item, tool) {
   if (typeof item === "string") return `<p>${item}</p>`;
   if (item.showcase) return showcase(icon);
-  if (item.venn) return venn();
   if (item.ideas)
     return (
       '<div class="ideas">' +

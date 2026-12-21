@@ -250,3 +250,42 @@
     dd { margin: 0; }
   }
 }
+
+.study.assembly .foundations .pair > div { background:var(--study-surface); border:var(--line); padding:24px; border-radius:12px; font-family:Inter,sans-serif }
+.study.assembly .foundations .icon { width:32px; height:32px; margin-bottom:16px }
+.study.assembly .flow-picker { max-width:none; --mono:Plex,monospace }
+.flow-picker .chips { display:none }
+.js .flow-picker .chips { display:flex; flex-wrap:wrap; justify-content:start; gap:8px }
+.flow-picker .chips button { border-radius:6px }
+.study .chips .btn[aria-pressed=true] { background:var(--purple-600); color:white }
+.study.assembly .flow-picker .gallery { margin-top:32px; animation:appear var(--change) var(--ease-out) }
+
+.study.assembly {
+  .systems .visual-surface { margin:32px 0 64px }
+  .layers li,.access > div { background:var(--study-surface); border:var(--line); padding:24px; border-radius:12px }
+  .layers li { display:grid; grid-template-columns:32px 1fr 1.3fr; align-items:center; gap:20px; position:relative }
+  .layers li + li { margin-top:40px }
+  .layers li > svg:last-child { position:absolute; bottom:-32px; left:calc(50% - 12px) }
+  .layers small { color:var(--study-action); font:500 13px Plex,monospace }
+  .systems h3 { font-size:20px }
+  .systems .visual-surface p { margin:0; font-size:16px }
+  .access { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+  .access h3 { margin:12px 0 8px }
+  .flow-group { margin-top:56px; scroll-margin-top:84px }
+  .flow-group > h3 { font-size:clamp(28px,3vw,40px) }
+  .flow-group > p,.flow-picker > p { max-width:68ch }
+  .flow-picker .chips { margin-top:24px }
+  .flow-picker .gallery { margin:0; max-width:none }
+  .gallery > p { font-size:16px; max-width:72ch; margin-top:8px }
+  .gallery .thumbnails [aria-current=true] { border-color:var(--study-accent); box-shadow:0 0 0 2px var(--study-accent) }
+  .gallery .frame-bar .btn { flex:none }
+  .flow-picker .statement { margin-top:72px }
+  .flow-picker .statement + .flow-group { margin-top:32px }
+  .flow-group .visual-surface { padding:clamp(12px,2.4vw,32px) }
+  @media(max-width:700px) {
+    .layers li,.access { grid-template-columns:1fr; gap:12px }
+    .layers li,.access > div { padding:16px }
+    .flow-group .gallery > h3 { font-size:21px }
+  }
+}
+html:not(.js) .assembly .gallery + .gallery { margin-top:48px }
