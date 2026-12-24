@@ -8,9 +8,7 @@ import {
   chairs,
   projects,
   extraSections,
-  cv,
-  email,
-  phone,
+  cv, profile as bio,
   topics,
   profiles,
 
@@ -58,7 +56,7 @@ const projectId = (p) => p.id || p.visual;
 export function work(home = false) {
   return `<section id="work"><${home ? "h2" : "h1"}>${home ? c.selected : nav.projects + "."}</${home ? "h2" : "h1"}><p>${home ? c.work : c.projects}</p>
 ${list(
-  projects.filter((p) => !home || p.selected).sort((a, b) => b.year - a.year),
+  projects.filter((p) => !home || p.selected),
   (p) =>
     `<article class="project"><div class="row"><div><small>${p.name} · ${p.year}</small><${home ? "h3" : "h2"} class="project-title">${p.title}${badges(p)}</${home ? "h3" : "h2"}></div>${button("Explore", projectId(p) + ".html", "secondary", "arrow-up-right", `aria-label="Explore ${p.name}"`)}</div><div class="inside"><div><${home ? "h4" : "h3"}>${p.intro}</${home ? "h4" : "h3"}><p>${p.description}</p>${tags(p.tags)}</div>${art(p)}</div></article>`,
 )}</section>`;
@@ -97,14 +95,13 @@ export function alert({ variant = "information", title, description, action, dis
 const disclosure = () => alert({ variant: "warning", description: c.nda });
 function projectSummary({ summary: items, summaryLead, summaryHeadlines }) {
   const title = "Short on time?";
-  const intro = "Here's the short version of what I worked on, how I approached it, and what came out of it.";
   const end = "If you'd like to know more, here's the full story.";
   const labels = ["The challenge", "My contribution", "The solution", "The outcome"];
   const icons = ["target", "user", "layout", "flag"];
-  const words = [title, summaryLead, ...summaryHeadlines, intro, ...labels, ...items, end].join(" ").split(/\s+/).length;
-  return `<details class="brief" open>
-    <summary><strong>${title}</strong><span>${icon("clock")}${Math.ceil(words / 200)} min read</span>${icon("chevron-down")}</summary>
-    <div><h2 class="brief-lead">${esc(summaryLead)}</h2><p>${intro}</p>
+  const words = [title, summaryLead, ...summaryHeadlines, ...labels, ...items, end].join(" ").split(/\s+/).length;
+  return `<details class="brief">
+    <summary><strong>${title}<small>The essentials, in a minute.</small></strong><span>${icon("clock")}${Math.ceil(words / 200)} min read</span>${icon("chevron-down")}</summary>
+    <div><h2 class="brief-lead">${esc(summaryLead)}</h2>
     <div class="brief-grid">${list(items, (item,i) => `<div><b>${icon(icons[i])}${labels[i]}</b><h3>${esc(summaryHeadlines[i])}</h3><p>${esc(item)}</p></div>`)}</div>
     <div class="brief-end"><p>${end}</p>${button("Continue reading", "#story", "secondary", "arrow-down")}</div></div>
   </details>`;
@@ -153,13 +150,14 @@ export function home() {
 <section class="thinking"><h2>${c.philosophy}</h2><p>${c.example}</p><div class="demo">${picker("Chair design", chairs.map(([name]) => name))}<div aria-live="polite">${list(chairs, ([name, title, body, end], i) => `<article><div>${chair(i)}</div><div><h3>${title}</h3><p>${body}</p><strong>${end}</strong></div></article>`)}</div></div><h3>${c.closing}</h3><p>${c.why}</p></section>${work(true)}`;
 }
 export function resume() {
-  return `<article class="resume"><h1>${c.name}</h1><p>${c.role}</p><address>${email} · ${phone} · ${socials.LinkedIn}</address><div class="actions">${button("Print / Save as PDF", "", "secondary", "printer", 'id="print"')}${button("Email me", mail, "ghost", "arrow-up-right")}</div>
+  return `<article class="resume"><h1>${c.name}</h1><p>${c.role}</p><div class="actions">${button("Print / Save as PDF", "", "secondary", "printer", 'id="print"')}${button("Email me", mail, "ghost", "arrow-up-right")}</div>
+<section><h2>Professional Summary</h2><p>${bio}</p></section>
 ${list(Object.entries(cv), ([heading, items]) => `<section><h2>${heading}</h2>${Array.isArray(items[0]) ? list(items, ([org, role, date, body]) => `<div><h3>${org}</h3>${role}<small>${date}</small>${body ? `<p>${body}</p>` : ""}</div>`) : tags(items)}</section>`)}</article>`;
 }
 function topicCover({ id, artwork }) {
   if (!artwork) return illustration(id);
   const [width, height] = artwork;
-  return `<img class="topic-cover" src="about-${id}.avif" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">`;
+  return `<img class="topic-cover" src="${id === "carpet" ? "carpet-tile" : "about-"+id}.avif" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">`;
 }
 
 function profile({ id, link, play }) {
@@ -202,7 +200,7 @@ function panel(t) {
   const heading = `<h2 id="${t.id}-title">${topicCover(t)}${t.title}</h2>`;
   const copy = heading + list(t.body.split("\n"), p => `<p>${p}</p>`);
   const social = ["music", "chess"].includes(t.id);
-  const intro = `<div class="essay">${copy}</div>`;
+  const intro = `<div class="essay">${copy}${t.illustration || ""}</div>`;
   const body = social
     ? `<div>${copy}${t.id === "music" ? collection() : gambit()}</div>${profile(t)}`
     : (t.id === "cinema" ? `<div class="screen">${intro}${profile(t)}</div>` : intro) +

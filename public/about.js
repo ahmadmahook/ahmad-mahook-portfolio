@@ -36,9 +36,9 @@ function topic() {
   const source = current ? !origin && current.querySelector("img") : origin && $(".panel:not([hidden]) h2 img");
   const from = source?.naturalWidth && !matchMedia("(prefers-reduced-motion: reduce)").matches
     ? bounds(source) : null;
-  if (current && !origin) {
+  if (current) {
+    if (!origin) position = scrollY;
     origin = current;
-    position = scrollY;
   }
   grid.classList.toggle("open", !!current);
   tiles.forEach((a) => {

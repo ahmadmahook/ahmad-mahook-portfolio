@@ -19,8 +19,11 @@ const write = (name, data) => fs.writeFileSync("dist/" + name, data);
 fs.mkdirSync("dist", { recursive: true });
 for (const file of fs.readdirSync("dist")) fs.unlinkSync("dist/" + file);
 fs.cpSync("public", "dist", { recursive: true });
-for (const file of ["app.js", "about.js", "chairs.js"])
+for (const file of ["style.css", "about.css", "editorial.css", "lightbox.css"])
+  write(file, fs.readFileSync("public/" + file, "utf8").replace(/^[ \t]+|(?<=[;{])\s+|\s+(?=})/gm, ""));
+for (const file of ["app.js", "about.js", "chairs.js", "details.js"])
   write(file, fs.readFileSync("public/" + file, "utf8").replace(/^ +/gm, ""));
+write("details.css", ["public/brief.css","public/details.css"].map(file => fs.readFileSync(file,"utf8")).join("\n"));
 write("clarix.css", fs.readFileSync("public/brief.css", "utf8") + "\n" + fs.readFileSync("clarix/style.css", "utf8"));
 for (const name of fs.readdirSync("clarix/assets"))
   fs.copyFileSync("clarix/assets/" + name, "dist/clarix-" + name);
@@ -80,19 +83,23 @@ const pages = {
     "<h1>Page not found.</h1>" + button("Home", "./"),
   ],
 };
-for (const p of projects) pages[p.id || p.visual] = [p.visual === "relooq" || p.visual === "assembly" ? p.name + " — " + p.title : p.name, p.studyIntro ?? p.intro, study(p)];
+for (const p of projects) pages[p.id || p.visual] = [
+  p.metaTitle || p.name + " — " + p.title + " · " + c.role,
+  p.metaDescription || p.summaryLead,
+  study(p),
+];
 const urls = [];
 for (const [id, [label, desc, body]] of Object.entries(pages)) {
   const project = projects.find((p) => (p.id || p.visual) === id);
   const url = base + (id === "index" ? "" : id + ".html"),
     title = c.name + " — " + label;
   const hide = ["404", "components"].includes(id);
-  const { file, alt } = previews[id] ?? previews.index;
+  const { file, alt } = project ? previews[id] : previews[id] ?? previews.index;
   if (!hide) urls.push(url);
   write(
     id + ".html",
     `<!doctype html><html lang="en" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${id === "404" ? `<base href="${base}">` : ""}
-<title>${title}</title><meta name="description" content="${desc}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+<title>${title}</title><meta name="description" content="${desc.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}">${hide ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 ${metadata({ title, description: id === "index" ? c.shareDescription : desc, url, image: base + file, alt })}
 <link rel="icon" href="mark.svg"><script>
 const root = document.documentElement, system = matchMedia("(prefers-color-scheme:dark)");
@@ -103,7 +110,7 @@ function syncTheme(t) {
 }
 syncTheme();
 </script>
-<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${id === "assembly" ? '<link rel="stylesheet" href="lightbox.css"><link rel="stylesheet" href="gallery.css">' : project?.galleries || id === "relooq" || id === "about" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries && id !== "assembly" ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "assembly" ? '<script defer src="assembly.js"></script>' : ""}${id === "about" ? '<link rel="stylesheet" href="about.css"><link rel="stylesheet" href="editorial.css"><script defer src="about.js"></script>' : ""}${["index","about"].includes(id) ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`,
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mono500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${project?.stylesheet ? `<link rel="stylesheet" href="${project.stylesheet}">` : ""}${id === "assembly" ? '<link rel="stylesheet" href="lightbox.css"><link rel="stylesheet" href="gallery.css">' : project?.galleries || id === "relooq" || id === "about" ? '<link rel="stylesheet" href="lightbox.css"><script defer src="lightbox.js"></script>' : ""}${project?.galleries && id !== "assembly" ? '<link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script>' : ""}${body.includes('class="comparison"') ? '<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>' : ""}${id === "relooq" ? '<script defer src="relooq.js"></script>' : ""}<script defer src="app.js"></script>${id === "details" ? '<script defer src="details.js"></script>' : ""}${id === "assembly" ? '<script defer src="assembly.js"></script>' : ""}${id === "about" ? '<link rel="stylesheet" href="about.css"><link rel="stylesheet" href="editorial.css"><script defer src="about.js"></script>' : ""}${["index","about"].includes(id) ? '<script defer src="chairs.js"></script>' : ""}</head><body>${header(project ? "projects" : id)}<main id="main" class="${id}">${body}${project ? related(project) : sections(extraSections[id] || [])}</main>${footer}</body></html>`.replace(/<a\b(?![^>]*\btarget=)([^>]*?\bhref=["']https?:\/\/)/gi, '<a target="_blank" rel="noopener noreferrer"$1'),
   );
 }
 write(

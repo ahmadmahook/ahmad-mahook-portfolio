@@ -57,14 +57,10 @@ h1{font-size:92px;line-height: .99;letter-spacing:-.055em;text-wrap:initial}
     const cards = projects.map(p => p.cardArtwork);
     const objects = ["chess", "music", "cinema"].map(id => "about-" + id + ".avif");
     const layouts = [
-      ["projects", nav.projects, cards, "Purple phone box, blue focus toggle and terracotta folder"],
+      ["projects", nav.projects, cards, "Phone box, precision caliper, survey folder and focus toggle"],
       ["about", "About Me", objects, "Chess, music and cinema"],
       ["cv", copy.name, [], copy.role],
-      ...projects.map(p => [p.visual, p.name, [p.cardArtwork], {
-        clarix: "Blue focus toggle",
-        relooq: "Terracotta folder",
-        assembly: "Purple phone box",
-      }[p.visual]]),
+      ...projects.map(p => [p.id || p.visual, p.name, [p.cardArtwork], p.previewAlt || p.name]),
     ];
     for (const [id, title, images, caption] of layouts) {
       const art = images.map(src =>
@@ -77,6 +73,7 @@ h1{font-size:68px;line-height:1.04;letter-spacing:-.05em;margin:0}
 p{font:500 24px Plex;color:var(--text);margin:0}
 figure{margin:0;display:flex;align-items:center;justify-content:center}
 img{width:350px;height:290px;object-fit:contain}
+figure:has(img:nth-child(4)) img{width:274px}
 img:only-child{width:540px;height:370px}
 .cv h1{font-size:104px}
 .cv p{font-size:32px}

@@ -48,3 +48,8 @@
 .study .brief .brief-grid h3 { font:600 18px/1.35 Inter,sans-serif; margin:12px 0 0; color:var(--ink); letter-spacing:-.025em }
 .brief b { font-size:13px; color:var(--text) }
 .brief b svg { width:20px; height:20px }
+
+.brief strong small { display:block; margin-top:4px; font:400 14px/1.5 Inter,sans-serif; letter-spacing:normal; color:var(--text) }
+.study .brief .brief-grid h3, .study .brief b, .study .brief b svg {
+  color:var(--case-color,var(--cx-accent));
+}

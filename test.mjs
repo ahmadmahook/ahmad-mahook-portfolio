@@ -15,7 +15,7 @@ const browser = await chromium.launch({
   channel: "chrome",
   args: ["--remote-debugging-port=9228"],
 });
-const url = "http://127.0.0.1:4174/";
+const url = "http://127.0.0.1:" + (process.env.PORT || 4174) + "/";
 async function verifySurfaces(p, dark) {
   const cards = await p.locator(".project, .related-card").evaluateAll((nodes) =>
     nodes.map((card) => {
@@ -249,12 +249,16 @@ try {
             }
           } else {
             assert.deepEqual(await p.locator(".case-header dt").allTextContents(), ["Year", "Role", "Team", "Timeline", "Focus"]);
+            assert.match(await p.locator(".brief summary").textContent(), /The essentials, in a minute\.\s*1 min read/);
+            assert.equal(await p.locator(".brief[open]").count(), 0);
+            await p.locator(".brief summary").click();
             assert.equal(await p.locator(".brief[open] .brief-grid > div").count(), 4);
             assert.equal(await p.locator(".brief a").getAttribute("href"), "#story");
             assert.equal(await p.locator("#story").count(), 1);
             const cols = await p.locator(".related .project-grid").evaluate((el) =>
               getComputedStyle(el).gridTemplateColumns.split(" ").length);
-            assert.equal(cols, width < 600 ? 1 : 2);
+            assert.equal(cols, projects.length - 1);
+            if (width <= 390) assert(await p.locator(".related .project-grid").evaluate(el => el.scrollWidth > el.clientWidth));
             assert.equal(await p.locator(".related a").count(), projects.length - 1);
             for (const project of projects.filter(item => item !== current)) {
               const target = (project.id || project.visual) + ".html";
@@ -342,6 +346,7 @@ try {
           await p.click("#theme");
           assert.equal(await scheme(), colorScheme);
           assert.equal(await p.locator(".ideas > div").count(), 7);
+          assert.equal(await p.locator(".decisions, .marked").count(), 0);
           assert.equal(await p.locator(".comparison").count(), 3);
           assert.equal(await p.locator(".compare-frame img:visible").count(), 6);
         }
@@ -423,7 +428,7 @@ try {
           assert(
             await p
               .locator(".tiles a")
-              .first()
+              .last()
               .evaluate((a) => a === document.activeElement),
           );
         }
@@ -505,7 +510,8 @@ try {
         );
         await p.goto(url + "cv.html");
         await p.emulateMedia({ media: "print" });
-        assert(await p.locator("address").isVisible());
+        assert.equal(await p.locator(".resume address").count(), 0);
+        assert.equal(await p.locator(".resume h2").first().textContent(), "Professional Summary");
         assert(!(await p.locator("header").isVisible()));
         const pdf = await p.pdf({ preferCSSPageSize: true });
         console.log(
@@ -629,10 +635,9 @@ try {
     assert(Math.abs(y - await touch.evaluate(() => scrollY)) <= 1);
   }
   const toggle = touch.locator(".brief summary");
-  await toggle.press("Enter");
   assert.equal(await toggle.evaluate(el => el.parentNode.open), false);
   await toggle.press("Space");
-  await touch.locator(".brief a").press("Enter");
+  await touch.locator(".brief[open] a").tap();
   await touch.waitForURL("**/clarix.html#story");
   assert.equal(await touch.locator(".cx-stats figure").count(), 4);
   await touch.locator(".cx-concepts summary").press("Enter");
@@ -671,6 +676,21 @@ try {
   assert.equal(await comparison.locator("input").first().inputValue(), "100");
   await comparison.locator(".center").tap();
   assert.equal(await comparison.locator("input").last().inputValue(), "50");
+  await touch.goto(url + "details.html");
+  assert.equal(await touch.locator(".experiment").count(), 7);
+  for (const summary of await touch.locator(".experiment > summary").all()) {
+    await summary.tap();
+    assert.equal(await touch.locator(".bench:visible").count(), 1);
+    assert(await touch.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await summary.tap();
+  }
+  await touch.locator("#experiment-5 > summary").tap();
+  await touch.selectOption("#scenario", "Partial success");
+  await touch.tap("#sendJobs");
+  await touch.waitForSelector("#batch .saved:nth-child(9)");
+  assert.equal(await touch.locator("#batch .saved").count(), 9);
+  await touch.tap("#sendJobs");
+  await touch.waitForSelector("#batch .saved:nth-child(12)");
   await touch.close();
   if (!process.env.QUICK) {
     const { lhr } = await lighthouse(url, {

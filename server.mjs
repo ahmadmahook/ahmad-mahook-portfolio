@@ -21,4 +21,4 @@ export const server = createServer((req, res) => {
     }[file.split(".").pop()] || "text/plain",
   );
   res.end(fs.readFileSync("dist/" + file));
-}).listen(4174, "127.0.0.1");
+}).listen(Number(process.env.PORT || 4174), "127.0.0.1");

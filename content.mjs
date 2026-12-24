@@ -3,17 +3,19 @@ import { metadata, media } from "./relooq/content.mjs";
 import { sections as relooqSections } from "./relooq/components.mjs";
 import { clarix } from "./clarix/content.mjs";
 import { renderClariX } from "./clarix/components.mjs";
+import { exploration } from "./details.mjs";
 export const projects = [
   {
     visual: "assembly",
+    previewAlt: "Purple phone box",
     summaryLead: "I connected shift planning, station assignments and barcode scans so teams could trace a phone from its parts to its shipping carton.",
     summaryHeadlines: ["Paper records split across stations","Mapping the handoffs","One record for each box","Traceability on the line"],
     galleries: true,
     summary: [
       "Operators packed phones by hand. Tracing a missing part meant searching paper records across stations.",
-      "As sole designer and associate product manager, I interviewed managers and operators and mapped each handoff.",
+      "As the sole product designer, I interviewed managers and operators and mapped each handoff.",
       "Managers configure one component per station. A tablet shows what to scan next and confirms a match without an extra tap.",
-      "Teams used the system in production to trace individual boxes and see who was assigned to each station.",
+      "Digital records replaced paper on the line. Teams could trace each box to its carton and reported faster processing.",
     ],
     cardArtwork: "assembly-card.webp",
     customStudy: true,
@@ -38,39 +40,10 @@ export const projects = [
     ],
     sections: assembly.sections,
   },
-  {
-    visual: "clarix",
-    summaryLead: "We designed a browser extension to protect focus when messages and shifting priorities compete for attention.",
-    summaryHeadlines: ["Interruptions broke concentration","Listening across roles","A quieter way to work","A concept ready to test"],
-    summary: [
-      "Messages and changing priorities pulled people away from work before they could settle into it.",
-      "I worked with two other designers and a product manager to understand interruptions through a survey and focus group.",
-      "We designed a browser extension that brings tasks together, filters notifications and lets people set aside time to focus.",
-      "We turned more than 100 ideas into a focused set of interface flows. The effect on burnout remains untested.",
-    ],
-    cardArtwork: "clarix-card.webp",
-    customStudy: true,
-    galleries: true,
-    metadata: clarix.metadata,
-    stylesheet: "clarix.css",
-    selected: true,
-    name: "ClariX",
-    title: "Protecting Deep Work",
-    year: "2025",
-    intro: "Reducing workplace mental pressure for tech professionals.",
-    description:
-      "Designed a browser extension that brings workplace tools together, reduces notification overload, and helps tech professionals protect their focus and manage their workday.",
-    tags: [
-      "Product Design",
-      "Service Design",
-      "Browser Extension",
-      "Interaction Design",
-      "Productivity & Wellbeing",
-    ],
-    sections: [{ component: (tool, icon) => renderClariX(clarix, tool, icon) }],
-  },
+  exploration,
   {
     visual: "relooq",
+    previewAlt: "Terracotta folder",
     summaryLead: "I redesigned how survey authors decide which question an interviewer should ask next.",
     summaryHeadlines: ["A branch could stall a survey","Watching authors work","Rules authors could edit","More tasks completed independently"],
     summary: [
@@ -102,74 +75,85 @@ export const projects = [
     ],
     sections: relooqSections,
   },
+  {
+    visual: "clarix",
+    previewAlt: "Blue focus toggle",
+    summaryLead: "ClariX is a browser extension concept for people juggling messages and shifting priorities.",
+    summaryHeadlines: ["Interruptions broke concentration","Listening across roles","A quieter way to work","A concept ready to test"],
+    summary: [
+      "Messages and changing priorities pulled people away from work before they could settle into it.",
+      "I worked with two other designers and a product manager to understand interruptions through a survey and focus group.",
+      "Focus Mode silences interruptions. Adaptive Calendar makes room for changing deadlines. Message Digest summarizes what people missed.",
+      "We turned more than 100 ideas into a focused set of interface flows. The effect on burnout remains untested.",
+    ],
+    cardArtwork: "clarix-card.webp",
+    customStudy: true,
+    galleries: true,
+    metadata: clarix.metadata,
+    stylesheet: "clarix.css",
+    selected: true,
+    name: "ClariX",
+    title: "Protecting Deep Work",
+    year: "2025",
+    intro: "Reducing workplace mental pressure for tech professionals.",
+    description:
+      "Designed a browser extension that brings workplace tools together, reduces notification overload, and helps tech professionals protect their focus and manage their workday.",
+    tags: [
+      "Product Design",
+      "Service Design",
+      "Browser Extension",
+      "Interaction Design",
+      "Productivity & Wellbeing",
+    ],
+    sections: [{ component: (tool, icon) => renderClariX(clarix, tool, icon) }],
+  },
 ];
+export const profile = "I'm a Product Designer who enjoys making complicated things simpler. Over the past three years, I've designed B2B and enterprise products, combining UX research, interaction design, systems thinking and AI-assisted development. I'm currently pursuing an MBA in Strategy Management because I believe understanding the business behind a product is just as important as understanding the people who use it.";
 export const cv = {
   Experience: [
     [
       "Taba Telecom",
       "Product Designer",
-      "Oct 2024 — Present · Full-time · On-site",
-      "Designed a B2B manufacturing platform used by phone assembly-line operators, covering product setup, operator workflows, dashboards, barcode operations, permissions, and activity logs across 15+ features.",
+      "Oct 2024 — Sep 2026 · Full-time · Hybrid",
+      "Responsible for the end-to-end design of a B2B manufacturing platform, transforming manual production workflows into digital experiences. Conducted research with managers and operators, mapped service workflows, and designed desktop and tablet interfaces. Designed 15+ features across production management, traceability, barcode operations, permissions and reporting.",
     ],
     [
       "The Top Dogs Studio",
       "Product Designer",
-      "Sep 2025 — Dec 2025 · Part-time · Remote",
-      "Contributed to UX flows and interface design for a consumer mobile product for an international client as part of a remote design team.",
+      "Sep 2025 — Nov 2025 · Contract · Remote",
+      "Designed user flows and interfaces for a consumer mobile product serving an international client, collaborating with a remote design team.",
     ],
     [
       "ReLOOQ",
       "Junior Product Designer",
-      "Jan 2024 — Oct 2024 · Full-time · Remote",
-      "Redesigned two B2B platforms, a survey maker and a call center tool (admin + operator), for 500+ users, improving task completion by 15% and reducing user errors by 10% after redesign rollout.",
+      "Jan 2024 — Oct 2024 · Full-time · Hybrid",
+      "Redesigned two enterprise platforms serving 500+ users, developed a shared design system and simplified survey and call center workflows. Improved task completion by 15% and reduced user errors by 10% following the redesign rollout.",
     ],
   ],
-  "Volunteer work": [
+  "Volunteer Experience": [
     [
       "MarziUXD",
-      "UX Mentor",
+      "Assistant UX Mentor",
       "Nov 2025 — Apr 2026 · Part-time · Remote",
-      "Assisted a senior industry mentor in running a structured design challenge for 50+, guiding them through building case studies and navigating early-career design through group workshops and ongoing feedback.",
+      "Assisted a senior international UX mentor in supporting 50+ aspiring designers through a structured design challenge, group workshops and feedback on case studies.",
     ],
   ],
   Education: [
     [
       "Iran University of Science & Technology",
-      "Master of Business Administration (MBA)",
-      "Sep 2025 — Sep 2027",
+      "Master of Business Administration (MBA), Strategy Management",
+      "2025 — Present",
     ],
     [
-      "Allameh Tabataba'i University of Tehran",
+      "Allameh Tabataba’i University",
       "Bachelor's degree, Law",
-      "Sep 2018 — Jun 2023",
+      "2018 — 2023",
     ],
   ],
-  Skills: [
-    "UX Design",
-    "UI Design",
-    "Interaction Design",
-    "UX Research",
-    "Product Thinking",
-    "Design Systems",
-    "AI Product Design",
-    "Usability Testing",
-    "Product Documentation",
-    "Enterprise Products",
-    "B2B SaaS",
-    "Complex Workflows",
-  ],
-  Tools: [
-    "Pen + Paper",
-    "Figma",
-    "FigJam",
-    "Framer",
-    "Notion",
-    "Miro",
-    "Adobe Photoshop",
-    "Adobe Illustrator",
-    "Microsoft Clarity",
-  ],
-  Languages: ["Persian — Native.", "English — Full Professional proficiency."],
+  Design: ["Experience Design", "UX/UI Design", "Interaction Design", "Service Design", "UX Research", "Design Systems", "Information Architecture", "Prototyping", "Usability Testing"],
+  "Product & Business": ["Product Thinking", "AI-assisted Design & Development", "Product Analytics", "KPI Interpretation", "Product Discovery", "Workflow Mapping", "Developer Handoff", "Stakeholder Collaboration"],
+  Tools: ["Pen & Paper", "Figma", "Codex", "ChatGPT", "FigJam", "Google Analytics", "Microsoft Clarity", "Jira", "GitHub", "Notion", "Miro", "Framer"],
+  Languages: ["Persian (Native)", "English (Full professional proficiency)"],
 };
 export const chairs = [
   [
@@ -249,10 +233,11 @@ export const profiles = {
 export const topics = [
   {
     id: "design",
+    illustration: '<figure class="wada"><img loading="lazy" width="106" height="150" src="wada.webp" alt="Seigensha book cover in peach, green and vermilion"><figcaption><strong>A Dictionary of Color Combinations</strong>Sanzo Wada<p>I find inspiration in unexpected relationships between colors. This book reminds me that colors can surprise me and still feel harmonious.</p><small>From the cover</small><span class="book-palette" role="img" aria-label="Peach, brown, green, yellow and vermilion"><i></i><i></i><i></i><i></i><i></i></span></figcaption></figure>',
     artwork: [480, 480],
     name: "Design philosophy",
     title: "Invisibility by intention.",
-    body: "I want to design things that people don't even notice have been designed.\nI first encountered this idea through art, particularly cinema. Beautiful cinematography or editing doesn't always draw attention to itself. Sometimes, its greatest achievement is allowing us to become completely immersed in the story.\nI see a similar quality in Japanese design, particularly in the quiet simplicity of brands like MUJI. Objects that fulfill their purpose without demanding our attention.\nI try to carry this philosophy into my work and my life. To focus less on the picture I'm creating of myself, and more on the problem in front of me.\nInvisibility is something I strive for.",
+    body: "I want to design things that people don't even notice have been designed.\nI first encountered this idea through art, particularly cinema. Beautiful cinematography or editing doesn't always draw attention to itself. Sometimes, its greatest achievement is allowing us to become completely immersed in the story.\nI see a similar quality in Japanese design, particularly in the quiet simplicity of brands like MUJI. Objects that fulfill their purpose without demanding our attention.\nI try to carry this philosophy into my work and my life. To focus less on the picture I'm creating of myself, and more on the problem in front of me.",
     items: [
       [
         "A cup",
@@ -302,12 +287,12 @@ export const topics = [
       [
         "Career transition",
         "Finding design",
-        "Discovering a field that brought my curiosity, creativity and desire to solve problems together."
+        "As a product designer at ReLOOQ and Taba Telecom, I worked on survey tools and manufacturing workflows. I also designed mobile interfaces with The Top Dogs Studio."
       ],
       [
         "Present",
         "Thinking beyond design",
-        "Learning more about business and how design contributes to it."
+        "I’ve been studying Strategy Management in the MBA program at Iran University of Science & Technology since 2025."
       ],
       [
         "Future",
@@ -342,7 +327,7 @@ export const topics = [
     artwork: [460, 460],
     name: "Cinema",
     title: "The many lives we get to live.",
-    body: "What I love most about cinema is its ability to make us experience lives other than our own. For a couple of hours, we can see the world through someone else's eyes.\nI'm particularly drawn to character-driven films. To me, the best films are those that can be enjoyed by someone who rarely watches movies, while offering just as much to someone who has spent a lifetime studying cinema.\nBilly Wilder is my favorite director for precisely this reason. His films are intelligent, deeply human, and remarkably accessible. There is a quiet mastery in making something so sophisticated feel so effortless.",
+    body: "What I love most about cinema is its ability to make us experience lives other than our own. For a couple of hours, we can see the world through someone else's eyes.\nI'm particularly drawn to character-driven films. I love films that work on different levels. Someone watching for fun and someone who studies cinema can both find something meaningful in the same film.\nBilly Wilder is my favorite director for precisely this reason. His films are intelligent, deeply human, and remarkably accessible. There is a quiet mastery in making something so sophisticated feel so effortless.",
     link: "View my Letterboxd",
     items: [
       [
@@ -382,9 +367,43 @@ export const topics = [
   {
     id: "carpet",
     artwork: [480, 480],
-    name: "Art & Iranian carpets",
+    name: "Art & Culture",
     title: "Some things are beautiful beyond words.",
-    body: "Art has always been something I'm drawn to. There is something extraordinary about the human ability to create beauty, whether through a painting, a piece of architecture, or something as familiar as a carpet.\nIranian carpets are particularly beautiful to me. I love the colors, the intricate patterns, the patience behind every knot — thousands of small details come together in a single piece.\nSometimes, I think the best way to appreciate art is simply to stop trying to explain it and look at it.",
+    body: "These are some of the images I keep coming back to. <a href='#music'>Music</a> and <a href='#cinema'>Cinema</a> mean so much to me that each has its own topic.",
+    groups: [
+      ["Painting & prints", "I keep coming back to the distance between Hopper’s quiet houses and Parrish’s imagined creatures. Then there’s Rockwell, who can tell a whole story with the tilt of a boy’s head.", [
+        ["checkup","Norman Rockwell","Before the Shot"],
+        ["desk","David Hockney","Still Life with TV"],
+        ["hopper","Edward Hopper","Lighthouse Village","https://www.clevelandart.org/art/1930.851"],
+        ["parrish","Maxfield Parrish","Alarums and Excursions","https://www.clevelandart.org/art/1940.723"],
+        ["rockwell","Norman Rockwell","Triple Self-Portrait"]
+      ], [
+        ["Andrew Wyeth · Christina’s World","https://www.moma.org/collection/works/78455"],
+        ["Hasui Kawase · Snow at Zōjōji","https://www.clevelandart.org/art/2001.146"]
+      ]],
+      ["Photography", "Irving Penn’s portraits and Abbas Attar’s street photography make me slow down. Sometimes it’s the smallest gesture, like the way two feet meet under a table, that keeps me looking.", [
+        ["hands","Clasped hands"], ["socks","Heart socks"], ["snow","A horse in the snow"], ["poppies","Among the poppies"], ["cat","Behind the score"]
+      ]],
+      ["Visual storytelling", "I love film posters that give away almost nothing. Saul Bass took a few black shapes and made Anatomy of a Murder impossible to forget.", [
+        ["film0","8½"], ["film1","Some Like It Hot"], ["film2","The Godfather"], ["film3","Inglourious Basterds"]
+      ], [["Anatomy of a Murder · Saul Bass at MoMA","https://www.moma.org/collection/works/4824"]], [
+        ["Tintin","Even when things go wrong, Tintin stays curious. I love his optimism and the way he keeps looking for a solution.","The Blue Lotus · Hergé","https://www.tintin.com/en/albums/the-blue-lotus"],
+        ["Jean-Jacques Sempé","I like following a tiny figure across a big drawing, looking for the little joke Sempé has tucked away.","Music to My Ears · The New Yorker","https://www.newyorker.com/culture/culture-desk/cover-story-music-to-my-ears"]
+      ]],
+      ["Moving images", "A commercial or music video can tell a complete story in a few minutes. I love watching the Fade Out video as a short film in its own right.", [], [], [
+        ["Roy Andersson","I especially love his insurance commercials. Half the pleasure is waiting for the moment when an ordinary situation turns absurd.","Watch the commercial compilation","https://youtu.be/7FN8TcF0qFU"]
+      ]],
+      ["Album artwork", "When I think of Ode to the Mets, I see the cover of The New Abnormal. I get the same feeling browsing jazz records. The colors come to mind before the first note.", [
+        ["track-1BLOVHYYlH4JUHQGcpt75R","The Strokes","The New Abnormal"],
+        ["track-2Guj4HKiwv4P9F2N1rpeWL","Matthew Halsall","Colour Yes"]
+      ], [
+        ["The Smiths · The Queen Is Dead","https://www.rhino.com/product/the-queen-is-dead-0"],
+        ["The Smiths · Hatful of Hollow","https://www.rhino.com/product/hatful-of-hollow"],
+        ["John Coltrane · Blue Train","https://www.bluenote.com/spotlight/far-from-old-fashioned-blue-train-at-55/"],
+        ["Kapitan Korsakov · In the Shade of the Sun on Stuff & Such","https://kapitankorsakov.bandcamp.com/album/stuff-such"]
+      ]],
+      ["Culture & everyday life","I love the colors and intricate patterns of Iranian carpets, and the patience behind every knot. Cooking lets me explore other cultures at home. I’d love to travel more and taste those dishes where they come from.",[]]
+    ],
     link: "The Seley Carpet · The Met",
   },
   {
@@ -392,7 +411,7 @@ export const topics = [
     artwork: [500, 500],
     name: "Mahook",
     title: "A piece of home.",
-    body: "Mahook is the name of the village where my father was born, and it means “little moon.” I've visited the village myself, and its name has become a small but meaningful part of my identity.",
+    body: "<strong>Mahook <bdi lang='fa'>ماهوک</bdi></strong> <small class='reading'>/mah-hook/ · long vowels</small> is the name of the village where my father was born, and it means “little moon.” I've visited the village myself, and its name has become a small but meaningful part of my identity.",
     link: "Explore location",
   },
   {

@@ -96,7 +96,7 @@ function blueprint(icon) {
 export const assembly = {
   description: "Tracking phones and accessories from the receiving dock to the shipping carton.",
   metadata: {
-    Role: "Sole Product Designer & Associate Product Manager",
+    Role: "Product Designer",
     Focus: "Service Design & Enterprise UX",
     Team: "Product Manager, Designer, Developers",
     Timeline: "Approximately one year",
