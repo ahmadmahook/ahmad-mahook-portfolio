@@ -6,6 +6,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import lighthouse from "lighthouse";
 import { server } from "./server.mjs";
+import { verifyLab } from "./scripts/details-test.mjs";
 assert.equal(completedYears(new Date("2026-09-30")), 2);
 assert.equal(completedYears(new Date("2026-10-01")), 3);
 assert.equal(completedYears(new Date("2027-10-01")), 4);
@@ -677,14 +678,14 @@ try {
   await comparison.locator(".center").tap();
   assert.equal(await comparison.locator("input").last().inputValue(), "50");
   await touch.goto(url + "details.html");
-  assert.equal(await touch.locator(".experiment").count(), 7);
-  for (const summary of await touch.locator(".experiment > summary").all()) {
-    await summary.tap();
+  assert.equal(await touch.locator(".index a:visible").count(), 6);
+  for (const link of await touch.locator(".index a").all()) {
+    await link.tap();
+    await touch.waitForSelector(await link.getAttribute("href"));
     assert.equal(await touch.locator(".bench:visible").count(), 1);
     assert(await touch.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await summary.tap();
   }
-  await touch.locator("#experiment-5 > summary").tap();
+  await touch.locator(".index a").nth(4).tap();
   await touch.selectOption("#scenario", "Partial success");
   await touch.tap("#sendJobs");
   await touch.waitForSelector("#batch .saved:nth-child(9)");
@@ -692,6 +693,7 @@ try {
   await touch.tap("#sendJobs");
   await touch.waitForSelector("#batch .saved:nth-child(12)");
   await touch.close();
+  await verifyLab(browser, url);
   if (!process.env.QUICK) {
     const { lhr } = await lighthouse(url, {
       port: 9228,

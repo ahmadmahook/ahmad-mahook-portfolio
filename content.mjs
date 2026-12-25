@@ -3,7 +3,74 @@ import { metadata, media } from "./relooq/content.mjs";
 import { sections as relooqSections } from "./relooq/components.mjs";
 import { clarix } from "./clarix/content.mjs";
 import { renderClariX } from "./clarix/components.mjs";
-import { exploration } from "./details.mjs";
+import { renderLab } from "./details.mjs";
+export const exploration = {
+  visual: "details", selected: true, year: "Ongoing",
+  name: "The Details That Matter", title: "Small decisions. Complex products.",
+  cardArtwork: "details-card.webp", previewAlt: "Precision caliper measuring a forest-green block",
+  stylesheet: "details.css", intro: "An independent design exploration.",
+  description: "Try six interactive experiments drawn from the decisions I face when designing complex B2B products.",
+  studyIntro: "Working on B2B and enterprise products has taught me how much a single decision can change someone’s day. An extra confirmation can prevent a costly mistake or interrupt someone throughout a shift.<br><br>In this ongoing independent exploration, I invite you to try those decisions for yourself.",
+  tags: ["Product Design", "Interaction Design", "Systems Thinking", "Implementation"],
+  metadata: { Role: "Product Designer", Team: "Independent", Timeline: "Ongoing", Focus: "Enterprise interaction design" },
+  summaryLead: "Six experiments in product design.",
+  summaryHeadlines: ["Small choices add up","Designing the experiments","Try the alternatives","A work in progress"],
+  summary: ["An unexplained failure or an extra confirmation can interrupt an otherwise straightforward task.","I chose trade-offs from B2B design and worked with AI to build examples you can change.","Switch roles, change the available space or interrupt a batch update. Each example uses illustrative data.","These are design explorations. Their effects on real teams haven’t been measured."],
+  sections: [{component: (_,icon) => renderLab(icon, studies, processNotes)}]
+};
+
+const studies = [
+ ["Navigation","layout-sidebar","The cost of navigation",
+ "How much screen space is worth sacrificing for discoverability?",
+ "A distributor adds purchasing and warehouse tools to its billing platform. A new hire needs to find invoices. The accountant beside them already knows the route and needs room for line items.",
+ "Invoices sits between unrelated tools. Each new destination makes the same flat list longer.",
+ "Find invoice INV-4082. Grow the product, then try the same route with icons or groups. Watch how much room remains for the invoice.",
+ "Visible labels help a newcomer explore a small product. Icons reclaim width for regulars, but unfamiliar symbols need a lookup. Groups shorten the scan in a larger suite at the cost of another decision.",
+ "I’d keep labels until the work itself needs the space. Before grouping, I’d ask where both teams would look for a purchase invoice."],
+ ["Data & tables","table","One table, different people",
+ "Should we design around data or around the decisions people need to make?",
+ "A warehouse operator needs a bin number. A shift manager needs an owner for each hold. An analyst is looking for a recurring shortfall. All three are reading the same count sheet.",
+ "The next action sits in the last column. Even a simple recount means scanning past dates, quantities and owners.",
+ "Filter to holds and assign two counts to Mina. Switch roles to see what stays visible. Sort by a heading or bring another column back.",
+ "A focused view leaves more space for the next decision. Hiding fields makes unusual questions harder to answer. Dense rows help compare quantities on a monitor but leave less separation between targets.",
+ "I’d keep the record ID fixed across roles. It gives the person on the phone and the person on the floor a common reference."],
+ ["Responsiveness","devices","Beyond desktop",
+ "Are we adapting the layout or adapting the experience?",
+ "A manager is on the warehouse floor when a count comes in short. Dispatch needs a decision before it releases the shipment.",
+ "The desktop toolbar takes up the narrow view. The decision sits at the far end of a scrolling row.",
+ "Request a recount for C-41. Change device and workflow, then try C-42. Scroll inside the preview when it’s wider than your screen.",
+ "The full register keeps every column available for audits, with more sideways travel on a phone. A task card puts the discrepancy and action together but leaves out the audit trail.",
+ "I’d ask what can safely wait until the manager is back at a desk. Here the count and bin travel with them. The last review date can wait."],
+ ["Interaction friction","shield-check","The right amount of friction",
+ "When should we deliberately make an action harder?",
+ "A buyer discards quotes throughout the day. An administrator may close a supplier account only once a year. Both actions are called Delete.",
+ "The draft demands a decision even though it can be restored.|The account offers a single click with no warning about linked orders.",
+ "Try each deletion, then reverse it where possible. Reset restores the example. All changes stay in this page.",
+ "Undo keeps frequent, recoverable work moving. A consequence check costs a click but gives people time to notice linked data. Typing an identifier slows a rare, permanent action and can become a ritual if overused.",
+ "I’d look at what support can actually restore before choosing the confirmation. A familiar button label tells me very little about the cost of a mistake."],
+ ["System states","activity","When things go wrong",
+ "How do we maintain trust when a system doesn’t behave as expected?",
+ "A stock controller marks twelve bins as counted. Repeating the entire batch could overwrite a colleague’s later corrections.",
+ "The message gives no receipt. The controller cannot tell whether repeating the update is safe.",
+ "Choose an outcome and submit the update. After partial success, check which three bins still need work and recover just those records.",
+ "A single receipt works for an all-or-nothing transaction. Independent writes need a result per record. Keeping those results costs more engineering work but protects completed changes during recovery.",
+ "I’d agree on stable record IDs and a way to check uncertain writes with engineering before offering Retry. A lost connection alone can’t tell me what was saved."],
+ ["Developer handoff","code","Beyond the Figma file",
+ "How do we communicate design intent rather than just visual specifications?",
+ "A developer builds a dispatch action from a polished frame. The first translated label is twice as long, and a slow request leaves time for a second click.",
+ "The frame specifies one size and one string. It leaves wrapping, keyboard focus and repeat submissions undecided.",
+ "Narrow the slot, try a long label and tab to the action. Compare the live button with its generated contract, then copy the specification.",
+ "A fixed size keeps a predictable rhythm for known labels. A minimum height and wrapping accommodate translation but can push nearby controls down. A pending state also requires agreement on when a request ends.",
+ "I’d review the smallest slot and the slowest response with the developer. Those two conditions expose decisions that a pristine frame can hide."]
+];
+const processNotes = [
+ ["Direction","I set the type, color, motion and performance constraints for this portfolio and defined what each example needed to teach."],
+ ["Generation","I used AI to explore layouts and generate HTML, CSS and JavaScript from those requirements."],
+ ["Critique","In the first version, seven expandable entries gave my process note the same weight as a working demo. I rejected that hierarchy."],
+ ["Iteration","I asked for one compact selector and moved this reflection outside it. I chose native controls where extra interaction code added little to the example."],
+ ["Validation","I set the acceptance criteria for keyboard use, themes, screen sizes and loading cost. AI helps run checks before deployment. I decide whether the result meets the brief."]
+];
+
 export const projects = [
   {
     visual: "assembly",
@@ -369,41 +436,7 @@ export const topics = [
     artwork: [480, 480],
     name: "Art & Culture",
     title: "Some things are beautiful beyond words.",
-    body: "These are some of the images I keep coming back to. <a href='#music'>Music</a> and <a href='#cinema'>Cinema</a> mean so much to me that each has its own topic.",
-    groups: [
-      ["Painting & prints", "I keep coming back to the distance between Hopper’s quiet houses and Parrish’s imagined creatures. Then there’s Rockwell, who can tell a whole story with the tilt of a boy’s head.", [
-        ["checkup","Norman Rockwell","Before the Shot"],
-        ["desk","David Hockney","Still Life with TV"],
-        ["hopper","Edward Hopper","Lighthouse Village","https://www.clevelandart.org/art/1930.851"],
-        ["parrish","Maxfield Parrish","Alarums and Excursions","https://www.clevelandart.org/art/1940.723"],
-        ["rockwell","Norman Rockwell","Triple Self-Portrait"]
-      ], [
-        ["Andrew Wyeth · Christina’s World","https://www.moma.org/collection/works/78455"],
-        ["Hasui Kawase · Snow at Zōjōji","https://www.clevelandart.org/art/2001.146"]
-      ]],
-      ["Photography", "Irving Penn’s portraits and Abbas Attar’s street photography make me slow down. Sometimes it’s the smallest gesture, like the way two feet meet under a table, that keeps me looking.", [
-        ["hands","Clasped hands"], ["socks","Heart socks"], ["snow","A horse in the snow"], ["poppies","Among the poppies"], ["cat","Behind the score"]
-      ]],
-      ["Visual storytelling", "I love film posters that give away almost nothing. Saul Bass took a few black shapes and made Anatomy of a Murder impossible to forget.", [
-        ["film0","8½"], ["film1","Some Like It Hot"], ["film2","The Godfather"], ["film3","Inglourious Basterds"]
-      ], [["Anatomy of a Murder · Saul Bass at MoMA","https://www.moma.org/collection/works/4824"]], [
-        ["Tintin","Even when things go wrong, Tintin stays curious. I love his optimism and the way he keeps looking for a solution.","The Blue Lotus · Hergé","https://www.tintin.com/en/albums/the-blue-lotus"],
-        ["Jean-Jacques Sempé","I like following a tiny figure across a big drawing, looking for the little joke Sempé has tucked away.","Music to My Ears · The New Yorker","https://www.newyorker.com/culture/culture-desk/cover-story-music-to-my-ears"]
-      ]],
-      ["Moving images", "A commercial or music video can tell a complete story in a few minutes. I love watching the Fade Out video as a short film in its own right.", [], [], [
-        ["Roy Andersson","I especially love his insurance commercials. Half the pleasure is waiting for the moment when an ordinary situation turns absurd.","Watch the commercial compilation","https://youtu.be/7FN8TcF0qFU"]
-      ]],
-      ["Album artwork", "When I think of Ode to the Mets, I see the cover of The New Abnormal. I get the same feeling browsing jazz records. The colors come to mind before the first note.", [
-        ["track-1BLOVHYYlH4JUHQGcpt75R","The Strokes","The New Abnormal"],
-        ["track-2Guj4HKiwv4P9F2N1rpeWL","Matthew Halsall","Colour Yes"]
-      ], [
-        ["The Smiths · The Queen Is Dead","https://www.rhino.com/product/the-queen-is-dead-0"],
-        ["The Smiths · Hatful of Hollow","https://www.rhino.com/product/hatful-of-hollow"],
-        ["John Coltrane · Blue Train","https://www.bluenote.com/spotlight/far-from-old-fashioned-blue-train-at-55/"],
-        ["Kapitan Korsakov · In the Shade of the Sun on Stuff & Such","https://kapitankorsakov.bandcamp.com/album/stuff-such"]
-      ]],
-      ["Culture & everyday life","I love the colors and intricate patterns of Iranian carpets, and the patience behind every knot. Cooking lets me explore other cultures at home. I’d love to travel more and taste those dishes where they come from.",[]]
-    ],
+    body: "Art has always been something I'm drawn to. There is something extraordinary about the human ability to create beauty, whether through a painting, a piece of architecture, or something as familiar as a carpet.\nIranian carpets are particularly beautiful to me. I love the colors, the intricate patterns, the patience behind every knot — thousands of small details come together in a single piece.\nSometimes, I think the best way to appreciate art is simply to stop trying to explain it and look at it.",
     link: "The Seley Carpet · The Met",
   },
   {

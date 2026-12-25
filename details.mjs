@@ -1,265 +1,170 @@
-export const exploration = {
-  visual: "details",
-  selected: true,
-  year: "Ongoing",
-  name: "The Details That Matter",
-  title: "Small decisions. Complex products.",
-  cardArtwork: "details-card.webp",
-  previewAlt: "Precision caliper measuring a forest-green block",
-  stylesheet: "details.css",
-  intro: "An independent design exploration.",
-  description:
-    "Try seven experiments in navigation, data, error recovery and the decisions that carry a design into production.",
-  studyIntro:
-    "Working on complex B2B products taught me how much a navigation choice, a confirmation or a table can change someone’s day. This ongoing independent exploration lets you try those decisions for yourself.",
-  tags: ["Product Design", "Interaction Design", "Systems Thinking", "Implementation"],
-  metadata: {
-    Role: "Product Designer",
-    Team: "Independent",
-    Timeline: "Ongoing",
-    Focus: "Product design, interaction design, systems thinking and implementation",
-  },
-  summaryLead:
-    "Seven independent experiments explore small decisions that change how people work with complex products.",
-  summaryHeadlines: ["Small choices add up", "Designing both sides", "Try the alternatives", "A work in progress"],
-  summary: [
-    "An unexplained failure or an extra confirmation can interrupt an otherwise straightforward task.",
-    "I chose trade-offs from B2B design and worked with AI to build examples you can change.",
-    "Switch roles, change the available space or interrupt a batch update. Each example uses illustrative data.",
-    "These are design explorations. Their effects on real teams haven’t been measured.",
-  ],
-  sections: [{ component: (_, icon) => render(icon) }],
-};
-const themes = ["complexity", "reality", "production"];
-const experiments = [
+const list = (items, render) => items.map(render).join("");
+const choices = (name, title, options) =>
+  `<fieldset><legend>${title}</legend>${list(options, (label, i) => `<label><input type="radio" name="${name}" value="${i}" ${i ? "" : "checked"}>${label}</label>`)}</fieldset>`;
+const pin = "<sup>1</sup>";
+const modules = [
+  ["Overview", "home", "North depot", "18 orders due today"],
+  ["Customers", "users", "Vale Trading", "Account VT-80 · Net 30"],
+  ["Orders", "basket", "SO-771", "Vale Trading · 20 valve kits"],
   [
-    "The cost of navigation",
-    "How much screen space is worth sacrificing for discoverability?",
-    "A support tool grows from three destinations to an entire operations suite.",
-    [
-      "Frequent tools disappear in a long list.",
-      "Unfamiliar icons hide their meaning.",
-      "Deep paths bury everyday work.",
-    ],
-    "Icons leave more room for work once people know them. Labels help newcomers. Groups scale, but add another level to scan.",
-    "I keep frequent destinations visible and group the rest when the list becomes hard to scan.",
-    1,
-  ],
-  [
-    "One table, different people",
-    "Should we design around data or around the decisions people need to make?",
-    "The same queue supports dispatch, staffing and quality reviews.",
-    ["One wide view makes every role hunt for the next decision."],
-    "Tables support comparison, cards focus attention on one job and charts help reveal trends across shifts.",
-    "I start with the decision each person has to make and leave room to customize the view.",
-    0,
-  ],
-  [
-    "Beyond desktop",
-    "Are we adapting the layout or adapting the experience?",
-    "A supervisor compares shipments at a desk. On the floor, someone needs to check one box.",
-    ["The next action sits beyond the phone’s edge."],
-    "Keep feature parity for tasks that move between devices. A bulk route editor can stay on desktop if the floor team only checks individual boxes.",
-    "I keep the record and status consistent while changing the path to the action.",
-    0,
-  ],
-  [
-    "The right amount of friction",
-    "When should we deliberately make an action harder?",
-    "Deleting a draft and erasing a workspace have very different consequences.",
-    ["Repeated prompts train people to dismiss warnings.", "A single slip can erase shared work."],
-    "Undo keeps frequent, recoverable actions fast. Confirmation costs time and attention, so I reserve the strongest checks for irreversible changes.",
-    "I want the safeguard to explain exactly what someone stands to lose.",
-    1,
-  ],
-  [
-    "When things go wrong",
-    "How do we maintain trust when a system doesn’t behave as expected?",
-    "A dispatcher updates twelve assignments in one batch.",
-    ["Did any save? Retrying everything risks duplicate updates."],
-    "Tracking individual results adds implementation work. It also lets a person resume safely instead of guessing what happened.",
-    "I show what was saved, what remains and which action is safe to repeat.",
-    0,
-  ],
-  [
-    "Beyond the Figma file",
-    "How do we communicate design intent beyond visual specifications?",
-    "A developer receives a button spec for a form that can take several seconds to save.",
-    ["No rule for long translations, pending requests or errors."],
-    "A fixed size is easy to inspect. A minimum height and wrapping accommodate longer labels but can move nearby content.",
-    "I review edge cases with developers and agree on observable behavior before sign-off.",
-    1,
-  ],
-  [
-    "Beyond the prompt",
-    "What is the designer’s responsibility when working with AI?",
-    "This portfolio was an opportunity to work with AI through several rounds of implementation and review.",
-    ["Skipping critique lets a plausible first pass become the final design."],
-    "Generating another version is easy. Checking the result on a phone, with a keyboard and under a resource budget takes deliberate work.",
-    "I own the direction, design decisions and review. AI helps explore, build and iterate. I judge the rendered result against the brief.",
-    2,
-  ],
-];
-const projects = ["Mobile Assembly Line", "ReLOOQ", "ClariX"];
-const paths = ["assembly", "relooq", "clarix"];
-const stages = [
-  [
-    "Direction",
-    "I set the type, neutral surfaces and motion rules. AI used these constraints to implement shared components.",
-  ],
-  ["Generation", "I asked for project summaries and comparison annotations. AI generated initial layouts and copy."],
-  ["Critique", "I reviewed the result. A sentence above a slider still left readers guessing where to look."],
-  [
-    "Iteration",
-    "I requested arrows on the screens and a compact collection instead of nested tabs. AI revised the layouts and fixed the About animation so the active tile receives the closing image.",
-  ],
-  [
-    "Validation",
-    "I set the review criteria. AI ran browser checks and compared layouts across themes. Smaller artwork kept the About page within its weight budget.",
-  ],
-];
-const options = (s) =>
-  s
-    .split("|")
-    .map((x) => `<option>${x}</option>`)
-    .join("");
-const select = (id, label, s) => `<label>${label} <select id="${id}">${options(s)}</select></label>`;
-const button = (id, label) => `<button id="${id}">${label}</button>`;
-const status = (id) => `<output id="${id}" aria-live="polite"></output>`;
-const reset = '<button type="reset">Reset</button>';
-function labs(icon) {
-  const destinations = [
-    "Home",
-    "Inbox",
-    "Reports",
-    "Customers",
-    "Teams",
-    "Calendar",
-    "Billing",
-    "Files",
-    "Security",
-    "Settings",
-    "History",
-    "Help",
-  ];
-  const icons = [
-    "home",
-    "inbox",
-    "chart-bar",
-    "users",
-    "users-group",
-    "calendar",
+    "Invoices",
     "receipt",
-    "folder",
-    "shield",
-    "settings",
-    "history",
-    "help",
+    "INV-4082",
+    "Vale Trading · SO-771 · $1,240 due 28 Jun",
+  ],
+  ["Payments", "credit-card", "PM-119", "$860 received · 12 Jun"],
+  ["Credits", "discount", "CR-023", "Two returns · $124"],
+  ["Stock", "box", "Valve kits", "38 units · Bin B-12"],
+  ["Transfers", "truck", "TR-129", "North → West · 8 crates"],
+  ["Suppliers", "building", "West Metals", "Next delivery · 18 Jun"],
+  ["Reports", "chart-bar", "Inventory report", "6 bins awaiting review"],
+  ["Access", "key", "Warehouse team", "12 active members"],
+  ["Settings", "settings", "Configuration", "Currency · USD"],
+];
+function navigation(icon) {
+  const groups = [
+    "Sales",
+    "",
+    "",
+    "Finance",
+    "",
+    "",
+    "Supply",
+    "",
+    "",
+    "Admin",
+    "",
+    "",
   ];
-  return [
-    `${select("scale", "Product", "Small|Growing|Complex")}${select("layout", "Sidebar", "Expanded|Collapsed|Grouped")}
- <div class="workspace"><div id="rail">${destinations
-   .map(
-     (x, i) =>
-       (i % 3 ? "" : `<strong>${["Work", "People", "Resources", "Account"][i / 3]}</strong>`) +
-       `<button aria-label="${x}" title="${x}">${icon(icons[i])}<span>${x}</span></button>`,
-   )
-   .join("")}</div>
- <div><small id="goal"></small>${status("place")}<div id="records"></div></div></div>${reset}`,
-    `${select("roleView", "View", "Operator|Manager|Analyst")}${select("density", "Density", "Comfortable|Compact")}${select("filterJobs", "Status", "All|Ready|Blocked|Done")}
- <label>Sort by <select id="sortJobs"></select></label><details><summary>Columns</summary><div id="columns"></div></details>
- <div class="scroll" tabindex="0"><table id="jobs"></table></div>${button("bulk", "Complete")}${reset}${status("feedback")}`,
-    `${select("device", "Preview", "Mobile|Tablet|Desktop")}${select("approach", "Approach", "Preserve desktop|Adapt workflow")}
- <div class="scroll" tabindex="0"><div id="deviceView"></div></div>${reset}${status("checkedBox")}`,
-    `${select("risk", "Delete", "Draft|Group|Workspace")}${button("removeItem", "Delete draft")}
- <div id="promptBox" hidden><p id="warning"></p><label hidden id="verify">Type ERASE <input id="phrase" autocomplete="off"></label>
- ${button("confirmItem", "Confirm deletion")}${button("cancelItem", "Cancel")}</div><button hidden id="undoItem">Undo</button>${reset}${status("removed")}`,
-    `${select("scenario", "Response", "Normal|Delayed|Network interruption|Partial success|Insufficient permissions|Conflicting edits")}
- <div id="batch">${Array.from({ length: 12 }, (_, i) => `<span>J${i + 1}</span>`).join("")}</div>
- ${button("sendJobs", "Update 12")}<button hidden id="serverVersion">Keep server shift B</button>${reset}${status("progressJobs")}`,
-    `<label>Width <input type="range" min="90" max="460" value="240" id="room"></label>
- <label>Padding <input type="range" min="4" max="28" value="16" id="pad"></label>
- <label>Label <input id="word" value="Save changes"></label>${select("stateView", "State", "Ready|Loading|Disabled|Focus|Error")}
- <div id="sample">${button("saveSample", "Save changes")}</div>${status("messageSample")}
- <label>Developer handoff<textarea readonly rows="8" id="spec"></textarea></label>${button("copySpec", "Copy specification")}${reset}`,
-    `<small>Illustrative process diagram · select a stage</small><div class="process">${stages.map(([title], i) => `<button>0${i + 1} · ${title}</button>`).join("")}</div>
- ${stages.map(([title, text]) => `<p><b>${title}</b> · ${text}</p>`).join("")}`,
-  ];
+  return `<div class="controls">${choices("scale", "Product", ["Small", "Growing", "Complex"])}${choices("layout", "Sidebar", ["Expanded", "Collapsed", "Grouped"])}</div>
+ <div class="scroll"><div class="workspace"><div>${list(modules, ([name, symbol], i) => `<div>${groups[i] ? `<b>${groups[i]}</b>` : ""}<button aria-label="${name}" title="${name}" aria-pressed="${!i}">${icon(symbol)}<span>${name}</span></button></div>`)}</div>
+ <div aria-live="polite">${list(modules, ([name, , title, note], i) => `<div ${i ? "hidden" : ""}><small>North depot / ${name}</small><strong>${title}</strong>${note}${i === 3 ? "<hr>20 × Valve kit · $62 each<hr>Subtotal　$1,240<br>Paid　$0<br><b>Balance　$1,240</b>" : ""}</div>`)}</div></div></div>`;
 }
-function problem(i, n, icon) {
-  const table = (rows) =>
-    `<div class="mock-data" tabindex="0">${rows
-      .map(
-        (row, j) =>
-          `<div>${row
-            .split("|")
-            .map((cell) => `<span>${cell === "Action" || cell === "Defects" ? "<em>"+cell+"</em>" : cell}</span>`)
-            .join("")}</div>`,
-      )
-      .join("")}</div>`;
-  const tools = (names) =>
-    names
-      .split(" ")
-      .map((x) => icon(x))
-      .join("");
-  const screens = [
-    [
-      [
-        "Operations",
-        '<div class="menu-list">Overview<br>Inbox<br>Customers<br>Billing<br><em>More · 14 tools</em></div>',
-      ],
-      ["Workspace", `<div class="menu-icons">${tools("inbox chart-bar")}<em>${tools("receipt")}</em>${tools("folder")}</div>`],
-      ["Administration", "Settings<br>　↳ Tools<br>　　 ↳ Messaging<br>　　　 <em>↳ Inbox</em>"],
-    ][n],
-    [
-      "Dispatch / All jobs",
-      table([
-        "Job|Due|Owner|State|Units|Defects|Line|Shift|Route",
-        "A12|12:00|Mina|Ready|240|2|01|AM|West",
-        "B07|09:00|Sam|Blocked|60|7|03|AM|East",
-        "C18|08:00|Lee|Ready|180|3|02|AM|East",
-      ]),
-    ],
-    [
-      "Shipments / Today",
-      table([
-        "Box|Item|Route|Dock|Shift|Status|Action",
-        "B04|Cable|West|03|A|Ready|Check",
-        "B09|Phone|East|01|B|Ready|Check",
-      ]),
-    ],
-    [
-      ["Draft 04 / Save", "Save this draft?<br><em>Confirm → Confirm again</em>"],
-      ["Workspace / Settings", "12 members · 46 files<br><em>Delete immediately</em>"],
-    ][n],
-    ["Dispatch / Bulk edit", "Shift A · 12 assignments<br><em>⚠ Error 500</em>"],
-    ["Inspect / Primary action", "<b>Save changes</b><br>144 × 44 · Radius 8<br><em>States　Default only</em>"],
-    ["Process sketch", "Direction → Generate → <em>Publish</em>"],
-  ];
-  const [label, body] = screens[i];
-  return `<div class="mock mock-${i}"><small>${label}</small><div>${body}</div></div>`;
+const fields = [
+  "Count",
+  "Item",
+  "Bin",
+  "Expected",
+  "Found",
+  "Status",
+  "Owner",
+  "Reviewed",
+  "Next action",
+];
+const rows = [
+  ["C-41", "Valve kit", "B-12", 40, 38, "Hold", "Leo", "12 Jun", "Recount"],
+  ["C-42", "Seal pack", "A-03", 80, 76, "Hold", "Noor", "12 Jun", "Recount"],
+  ["C-43", "Hose", "A-11", 32, 32, "Matched", "Mina", "13 Jun", "Release"],
+  ["C-44", "Coupling", "B-14", 64, 60, "Hold", "Leo", "14 Jun", "Recount"],
+  ["C-45", "Clamp", "C-02", 120, 120, "Matched", "Noor", "14 Jun", "Release"],
+  ["C-46", "Gasket", "B-09", 28, 28, "Matched", "Mina", "15 Jun", "Release"],
+];
+const viewOrder = [0, 2, 8, 1, 5, 6, 3, 4, 7];
+function register(demo = false, narrow = false) {
+  const order = demo ? viewOrder : fields.map((_, i) => i);
+  return `<div class="scroll" tabindex="0" role="region" aria-label="June stock counts"><table><thead><tr>${demo ? "<th>Pick</th>" : ""}${list(
+    order.map((i) => fields[i]),
+    (f, i) =>
+      `<th>${demo ? `<button>${f}</button>` : f + (!narrow && i === 8 ? pin : "")}</th>`,
+  )}</tr></thead>
+ <tbody>${list(
+   rows.slice(0, demo ? 6 : narrow ? 2 : 3),
+   (row) =>
+     `<tr>${demo ? `<td><input aria-label="Select ${row[0]}" type="checkbox"></td>` : ""}${list(
+       order.map((i) => row[i]),
+       (v, i) =>
+         `<td>${narrow && i === 8 ? `<button data-count="${row[0]}">Request recount</button>` : v}</td>`,
+     )}</tr>`,
+ )}</tbody></table></div>`;
 }
-function render(icon) {
-  const demos = labs(icon);
-  return `<div class="lab"><h2>Seven experiments</h2><p>Choose any question. All demo records and actions are fictional simulations.</p>
- ${themes
-   .map(
-     (theme, k) => `<h3><span>0${k + 1}</span>Designing for ${theme}</h3>
- ${experiments
-   .map(([title, question, situation, problems, cost, view, link], i) =>
-     [0, 0, 1, 1, 1, 2, 2][i] !== k
-       ? ""
-       : `
- <details class="experiment" id="experiment-${i + 1}">
- <summary><span>${title}<small>${question}</small></span>${icon("chevron-down")}</summary>
- <h4>The situation</h4><p>${situation}</p>
- <h4>The problem</h4><div class="problems">${problems.map((note, n) => `<div>${problem(i, n, icon)}<strong>0${n + 1}</strong> ${note}</div>`).join("")}</div>
- <h4 class="try">The experiment</h4><noscript>Enable JavaScript to try the controls.</noscript><form class="bench">${demos[i]}</form>
- <div class="reflection"><div><h4>The trade-off</h4><p>${cost}</p></div><div><h4>My perspective</h4><p>${view}</p></div></div>
- <a href="${paths[link]}.html">Related experience · ${projects[link]} ↗</a>
- </details>`,
-   )
-   .join("")}`,
-   )
-   .join("")}</div>`;
+function data() {
+  return `<div class="controls">${choices("role", "View", ["Operator", "Manager", "Analyst"])}
+ <label>Status<select id="filter"><option>All</option><option>Hold</option><option>Matched</option></select></label>
+ <label><input id="dense" type="checkbox">Compact rows</label></div>
+ <details><summary>Visible columns</summary><div class="controls">${list(
+   viewOrder.slice(1).map((i) => fields[i]),
+   (f) => `<label><input type="checkbox">${f}</label>`,
+ )}</div></details>
+ ${register(true)}<button id="assign" disabled>Assign selected to Mina</button> <output id="assigned"></output>`;
+}
+function device() {
+  return `<div class="controls">${choices("size", "Preview", ["Mobile", "Tablet", "Desktop"])}${choices("flow", "Workflow", ["Full register", "Task first"])}</div>
+ <div class="scroll" tabindex="0" role="region" aria-label="Device preview"><div class="device">
+ <div class="ribbon">North depot / Counts <span>June · Holds</span></div>
+ ${choices("record", "Jump to count", ["Both", "C-41", "C-42"])}${register(false, true)}
+ <div class="tickets">${list(rows.slice(0, 2), ([id, item, bin, expected, found]) => `<div><small>${id} / Bin ${bin}</small><strong>${item}</strong>${found} of ${expected} · ${expected - found} short<button data-count="${id}">Request recount</button></div>`)}</div>
+ </div></div><output id="receipt">Two counts on hold</output> <button id="clearCounts">Reset</button>`;
+}
+function friction() {
+  return `${choices("risk", "Risk", ["Low", "Medium", "High"])}
+ <div class="sheet">${list(
+   [
+     ["Draft Q-19", "Recoverable for this session."],
+     [
+       "Contact · Leo Park",
+       "Also removes 4 linked notes from the supplier record.",
+     ],
+     [
+       "Supplier SUP-81",
+       "Permanently deletes this account and its 18 archived orders. No recovery.",
+     ],
+   ],
+   ([name, impact], i) =>
+     `<div ${i ? "hidden" : ""}><strong>${name}</strong>${impact}</div>`,
+ )}
+ <hr><button id="remove">Delete</button>
+ <form hidden id="confirmDelete"><strong>Remove this record and its linked data?</strong><label>Type SUP-81 to confirm<input required pattern="SUP-81" autocomplete="off"></label>
+ <button>Confirm deletion</button> <button type="button" id="cancelDelete">Cancel</button></form>
+ <output id="removed"></output> <button hidden id="undo">Undo</button> <button id="restore">Reset</button></div>`;
+}
+function batch() {
+  return `<label>Simulated outcome<select id="scenario">${list(["Success", "Delayed response", "Network interruption", "Partial success", "Insufficient permissions", "Conflicting changes"], (v) => `<option>${v}</option>`)}</select></label>
+ <div id="batch">${list(Array.from({ length: 12 }), (_, i) => `<div>Bin A-${String(i + 1).padStart(2, "0")}<small>Pending</small></div>`)}</div>
+ <p role="status" id="result">0 saved · 12 pending</p>
+ <button id="sendJobs">Update 12 bins</button> <button id="resetJobs">Reset</button>`;
+}
+function handoff() {
+  return `<div class="controls"><label>Slot width<input id="slot" type="range" min="128" max="480" value="260"></label>
+ <label>Inline padding<input id="inset" type="range" min="8" max="32" value="16"></label>
+ <label>Label<input id="caption" value="Release shipment"></label></div>
+ <div class="controls"><button id="long">Try long label</button>
+ ${choices("mode", "State", ["Ready", "Loading", "Disabled", "Focus"])}</div>
+ <div class="scroll"><div id="sample"><button>Release shipment</button></div></div>
+ <output id="eventLog"></output>
+ <h5>Implementation details</h5><span id="rules" hidden>
+Acceptance criteria
+• At 128px, wrap long words without clipping. Fall back to “Release shipment” for a blank label.
+• Use a native button. Enter and Space activate it. Keep a visible 2px focus ring with 2px clearance.
+• While sending, show “Sending…”, set aria-busy and disable repeat activation. Restore the label on completion.
+• Disabled actions must ignore clicks and keyboard input.</span><pre id="contract" tabindex="0"></pre><button id="copySpec">Copy specification</button> <output id="copied"></output>`;
+}
+
+export function renderLab(icon, studies, notes) {
+  const problems = [
+    `<div class="workspace"><div>${list([0, 8, 2, 7, 10, 5, 3, 6, 9, 1, 11, 4], (i) => `<div>${modules[i][0]} ${i === 3 ? pin : ""}</div>`)}</div><div><small>Operations / Overview</small><strong>Today’s dispatch</strong>18 orders due<hr>SO-771 · Vale Trading<br>20 valve kits<br>Awaiting payment</div></div>`,
+    register(),
+    `<div class="phone"><div class="ribbon">Counts / June</div>Export · Columns · Group by ${pin}<hr>${register().replace(pin, "")}</div>`,
+    `<div class="pair"><div><small>Quotes / Q-19</small><strong>Discard draft? ${pin}</strong>Recoverable from trash.<hr>Cancel　 Discard</div><div><small>Suppliers / SUP-81</small><strong>18 archived orders</strong>Active account<hr>Delete account <sup>2</sup></div></div>`,
+    `<div class="sheet"><small>Inventory / 12 selected</small><strong>Something went wrong. ${pin}</strong>Error 500<hr>Dismiss</div>`,
+    `<div class="sheet"><small>Dispatch / Primary action</small><div class="specimen">Release shipment</div><small>180 × 44 px ${pin}　 Radius 8　 Inter 14 / 500</small></div>`,
+  ];
+  const demos = [navigation, data, device, friction, batch, handoff];
+  return `<div class="lab"><h2>Interactive experiments</h2><p>Choose a design decision to explore. All examples and records are illustrative.</p>
+ <div class="index" role="group" aria-label="Choose an experiment">${list(studies, ([label, symbol], i) => `<a href="#experiment-${i + 1}"><small>0${i + 1}</small>${icon(symbol)}<span>${label}</span></a>`)}</div>
+ <noscript>Read each scenario and trade-off here. Enable JavaScript for the simulations.</noscript>
+ ${list(
+   studies,
+   ([label, , title, question, scenario, problem, task, cost, view], i) => `
+ <section class="experiment" tabindex="-1" id="experiment-${i + 1}">
+ <small>0${i + 1} / Designing for ${i < 2 ? "complexity" : i < 5 ? "reality" : "production"}</small>
+ <h3>${title}</h3>
+ <h4>The challenge</h4><b class="question">${question}</b><p>${scenario}</p>
+ <figure><h4>The problem</h4><div class="still">${problems[i]}</div><figcaption>${list(problem.split("|"), (note, j) => `<div><sup>${j + 1}</sup> ${note}</div>`)}</figcaption></figure>
+ <div class="bench"><h4>The experiment</h4><p>${task}</p>${demos[i](icon)}</div>
+ <div class="ending"><div><h4>The trade-off</h4><p>${cost}</p></div><div><h4>My perspective</h4><p>${view}</p>
+ ${i === 2 ? '<a href="assembly.html">Related work · Mobile Assembly Line ↗</a>' : ""}</div></div>
+ <a href="#story">↑ All experiments</a></section>`,
+ )}
+ <section id="experiment-7"><small>Personal reflection / Process diagram</small><h2>Beyond the prompt</h2><p>How I worked with AI on this portfolio</p>
+ <ol>${list(notes, ([step, body], i) => `<li><small>0${i + 1}</small><b>${step}</b><p>${body}</p></li>`)}</ol></section></div>`;
 }

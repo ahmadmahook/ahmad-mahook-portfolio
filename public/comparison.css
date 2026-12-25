@@ -106,11 +106,30 @@
 .compare-tools {
   margin-top: 8px;
 }
-.compare-tools input {
+.study.relooq .compare-tools input {
   flex: 1;
   min-width: 0;
-  height: 36px;
+  height: 44px;
+  margin-block: -2px;
   cursor: pointer;
+  appearance: none;
+  --track: color-mix(in srgb, var(--ink) 40%, var(--paper));
+  background: linear-gradient(to right, var(--text) var(--split), var(--track) var(--split))
+    center / 100% 3px no-repeat;
+}
+.study.relooq .compare-tools input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.study.relooq .compare-tools input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--text);
 }
 .study .comparison .compare-bar a:hover,
 .compare-tools button:hover {

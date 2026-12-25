@@ -157,7 +157,7 @@ ${list(Object.entries(cv), ([heading, items]) => `<section><h2>${heading}</h2>${
 function topicCover({ id, artwork }) {
   if (!artwork) return illustration(id);
   const [width, height] = artwork;
-  return `<img class="topic-cover" src="${id === "carpet" ? "carpet-tile" : "about-"+id}.avif" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">`;
+  return `<img class="topic-cover" src="about-${id}.avif" width="${width}" height="${height}" loading="lazy" decoding="async" alt="">`;
 }
 
 function profile({ id, link, play }) {

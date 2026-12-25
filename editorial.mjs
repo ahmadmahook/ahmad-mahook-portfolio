@@ -99,21 +99,9 @@ function nature() {
     <p class="garden">One day, I'd love to have a garden of my own.</p>
     ${sources({...plants,hills:"Tuscan hills",forest:"Hyrcanian forest"},attribution.nature)}`;
 }
-function collection([name, text, pictures, links = [], features = []]) {
-  const reference = ([title, href]) => `<a href="${href}">${title} ↗</a>`;
-  return `<section class="collection"><h3>${name}</h3>
-    ${name === "Visual storytelling" ? "<h4>Film posters</h4>" : ""}
-    <p>${text}</p>
-    ${pictures.length ? `<div class="art-strip" tabindex="0" role="group" aria-label="${name}">${pictures.map(([file, label, title, source]) =>
-      `<figure>${img(file+".webp",title || label,240,240)}<figcaption>${source ? reference([label,source]) : label}${title ? "<br>"+title : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${links.length ? `<div class="art-sources">${links.map(reference).join("")}</div>` : ""}
-    ${features.length ? `<div class="art-features">${features.map(([heading, copy, title, url]) =>
-      `<div><h4>${heading}</h4><p>${copy}</p>${reference([title,url])}</div>`).join("")}</div>` : ""}
-  </section>`;
-}
 export const editorial = {
   design, journey, sports, cinema, nature, mahook,
-  carpet: t => t.groups.map(collection).join("") + photos(rugs) + `<a href="${profiles.carpet}">${t.link} ↗</a>` +
-    sources({weaver:rugs.weaver,knots:rugs.knots},"<small>Photographs from my collection · photographers unidentified. Hopper and Parrish · Cleveland Museum of Art, CC0.</small><small>The Seley Carpet and detail · The Metropolitan Museum of Art, public domain.</small>"),
+  carpet: t => photos(rugs) + `<a href="${profiles.carpet}">${t.link} ↗</a>` +
+    sources({weaver:rugs.weaver,knots:rugs.knots},"<small>The Seley Carpet and detail · The Metropolitan Museum of Art, public domain.</small>"),
 };
 export const landscape = img("hills.avif","A solitary cypress on the rolling hills of Tuscany",1400,636);
